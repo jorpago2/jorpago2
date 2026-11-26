@@ -546,5 +546,15 @@
     "weekStart": "2026-11-11",
     "weekEnd": "2026-11-18",
     "coverDoi": "10.1063/5.0358648"
+  },
+  {
+    "id": "post-week-2026-11-18",
+    "slug": "blog-2026-11-18",
+    "title": "Un anell que recorda, un transistor flexible i deu sensors de grafé",
+    "description": "Deu sensors de grafé comparteixen una guia de llum. En un altre xip, la qüestió és com deixar un anell òptic ajustat quan retirem la tensió. I en una làmina flexible, el cost de fer més curt un transistor es nota justament quan hauria d’estar apagat.",
+    "modified": "2026-11-26T00:00:00",
+    "weekStart": "2026-11-18",
+    "weekEnd": "2026-11-25",
+    "coverDoi": "10.1063/5.0345785"
   }
 ]

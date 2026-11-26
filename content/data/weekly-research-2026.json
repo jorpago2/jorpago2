@@ -20833,6 +20833,647 @@
         ]
       },
       "versionOfRecordDate": "2026-11-11"
+    },
+    "10.1063/5.0345785": {
+      "reference": {
+        "issue": "11",
+        "title": [
+          "Programmable and nonvolatile computing with composition tuning in thin film lithium niobate"
+        ],
+        "volume": "11",
+        "author": [
+          {
+            "ORCID": "https://orcid.org/0000-0002-8386-2516",
+            "authenticated-orcid": false,
+            "given": "Abhiram",
+            "family": "Devata",
+            "sequence": "first",
+            "affiliation": [
+              {
+                "name": "Department of Materials Science and Engineering, Northwestern University 1 , 2220 Campus Drive, Evanston, Illinois 60208,",
+                "place": [
+                  "USA"
+                ]
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0009-0005-0594-0493",
+            "authenticated-orcid": false,
+            "given": "Axel",
+            "family": "Magaña Ponce",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "Department of Physics, Elmhurst University 2 , 190 S Prospect Avenue, Elmhurst, Illinois 60126,",
+                "place": [
+                  "USA"
+                ]
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0000-0002-5409-8512",
+            "authenticated-orcid": false,
+            "suffix": "III",
+            "given": "David",
+            "family": "Barton",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "Department of Materials Science and Engineering, Northwestern University 1 , 2220 Campus Drive, Evanston, Illinois 60208,",
+                "place": [
+                  "USA"
+                ]
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "container-title": [
+          "APL Photonics"
+        ],
+        "article-number": "110802"
+      },
+      "versionOfRecordDate": "2026-11-19",
+      "backgroundReading": {
+        "doi": "10.1038/s41586-020-03070-1",
+        "title": "Parallel convolutional processing using an integrated photonic tensor core",
+        "year": 2021,
+        "journal": "Nature"
+      },
+      "figure": {
+        "url": "https://aipp.silverchair-cdn.com/aipp/content_public/journal/app/11/11/10.1063_5.0345785/1/110802_1_5.0345785.figures.online.f3.jpeg",
+        "source": "https://pubs.aip.org/aip/app/article/11/11/110802/3409039/#94639506",
+        "number": "3",
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "caption": "Microring geometry and calculated transmission as lithium is added to a section of the ring.",
+        "localizedCaptions": {
+          "es": "Geometría del microanillo y transmisión calculada al añadir litio a un tramo.",
+          "ca": "Geometria del microanell i transmissió calculada en afegir liti a un tram.",
+          "en": "Microring geometry and calculated transmission as lithium is added to a section of the ring."
+        }
+      }
+    },
+    "10.1126/sciadv.aei3974": {
+      "reference": {
+        "issue": "47",
+        "title": [
+          "Flexible megahertz low-power complementary circuits based on nanoscale organic transistors"
+        ],
+        "volume": "12",
+        "author": [
+          {
+            "ORCID": "https://orcid.org/0000-0002-9904-4593",
+            "authenticated-orcid": true,
+            "given": "Ute",
+            "family": "Zschieschang",
+            "sequence": "first",
+            "affiliation": [
+              {
+                "name": "Max Planck Institute for Solid State Research, Heisenbergstr. 1, 70569 Stuttgart, Germany."
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0009-0008-1959-3172",
+            "authenticated-orcid": true,
+            "given": "Sabrina",
+            "family": "Steffens",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "Max Planck Institute for Solid State Research, Heisenbergstr. 1, 70569 Stuttgart, Germany."
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0009-0002-9298-4117",
+            "authenticated-orcid": true,
+            "given": "Karla",
+            "family": "Cordero-Solano",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "Max Planck Institute for Solid State Research, Heisenbergstr. 1, 70569 Stuttgart, Germany."
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0000-0003-4563-5635",
+            "authenticated-orcid": true,
+            "given": "Hagen",
+            "family": "Klauk",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "Max Planck Institute for Solid State Research, Heisenbergstr. 1, 70569 Stuttgart, Germany."
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "container-title": [
+          "Science Advances"
+        ],
+        "article-number": "eaei3974"
+      },
+      "versionOfRecordDate": "2026-11-20",
+      "backgroundReading": {
+        "doi": "10.1889/jsid19.4.316",
+        "title": "An OTFT‐driven rollable OLED display",
+        "year": 2011,
+        "journal": "Journal of the Society for Information Display"
+      },
+      "figure": {
+        "url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/78e2/13787456/a1a8f068465b/sciadv.aei3974-f1.webp",
+        "source": "https://www.science.org/doi/10.1126/sciadv.aei3974#F1",
+        "number": "1",
+        "license": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "caption": "Cross section, organic semiconductors and electron micrographs of a transistor on flexible foil.",
+        "localizedCaptions": {
+          "es": "Sección del transistor, semiconductores orgánicos y micrografías del dispositivo sobre una lámina flexible.",
+          "ca": "Secció del transistor, semiconductors orgànics i micrografies del dispositiu sobre una làmina flexible.",
+          "en": "Cross section, organic semiconductors and electron micrographs of a transistor on flexible foil."
+        }
+      }
+    },
+    "10.1038/s41565-026-02335-6": {
+      "reference": {
+        "title": [
+          "Depth-robust super-resolution nanofabrication for 3D mesoscopic photonic structures"
+        ],
+        "author": [
+          {
+            "ORCID": "https://orcid.org/0000-0001-9192-8178",
+            "authenticated-orcid": false,
+            "given": "Ziyu",
+            "family": "Li",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0009-0005-7604-6771",
+            "authenticated-orcid": false,
+            "given": "Yue",
+            "family": "Wang",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              },
+              {
+                "role": "corresponding-author",
+                "vocabulary": "crossref"
+              }
+            ]
+          },
+          {
+            "given": "Chendi",
+            "family": "Shao",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          },
+          {
+            "given": "Jian",
+            "family": "Xu",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0000-0002-6135-2849",
+            "authenticated-orcid": false,
+            "given": "Dashan",
+            "family": "Dong",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0009-0008-6671-3827",
+            "authenticated-orcid": false,
+            "given": "Shulei",
+            "family": "Zhou",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0000-0002-0495-4720",
+            "authenticated-orcid": false,
+            "given": "Xiaoshuai",
+            "family": "Huang",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          },
+          {
+            "given": "Hong",
+            "family": "Yang",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          },
+          {
+            "given": "Yujie",
+            "family": "Sun",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0000-0002-7451-9265",
+            "authenticated-orcid": false,
+            "given": "Kebin",
+            "family": "Shi",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              },
+              {
+                "role": "corresponding-author",
+                "vocabulary": "crossref"
+              }
+            ]
+          }
+        ],
+        "container-title": [
+          "Nature Nanotechnology"
+        ]
+      },
+      "versionOfRecordDate": "2026-11-23"
+    },
+    "10.1364/ol.616228": {
+      "reference": {
+        "issue": "23",
+        "page": "6587",
+        "title": [
+          "Compact and broadband silicon nitride waveguide crossing through inverse design"
+        ],
+        "volume": "51",
+        "author": [
+          {
+            "ORCID": "https://orcid.org/0009-0001-9705-6945",
+            "authenticated-orcid": true,
+            "given": "Jinjie",
+            "family": "Zeng",
+            "sequence": "first",
+            "affiliation": [
+              {
+                "id": [
+                  {
+                    "id": "https://ror.org/0064kty71",
+                    "id-type": "ROR",
+                    "asserted-by": "publisher"
+                  }
+                ]
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Shuai",
+            "family": "Lin",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "id": [
+                  {
+                    "id": "https://ror.org/0064kty71",
+                    "id-type": "ROR",
+                    "asserted-by": "publisher"
+                  }
+                ]
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Xiangyu",
+            "family": "Zhu",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "id": [
+                  {
+                    "id": "https://ror.org/0064kty71",
+                    "id-type": "ROR",
+                    "asserted-by": "publisher"
+                  }
+                ]
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Siyuan",
+            "family": "Yu",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "id": [
+                  {
+                    "id": "https://ror.org/0064kty71",
+                    "id-type": "ROR",
+                    "asserted-by": "publisher"
+                  }
+                ]
+              },
+              {
+                "name": "Hefei National Laboratory"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0000-0001-7545-7281",
+            "authenticated-orcid": true,
+            "given": "Yanfeng",
+            "family": "Zhang",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "id": [
+                  {
+                    "id": "https://ror.org/0064kty71",
+                    "id-type": "ROR",
+                    "asserted-by": "publisher"
+                  }
+                ]
+              },
+              {
+                "name": "Hefei National Laboratory"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "container-title": [
+          "Optics Letters"
+        ]
+      },
+      "versionOfRecordDate": "2026-11-24"
+    },
+    "10.1002/advs.78585": {
+      "reference": {
+        "title": [
+          "Direct Electro‐Optic Transduction of Neurophysiological Signals for Multichannel Recording Using Ion‐Gated Graphene Integrated Photonics"
+        ],
+        "author": [
+          {
+            "given": "Zabir",
+            "family": "Ahmed",
+            "sequence": "first",
+            "affiliation": [
+              {
+                "name": "Department of Electrical and Computer Engineering Carnegie Mellon University  Pittsburgh Pennsylvania USA"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0009-0004-2123-1200",
+            "authenticated-orcid": false,
+            "given": "Xiang",
+            "family": "Li",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "Department of Electrical and Computer Engineering Carnegie Mellon University  Pittsburgh Pennsylvania USA"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Kanika",
+            "family": "Sarna",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "Department of Electrical and Computer Engineering Carnegie Mellon University  Pittsburgh Pennsylvania USA"
+              },
+              {
+                "name": "Carnegie Mellon Neuroscience Institute  Pittsburgh Pennsylvania USA"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0000-0002-3547-4842",
+            "authenticated-orcid": false,
+            "given": "Harshvardhan",
+            "family": "Gupta",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "Department of Electrical and Computer Engineering Carnegie Mellon University  Pittsburgh Pennsylvania USA"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0000-0002-5865-6235",
+            "authenticated-orcid": false,
+            "given": "Vishal",
+            "family": "Jain",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "Department of Electrical and Computer Engineering Carnegie Mellon University  Pittsburgh Pennsylvania USA"
+              },
+              {
+                "name": "Carnegie Mellon Neuroscience Institute  Pittsburgh Pennsylvania USA"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0000-0002-2083-7356",
+            "authenticated-orcid": false,
+            "given": "Maysamreza",
+            "family": "Chamanzar",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "Department of Electrical and Computer Engineering Carnegie Mellon University  Pittsburgh Pennsylvania USA"
+              },
+              {
+                "name": "Carnegie Mellon Neuroscience Institute  Pittsburgh Pennsylvania USA"
+              },
+              {
+                "name": "Department of Biomedical Engineering Carnegie Mellon University  Pittsburgh Pennsylvania USA"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "container-title": [
+          "Advanced Science"
+        ],
+        "article-number": "e78585"
+      },
+      "versionOfRecordDate": "2026-11-18",
+      "figure": {
+        "url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/1f55/13781636/3fd92e453b16/ADVS-9999-e78585-g002.webp",
+        "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13781636/#advs78585-fig-0004",
+        "number": "4",
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "caption": "Micrograph of the ten resonators, transmission spectrum of their shared waveguide and map of evoked responses in a mouse brain slice.",
+        "localizedCaptions": {
+          "es": "Micrografía de los diez resonadores, espectro de la guía común y mapa de las respuestas evocadas en un corte de cerebro de ratón.",
+          "en": "Micrograph of the ten resonators, transmission spectrum of their shared waveguide and map of evoked responses in a mouse brain slice.",
+          "ca": "Micrografia dels deu ressonadors, espectre de la guia compartida i mapa de les respostes evocades en un tall de cervell de ratolí."
+        }
+      },
+      "backgroundReading": {
+        "doi": "10.1021/acs.nanolett.1c00543",
+        "title": "Graphene Electric Field Sensor Enables Single-Shot Label-Free Imaging of Bioelectric Potentials",
+        "year": 2021,
+        "journal": "Nano Letters"
+      }
     }
   },
   "institutions": {
@@ -21258,6 +21899,13 @@
       [
         "https://www.berkeley.edu/",
         "University of California, Berkeley",
+        "US"
+      ]
+    ],
+    "10.1002/advs.78585": [
+      [
+        "https://www.cmu.edu/",
+        "Carnegie Mellon University",
         "US"
       ]
     ]

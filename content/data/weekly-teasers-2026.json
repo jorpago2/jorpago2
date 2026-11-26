@@ -228,5 +228,10 @@
     "es": "¿Dónde esconderías un dibujo para que pasara inadvertido a simple vista y se leyera con una cámara térmica? En esta película basta elegir bien los espesores. También nos asomamos debajo de una guía para ver por dónde se escapa el sonido y entre dos transistores apilados para entender por qué consumen tan poco en reposo.",
     "en": "Where would you hide a drawing so that a thermal camera could pick it out even if your eyes missed it? In this film the trick is choosing the thicknesses. We'll also look beneath a waveguide to see where sound escapes, and inside a pair of stacked transistors to understand why they draw so little power at rest.",
     "ca": "On amagaries un dibuix perquè passara desapercebut a simple vista i es poguera llegir amb una càmera tèrmica? En esta pel·lícula basta triar bé els gruixos. També mirarem davall d’una guia per vore per on s’escapa el so i dins d’un parell de transistors apilats per entendre per què consumixen tan poc en repòs."
+  },
+  "2026-11-18": {
+    "es": "Diez sensores de grafeno comparten una guía de luz. En otro chip, la pregunta es cómo dejar un anillo óptico ajustado al apagar la tensión. Y sobre una lámina flexible, acortar un transistor tiene un coste que se nota precisamente cuando debería estar apagado.",
+    "en": "Ten graphene sensors share one path out of a chip. Elsewhere, an optical ring might keep its setting after the voltage comes off, while a transistor on flexible foil reveals the cost of a shorter channel just when it ought to be switched off.",
+    "ca": "Deu sensors de grafé comparteixen una guia de llum. En un altre xip, la qüestió és com deixar un anell òptic ajustat quan retirem la tensió. I en una làmina flexible, el cost de fer més curt un transistor es nota justament quan hauria d’estar apagat."
   }
 }

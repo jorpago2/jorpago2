@@ -546,5 +546,15 @@
     "weekStart": "2026-11-11",
     "weekEnd": "2026-11-18",
     "coverDoi": "10.1063/5.0358648"
+  },
+  {
+    "id": "post-week-2026-11-18",
+    "slug": "blog-2026-11-18",
+    "title": "Un anillo que recuerda, un transistor flexible y diez sensores de grafeno",
+    "description": "Diez sensores de grafeno comparten una guía de luz. En otro chip, la pregunta es cómo dejar un anillo óptico ajustado al apagar la tensión. Y sobre una lámina flexible, acortar un transistor tiene un coste que se nota precisamente cuando debería estar apagado.",
+    "modified": "2026-11-26T00:00:00",
+    "weekStart": "2026-11-18",
+    "weekEnd": "2026-11-25",
+    "coverDoi": "10.1063/5.0345785"
   }
 ]

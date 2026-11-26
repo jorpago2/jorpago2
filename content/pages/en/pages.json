@@ -567,5 +567,15 @@
     "weekStart": "2026-11-11",
     "weekEnd": "2026-11-18",
     "coverDoi": "10.1063/5.0358648"
+  },
+  {
+    "id": "post-week-2026-11-18",
+    "slug": "blog-2026-11-18",
+    "title": "An optical ring that remembers, a flexible transistor and ten graphene sensors",
+    "description": "Ten graphene sensors share one path out of a chip. Elsewhere, an optical ring might keep its setting after the voltage comes off, while a transistor on flexible foil reveals the cost of a shorter channel just when it ought to be switched off.",
+    "modified": "2026-11-26T00:00:00",
+    "weekStart": "2026-11-18",
+    "weekEnd": "2026-11-25",
+    "coverDoi": "10.1063/5.0345785"
   }
 ]
