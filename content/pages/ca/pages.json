@@ -556,5 +556,15 @@
     "weekStart": "2026-11-18",
     "weekEnd": "2026-11-25",
     "coverDoi": "10.1063/5.0345785"
+  },
+  {
+    "id": "post-week-2026-11-25",
+    "slug": "blog-2026-11-25",
+    "title": "Què queda entre dos polsos?",
+    "description": "Quant de temps et convé que dure un senyal? Si la llum tarda a apagar-se, pot alentir un enllaç òptic. En canvi, aprofitar el rastre de l’últim pols permet escriure en una pista magnètica o distingir dos ritmes amb nanopartícules d’or.",
+    "modified": "2026-12-03T00:00:00",
+    "weekStart": "2026-11-25",
+    "weekEnd": "2026-12-02",
+    "coverDoi": "10.1038/s41565-026-02311-0"
   }
 ]

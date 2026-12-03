@@ -556,5 +556,15 @@
     "weekStart": "2026-11-18",
     "weekEnd": "2026-11-25",
     "coverDoi": "10.1063/5.0345785"
+  },
+  {
+    "id": "post-week-2026-11-25",
+    "slug": "blog-2026-11-25",
+    "title": "Lo que queda entre dos pulsos",
+    "description": "En un enlace óptico, el brillo que queda después de cada pulso puede estropear el mensaje. En cambio, para contar los disparos de una neurona electrónica o distinguir ritmos con nanopartículas de oro, interesa que cada pulso deje huella. ¿Cuánto tiempo conviene que dure?",
+    "modified": "2026-12-03T00:00:00",
+    "weekStart": "2026-11-25",
+    "weekEnd": "2026-12-02",
+    "coverDoi": "10.1038/s41565-026-02311-0"
   }
 ]

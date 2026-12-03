@@ -21474,6 +21474,878 @@
         "year": 2021,
         "journal": "Nano Letters"
       }
+    },
+    "10.1038/s41377-026-02421-3": {
+      "reference": {
+        "title": [
+          "Ultrafast perovskite superlattice antennas for wide-field-of-view visible light communication"
+        ],
+        "author": [
+          {
+            "given": "Zengyi",
+            "family": "Xu",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          },
+          {
+            "given": "Peng",
+            "family": "Yang",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          },
+          {
+            "given": "Jiabin",
+            "family": "Ye",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          },
+          {
+            "given": "Congcong",
+            "family": "Wang",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          },
+          {
+            "given": "Xianhao",
+            "family": "Lin",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0000-0001-8878-7423",
+            "authenticated-orcid": false,
+            "given": "Junlian",
+            "family": "Jia",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          },
+          {
+            "given": "Zhiteng",
+            "family": "Luo",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0000-0002-5721-9551",
+            "authenticated-orcid": false,
+            "given": "Feng",
+            "family": "Bao",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0000-0002-7631-989X",
+            "authenticated-orcid": false,
+            "given": "Ziwei",
+            "family": "Li",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0000-0003-2860-8897",
+            "authenticated-orcid": false,
+            "given": "Chao",
+            "family": "Shen",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0000-0001-8041-1608",
+            "authenticated-orcid": false,
+            "given": "Junwen",
+            "family": "Zhang",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0000-0002-8367-4398",
+            "authenticated-orcid": false,
+            "given": "José Ilton",
+            "family": "De Olivera Filho",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0000-0002-6428-3172",
+            "authenticated-orcid": false,
+            "given": "Jingzhou",
+            "family": "Li",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              },
+              {
+                "role": "corresponding-author",
+                "vocabulary": "crossref"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0000-0001-7742-1282",
+            "authenticated-orcid": false,
+            "given": "Khaled Nabil",
+            "family": "Salama",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              },
+              {
+                "role": "corresponding-author",
+                "vocabulary": "crossref"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0000-0003-4966-3844",
+            "authenticated-orcid": false,
+            "given": "Nan",
+            "family": "Chi",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              },
+              {
+                "role": "corresponding-author",
+                "vocabulary": "crossref"
+              }
+            ]
+          }
+        ],
+        "container-title": [
+          "Light: Science & Applications"
+        ],
+        "volume": "15",
+        "issue": "1",
+        "article-number": "412"
+      },
+      "versionOfRecordDate": "2026-11-25",
+      "backgroundReading": {
+        "doi": "10.1364/optica.3.000702",
+        "title": "Wide field-of-view fluorescent antenna for visible light communications beyond the étendue limit",
+        "journal": "Optica",
+        "year": 2016
+      },
+      "figure": {
+        "url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/264f/13796949/a3a25bd98484/41377_2026_2421_Fig1_HTML.webp",
+        "source": "https://www.nature.com/articles/s41377-026-02421-3/figures/1",
+        "number": "1",
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "caption": "The fluorescent antenna collects light from the beam and feeds four detection channels.",
+        "localizedCaptions": {
+          "es": "La antena fluorescente recoge la luz del haz y la reparte entre cuatro canales de detección.",
+          "en": "The fluorescent antenna collects light from the beam and feeds four detection channels.",
+          "ca": "L’antena fluorescent recull la llum del feix i la reparteix entre quatre canals de detecció."
+        }
+      }
+    },
+    "10.1038/s41565-026-02311-0": {
+      "reference": {
+        "title": [
+          "Integration of Mott neurons and spintronic memories for event-driven spiking neural networks"
+        ],
+        "author": [
+          {
+            "given": "Guanmin",
+            "family": "Li",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0009-0002-8273-7155",
+            "authenticated-orcid": false,
+            "given": "Renata",
+            "family": "Lei",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0000-0001-5711-6475",
+            "authenticated-orcid": false,
+            "given": "Ran",
+            "family": "Zhang",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0000-0001-5871-5963",
+            "authenticated-orcid": false,
+            "given": "Simon",
+            "family": "Arnold",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0000-0002-1197-5028",
+            "authenticated-orcid": false,
+            "given": "Yuliang",
+            "family": "Chen",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0000-0002-1958-8751",
+            "authenticated-orcid": false,
+            "given": "Lukas",
+            "family": "Fischer",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0000-0002-6904-3573",
+            "authenticated-orcid": false,
+            "given": "Andrea",
+            "family": "Migliorini",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          },
+          {
+            "given": "Zihan",
+            "family": "Yin",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          },
+          {
+            "given": "Yung-Cheng",
+            "family": "Li",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0009-0002-6771-0501",
+            "authenticated-orcid": false,
+            "given": "Jae-Chun",
+            "family": "Jeon",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              },
+              {
+                "role": "corresponding-author",
+                "vocabulary": "crossref"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0000-0003-4702-6139",
+            "authenticated-orcid": false,
+            "given": "Stuart S. P.",
+            "family": "Parkin",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              },
+              {
+                "role": "corresponding-author",
+                "vocabulary": "crossref"
+              }
+            ]
+          }
+        ],
+        "container-title": [
+          "Nature Nanotechnology"
+        ]
+      },
+      "versionOfRecordDate": "2026-11-25",
+      "backgroundReading": {
+        "doi": "10.1126/science.1145799",
+        "title": "Magnetic Domain-Wall Racetrack Memory",
+        "journal": "Science",
+        "year": 2008
+      },
+      "figure": {
+        "url": "https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41565-026-02311-0/MediaObjects/41565_2026_2311_Fig2_HTML.png",
+        "source": "https://www.nature.com/articles/s41565-026-02311-0/figures/2",
+        "number": "2",
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "caption": "Vanadium dioxide neuron circuit and measured response as the spacing between pulses changes.",
+        "localizedCaptions": {
+          "es": "Circuito de la neurona de dióxido de vanadio y respuesta al variar la separación entre pulsos.",
+          "en": "Vanadium dioxide neuron circuit and measured response as the spacing between pulses changes.",
+          "ca": "Circuit de la neurona de diòxid de vanadi i resposta en variar la separació entre polsos."
+        },
+        "socialImage": {
+          "url": "https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41565-026-02311-0/MediaObjects/41565_2026_2311_Fig2_HTML.png",
+          "width": 1823,
+          "height": 1398,
+          "type": "image/png"
+        }
+      }
+    },
+    "10.1038/s41565-026-02333-8": {
+      "reference": {
+        "title": [
+          "Structural plasticity of a dissipative neuromorphic material enables temporal information processing"
+        ],
+        "author": [
+          {
+            "ORCID": "https://orcid.org/0009-0006-0539-6368",
+            "authenticated-orcid": false,
+            "given": "Vijay Basavaraj",
+            "family": "Banakar",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0000-0001-9662-5125",
+            "authenticated-orcid": false,
+            "given": "Andrea",
+            "family": "Basagni",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          },
+          {
+            "given": "Alessandro",
+            "family": "Grinzato",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0000-0003-0072-3092",
+            "authenticated-orcid": false,
+            "given": "Giovanni",
+            "family": "Parolin",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          },
+          {
+            "given": "Andrea",
+            "family": "Cester",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0000-0003-3548-4423",
+            "authenticated-orcid": false,
+            "given": "Lorenzo",
+            "family": "Franco",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0000-0002-4310-3507",
+            "authenticated-orcid": false,
+            "given": "Andrea",
+            "family": "Sartorel",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          },
+          {
+            "given": "Stefano",
+            "family": "Corni",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0000-0002-9107-2899",
+            "authenticated-orcid": false,
+            "given": "Diego",
+            "family": "Frezzato",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0000-0003-3609-1154",
+            "authenticated-orcid": false,
+            "given": "Stefano",
+            "family": "Casalini",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              },
+              {
+                "role": "corresponding-author",
+                "vocabulary": "crossref"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0000-0001-6664-822X",
+            "authenticated-orcid": false,
+            "given": "Leonard J.",
+            "family": "Prins",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              },
+              {
+                "role": "corresponding-author",
+                "vocabulary": "crossref"
+              }
+            ]
+          }
+        ],
+        "container-title": [
+          "Nature Nanotechnology"
+        ]
+      },
+      "versionOfRecordDate": "2026-11-30",
+      "backgroundReading": {
+        "doi": "10.1038/s41570-026-00796-w",
+        "title": "Making chemistry compute with non-steady-state chemical dynamics",
+        "journal": "Nature Reviews Chemistry",
+        "year": 2026
+      },
+      "figure": {
+        "url": "https://media.springernature.com/m685/springer-static/image/art%3A10.1038%2Fs41565-026-02333-8/MediaObjects/41565_2026_2333_Fig2_HTML.png",
+        "source": "https://www.nature.com/articles/s41565-026-02333-8/figures/2",
+        "number": "2",
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "caption": "Micrographs of assembled gold nanoparticles and a molecular model of their surface coating.",
+        "localizedCaptions": {
+          "es": "Micrografías de las nanopartículas de oro agrupadas y modelo molecular de su recubrimiento.",
+          "en": "Micrographs of assembled gold nanoparticles and a molecular model of their surface coating.",
+          "ca": "Micrografies de les nanopartícules d’or agrupades i model molecular del recobriment."
+        }
+      }
+    },
+    "10.1038/s41566-026-02065-0": {
+      "reference": {
+        "title": [
+          "Lateral photovoltaic infrared detectors with colloidal quantum dots"
+        ],
+        "author": [
+          {
+            "ORCID": "https://orcid.org/0009-0009-9583-3200",
+            "authenticated-orcid": false,
+            "given": "Ji",
+            "family": "Yang",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          },
+          {
+            "given": "Augustin",
+            "family": "Caillas",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          },
+          {
+            "given": "Jinlei",
+            "family": "Feng",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0000-0003-0178-6255",
+            "authenticated-orcid": false,
+            "given": "Philippe",
+            "family": "Guyot-Sionnest",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              },
+              {
+                "role": "corresponding-author",
+                "vocabulary": "crossref"
+              }
+            ]
+          }
+        ],
+        "container-title": [
+          "Nature Photonics"
+        ]
+      },
+      "versionOfRecordDate": "2026-11-27"
+    },
+    "10.1038/s41928-026-01739-5": {
+      "reference": {
+        "title": [
+          "Semiconductor-induced gap states for hole doping in two-dimensional p-type semiconductors"
+        ],
+        "author": [
+          {
+            "given": "Bo",
+            "family": "Tong",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          },
+          {
+            "given": "Yi-Chi",
+            "family": "Zhang",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0000-0002-6950-1386",
+            "authenticated-orcid": false,
+            "given": "Peitao",
+            "family": "Liu",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          },
+          {
+            "given": "Jinhong",
+            "family": "Du",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          },
+          {
+            "given": "Mingze",
+            "family": "Li",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          },
+          {
+            "given": "Yuning",
+            "family": "Wei",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          },
+          {
+            "given": "Yuanzhe",
+            "family": "Li",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          },
+          {
+            "given": "Pengxiang",
+            "family": "Shi",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          },
+          {
+            "given": "Qiang",
+            "family": "Wang",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0000-0002-9944-2129",
+            "authenticated-orcid": false,
+            "given": "Zhibo",
+            "family": "Liu",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          },
+          {
+            "given": "Zhenhua",
+            "family": "Wang",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          },
+          {
+            "given": "Xing-Qiu",
+            "family": "Chen",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0000-0003-4997-8870",
+            "authenticated-orcid": false,
+            "given": "Wencai",
+            "family": "Ren",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              },
+              {
+                "role": "corresponding-author",
+                "vocabulary": "crossref"
+              }
+            ]
+          }
+        ],
+        "container-title": [
+          "Nature Electronics"
+        ]
+      },
+      "versionOfRecordDate": "2026-12-01"
     }
   },
   "institutions": {
@@ -21907,6 +22779,56 @@
         "https://www.cmu.edu/",
         "Carnegie Mellon University",
         "US"
+      ]
+    ],
+    "10.1038/s41377-026-02421-3": [
+      [
+        "https://www.fudan.edu.cn/en/",
+        "Fudan University",
+        "CN"
+      ],
+      [
+        "https://english.ucas.ac.cn/",
+        "University of Chinese Academy of Sciences",
+        "CN"
+      ],
+      [
+        "https://www.kaust.edu.sa/",
+        "King Abdullah University of Science and Technology",
+        "SA"
+      ]
+    ],
+    "10.1038/s41565-026-02311-0": [
+      [
+        "https://www.mpi-halle.mpg.de/",
+        "Max Planck Institute of Microstructure Physics",
+        "DE"
+      ]
+    ],
+    "10.1038/s41565-026-02333-8": [
+      [
+        "https://www.unipd.it/en/",
+        "University of Padua",
+        "IT"
+      ]
+    ],
+    "10.1038/s41566-026-02065-0": [
+      [
+        "https://www.uchicago.edu/",
+        "University of Chicago",
+        "US"
+      ]
+    ],
+    "10.1038/s41928-026-01739-5": [
+      [
+        "https://english.imr.cas.cn/",
+        "Institute of Metal Research",
+        "CN"
+      ],
+      [
+        "https://en.ustc.edu.cn/",
+        "University of Science and Technology of China",
+        "CN"
       ]
     ]
   }

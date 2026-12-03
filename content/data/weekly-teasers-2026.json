@@ -233,5 +233,10 @@
     "es": "Diez sensores de grafeno comparten una guía de luz. En otro chip, la pregunta es cómo dejar un anillo óptico ajustado al apagar la tensión. Y sobre una lámina flexible, acortar un transistor tiene un coste que se nota precisamente cuando debería estar apagado.",
     "en": "Ten graphene sensors share one path out of a chip. Elsewhere, an optical ring might keep its setting after the voltage comes off, while a transistor on flexible foil reveals the cost of a shorter channel just when it ought to be switched off.",
     "ca": "Deu sensors de grafé comparteixen una guia de llum. En un altre xip, la qüestió és com deixar un anell òptic ajustat quan retirem la tensió. I en una làmina flexible, el cost de fer més curt un transistor es nota justament quan hauria d’estar apagat."
+  },
+  "2026-11-25": {
+    "es": "En un enlace óptico, el brillo que queda después de cada pulso puede estropear el mensaje. En cambio, para contar los disparos de una neurona electrónica o distinguir ritmos con nanopartículas de oro, interesa que cada pulso deje huella. ¿Cuánto tiempo conviene que dure?",
+    "en": "How soon would you like a signal to fade? A little afterglow can slow down an optical link, yet a trace of the last pulse is just what you need to write to a magnetic track or tell two rhythms apart with gold nanoparticles.",
+    "ca": "Quant de temps et convé que dure un senyal? Si la llum tarda a apagar-se, pot alentir un enllaç òptic. En canvi, aprofitar el rastre de l’últim pols permet escriure en una pista magnètica o distingir dos ritmes amb nanopartícules d’or."
   }
 }

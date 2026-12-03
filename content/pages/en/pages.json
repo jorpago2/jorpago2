@@ -577,5 +577,15 @@
     "weekStart": "2026-11-18",
     "weekEnd": "2026-11-25",
     "coverDoi": "10.1063/5.0345785"
+  },
+  {
+    "id": "post-week-2026-11-25",
+    "slug": "blog-2026-11-25",
+    "title": "What lingers between two pulses",
+    "description": "How soon would you like a signal to fade? A little afterglow can slow down an optical link, yet a trace of the last pulse is just what you need to write to a magnetic track or tell two rhythms apart with gold nanoparticles.",
+    "modified": "2026-12-03T00:00:00",
+    "weekStart": "2026-11-25",
+    "weekEnd": "2026-12-02",
+    "coverDoi": "10.1038/s41565-026-02311-0"
   }
 ]
