@@ -25,6 +25,7 @@ WEEKLY_TEASERS = json.loads(METADATA_PATH.with_name("weekly-teasers-2026.json").
 METADATA = DATA["articles"]
 INSTITUTIONS = DATA["institutions"]
 COUNTRIES = {
+    "CZ": ("Chequia", "Czechia", "Txèquia"), "IL": ("Israel", "Israel", "Israel"),
     "IT": ("Italia", "Italy", "Itàlia"),
     "AU": ("Australia", "Australia", "Austràlia"), "CN": ("China", "China", "Xina"),
     "BE": ("Bélgica", "Belgium", "Bèlgica"), "CA": ("Canadá", "Canada", "Canadà"),

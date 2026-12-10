@@ -587,5 +587,15 @@
     "weekStart": "2026-11-25",
     "weekEnd": "2026-12-02",
     "coverDoi": "10.1038/s41565-026-02311-0"
+  },
+  {
+    "id": "post-week-2026-12-02",
+    "slug": "blog-2026-12-02",
+    "title": "From one layer to the next",
+    "description": "How often can you afford to switch waveguides on a chip? Even the colour of the light makes a difference. A closer look at what happens between layers also turns up a way to read a graphene memory and a clue as to why a beam can lose focus long after you’ve finished adjusting the voltages.",
+    "modified": "2026-12-10T00:00:00",
+    "weekStart": "2026-12-02",
+    "weekEnd": "2026-12-09",
+    "coverDoi": "10.1038/s41586-026-11355-0"
   }
 ]

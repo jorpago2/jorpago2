@@ -566,5 +566,15 @@
     "weekStart": "2026-11-25",
     "weekEnd": "2026-12-02",
     "coverDoi": "10.1038/s41565-026-02311-0"
+  },
+  {
+    "id": "post-week-2026-12-02",
+    "slug": "blog-2026-12-02",
+    "title": "D’una capa a l’altra",
+    "description": "Quantes vegades et podries permetre passar la llum d’una guia a una altra dins d’un xip? La resposta depén fins i tot del color. I, si continuem mirant què passa entre capes, trobem una manera de llegir una memòria de grafé i una pista per a entendre per què un feix es desenfoca encara que deixem quiets tots els comandaments.",
+    "modified": "2026-12-10T00:00:00",
+    "weekStart": "2026-12-02",
+    "weekEnd": "2026-12-09",
+    "coverDoi": "10.1038/s41586-026-11355-0"
   }
 ]

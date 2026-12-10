@@ -22346,6 +22346,481 @@
         ]
       },
       "versionOfRecordDate": "2026-12-01"
+    },
+    "10.1038/s41586-026-11355-0": {
+      "reference": {
+        "title": [
+          "Wafer-scale III–V-on-silicon nitride quantum photonic platform"
+        ],
+        "container-title": [
+          "Nature"
+        ],
+        "volume": "660",
+        "issue": "8143",
+        "page": "78-84",
+        "author": [
+          {
+            "given": "Lillian",
+            "family": "Thiel"
+          },
+          {
+            "given": "Boqiang",
+            "family": "Shen"
+          },
+          {
+            "given": "Jasper R.",
+            "family": "Venneberg"
+          },
+          {
+            "given": "Melissa A.",
+            "family": "Guidry"
+          },
+          {
+            "given": "Nic",
+            "family": "Arnaud"
+          },
+          {
+            "given": "Adam",
+            "family": "Slater"
+          },
+          {
+            "given": "Lucas",
+            "family": "Wang"
+          },
+          {
+            "given": "Xuefeng",
+            "family": "Li"
+          },
+          {
+            "given": "Joshua E.",
+            "family": "Castro"
+          },
+          {
+            "given": "Yiming",
+            "family": "Pang"
+          },
+          {
+            "given": "Max",
+            "family": "Meunier"
+          },
+          {
+            "given": "Sahil D.",
+            "family": "Patel"
+          },
+          {
+            "given": "Yang",
+            "family": "Shen"
+          },
+          {
+            "given": "Theodore",
+            "family": "Morin"
+          },
+          {
+            "given": "Igor",
+            "family": "Kudelin"
+          },
+          {
+            "given": "Bowen",
+            "family": "Song"
+          },
+          {
+            "given": "Kaustubh",
+            "family": "Asawa"
+          },
+          {
+            "given": "John E.",
+            "family": "Bowers"
+          },
+          {
+            "given": "Kerry",
+            "family": "Vahala"
+          },
+          {
+            "given": "Nergis",
+            "family": "Mavalvala"
+          },
+          {
+            "given": "Xinghui",
+            "family": "Yin"
+          },
+          {
+            "given": "Steven M.",
+            "family": "Bowers"
+          },
+          {
+            "given": "Minh A.",
+            "family": "Tran"
+          },
+          {
+            "given": "Tin",
+            "family": "Komljenovic"
+          },
+          {
+            "given": "Galan",
+            "family": "Moody"
+          }
+        ]
+      },
+      "versionOfRecordDate": "2026-12-02",
+      "backgroundReading": {
+        "doi": "10.1088/2515-7647/ad7cae",
+        "title": "A methodical approach to design adiabatic waveguide couplers for heterogeneous integrated photonics",
+        "journal": "Journal of Physics: Photonics",
+        "year": 2024
+      },
+      "figure": {
+        "url": "https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41586-026-11355-0/MediaObjects/41586_2026_11355_Fig1_HTML.png",
+        "source": "https://www.nature.com/articles/s41586-026-11355-0/figures/1",
+        "number": "1",
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "caption": "Waveguides and components on the chip, with measured losses for propagation and transfer between layers.",
+        "localizedCaptions": {
+          "es": "Guías y componentes de la plataforma, con las pérdidas medidas al propagar la luz y al pasar de una capa a otra.",
+          "en": "Waveguides and components on the chip, with measured losses for propagation and transfer between layers.",
+          "ca": "Guies i components de la plataforma, amb les pèrdues mesurades en propagar la llum i en passar d’una capa a l’altra."
+        },
+        "socialImage": {
+          "url": "https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41586-026-11355-0/MediaObjects/41586_2026_11355_Fig1_HTML.png",
+          "width": 2167,
+          "height": 1104,
+          "type": "image/png"
+        }
+      }
+    },
+    "10.1038/s41563-026-02826-w": {
+      "reference": {
+        "title": [
+          "A sliding ferroelectric resonant tunnel junction"
+        ],
+        "container-title": [
+          "Nature Materials"
+        ],
+        "author": [
+          {
+            "given": "Noam",
+            "family": "Raab"
+          },
+          {
+            "given": "Renu",
+            "family": "Yadav"
+          },
+          {
+            "given": "Yakov",
+            "family": "Bloch"
+          },
+          {
+            "given": "Youngki",
+            "family": "Yeo"
+          },
+          {
+            "given": "Chen Verbizky",
+            "family": "Maoz"
+          },
+          {
+            "given": "Yoav",
+            "family": "Sharaby"
+          },
+          {
+            "given": "Iva",
+            "family": "Plutnarová"
+          },
+          {
+            "given": "Zdeněk",
+            "family": "Sofer"
+          },
+          {
+            "given": "Kenji",
+            "family": "Watanabe"
+          },
+          {
+            "given": "Takashi",
+            "family": "Taniguchi"
+          },
+          {
+            "given": "Moshe",
+            "family": "Ben Shalom"
+          }
+        ]
+      },
+      "versionOfRecordDate": "2026-12-07",
+      "backgroundReading": {
+        "doi": "10.1038/nnano.2014.187",
+        "title": "Twist-controlled resonant tunnelling in graphene/boron nitride/graphene heterostructures",
+        "journal": "Nature Nanotechnology",
+        "year": 2014
+      },
+      "figure": {
+        "url": "https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41563-026-02826-w/MediaObjects/41563_2026_2826_Fig1_HTML.png",
+        "source": "https://www.nature.com/articles/s41563-026-02826-w/figures/1",
+        "number": "1",
+        "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+        "caption": "Graphene and boron nitride junction with current density measured as the voltage is swept in both directions.",
+        "localizedCaptions": {
+          "es": "Unión de grafeno y nitruro de boro. Las curvas muestran cómo cambia la corriente al barrer la tensión en ambos sentidos.",
+          "en": "Graphene and boron nitride junction with current density measured as the voltage is swept in both directions.",
+          "ca": "Unió de grafé i nitrur de bor. Les corbes mostren com varia el corrent en recórrer les tensions en els dos sentits."
+        }
+      }
+    },
+    "10.1038/s41467-026-79972-x": {
+      "reference": {
+        "title": [
+          "Toward scalable and bias-stable optical phased arrays on lithium tantalate"
+        ],
+        "container-title": [
+          "Nature Communications"
+        ],
+        "volume": "17",
+        "issue": "1",
+        "article-number": "12305",
+        "author": [
+          {
+            "given": "Gongcheng",
+            "family": "Yue"
+          },
+          {
+            "given": "Xuqiang",
+            "family": "Wang"
+          },
+          {
+            "given": "Yangming",
+            "family": "Zhan"
+          },
+          {
+            "given": "Yihan",
+            "family": "Miao"
+          },
+          {
+            "given": "Bowen",
+            "family": "Chen"
+          },
+          {
+            "given": "Weiran",
+            "family": "Zhou"
+          },
+          {
+            "given": "Phatham",
+            "family": "Loahavilai"
+          },
+          {
+            "given": "Jiachen",
+            "family": "Cai"
+          },
+          {
+            "given": "Siyuan",
+            "family": "Yu"
+          },
+          {
+            "given": "Chengli",
+            "family": "Wang"
+          },
+          {
+            "given": "Xin",
+            "family": "Ou"
+          },
+          {
+            "given": "Yang",
+            "family": "Li"
+          }
+        ]
+      },
+      "versionOfRecordDate": "2026-12-08",
+      "backgroundReading": {
+        "doi": "10.1038/s41586-024-07369-1",
+        "title": "Lithium tantalate photonic integrated circuits for volume manufacturing",
+        "journal": "Nature",
+        "year": 2024
+      },
+      "figure": {
+        "url": "https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41467-026-79972-x/MediaObjects/41467_2026_79972_Fig6_HTML.png",
+        "source": "https://www.nature.com/articles/s41467-026-79972-x/figures/6",
+        "number": "6",
+        "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+        "caption": "Main peak relative to the side lobes over a hundred hours, comparison of coated and uncoated arrays, and beam steering measurements.",
+        "localizedCaptions": {
+          "es": "Contraste entre el máximo principal y los laterales durante cien horas, comparación con y sin recubrimiento y medidas de barrido del haz.",
+          "en": "Main peak relative to the side lobes over a hundred hours, comparison of coated and uncoated arrays, and beam steering measurements.",
+          "ca": "Contrast entre el màxim principal i els laterals durant cent hores, comparació entre els dos dispositius i mesures d’escombratge del feix."
+        }
+      }
+    },
+    "10.1038/s41566-026-02058-z": {
+      "reference": {
+        "title": [
+          "Wafer-scale ultrahigh-efficiency InGaN red micro-light-emitting diodes with reversed efficiency size effect for microdisplays"
+        ],
+        "container-title": [
+          "Nature Photonics"
+        ],
+        "author": [
+          {
+            "given": "Panpan",
+            "family": "Li"
+          },
+          {
+            "given": "Hongjian",
+            "family": "Li"
+          },
+          {
+            "given": "Chunyu",
+            "family": "Liu"
+          },
+          {
+            "given": "Yang",
+            "family": "Su"
+          },
+          {
+            "given": "Zihan",
+            "family": "Xia"
+          },
+          {
+            "given": "Guanqi",
+            "family": "Li"
+          },
+          {
+            "given": "Jinjian",
+            "family": "Yan"
+          },
+          {
+            "given": "Yunpeng",
+            "family": "Ge"
+          },
+          {
+            "given": "Sen",
+            "family": "Wang"
+          },
+          {
+            "given": "Xu",
+            "family": "Yang"
+          },
+          {
+            "given": "Jinchai",
+            "family": "Li"
+          },
+          {
+            "given": "Zhaoxia",
+            "family": "Bi"
+          },
+          {
+            "given": "Kai",
+            "family": "Huang"
+          },
+          {
+            "given": "Rong",
+            "family": "Zhang"
+          }
+        ]
+      },
+      "versionOfRecordDate": "2026-12-02"
+    },
+    "10.1038/s41566-026-02067-y": {
+      "reference": {
+        "title": [
+          "Reversible and non-volatile photoluminescence modulation through cation migration in layered protonated GaN"
+        ],
+        "container-title": [
+          "Nature Photonics"
+        ],
+        "author": [
+          {
+            "given": "Jongbum",
+            "family": "Won"
+          },
+          {
+            "given": "Jihoon",
+            "family": "Han"
+          },
+          {
+            "given": "Taeyoung",
+            "family": "Kim"
+          },
+          {
+            "given": "Jihong",
+            "family": "Bae"
+          },
+          {
+            "given": "Seokmin",
+            "family": "Park"
+          },
+          {
+            "given": "Giyeok",
+            "family": "Lee"
+          },
+          {
+            "given": "Tae Joon",
+            "family": "Kim"
+          },
+          {
+            "given": "Bokyeong",
+            "family": "Kim"
+          },
+          {
+            "given": "Hong",
+            "family": "Choi"
+          },
+          {
+            "given": "Gyu Won",
+            "family": "Kim"
+          },
+          {
+            "given": "Sunggeun",
+            "family": "Jo"
+          },
+          {
+            "given": "Dana",
+            "family": "Jin"
+          },
+          {
+            "given": "Dohyun",
+            "family": "Kim"
+          },
+          {
+            "given": "Seunghun",
+            "family": "Kang"
+          },
+          {
+            "given": "Tae-Sung",
+            "family": "Bae"
+          },
+          {
+            "given": "Yunseok",
+            "family": "Kim"
+          },
+          {
+            "given": "Hong-Gyu",
+            "family": "Park"
+          },
+          {
+            "given": "Young Jin",
+            "family": "Choi"
+          },
+          {
+            "given": "Myung Joon",
+            "family": "Han"
+          },
+          {
+            "given": "Heejun",
+            "family": "Yang"
+          },
+          {
+            "given": "Jong-Young",
+            "family": "Kim"
+          },
+          {
+            "given": "Young-Min",
+            "family": "Kim"
+          },
+          {
+            "given": "Aloysius",
+            "family": "Soon"
+          },
+          {
+            "given": "Wooyoung",
+            "family": "Shim"
+          }
+        ]
+      },
+      "versionOfRecordDate": "2026-12-02"
     }
   },
   "institutions": {
@@ -22829,6 +23304,101 @@
         "https://en.ustc.edu.cn/",
         "University of Science and Technology of China",
         "CN"
+      ]
+    ],
+    "10.1038/s41586-026-11355-0": [
+      [
+        "https://www.ucsb.edu/",
+        "University of California, Santa Barbara",
+        "US"
+      ],
+      [
+        "https://www.nexusphotonics.com/",
+        "Nexus Photonics",
+        "US"
+      ],
+      [
+        "https://ligolab.mit.edu/",
+        "LIGO",
+        "US"
+      ],
+      [
+        "https://www.mit.edu/",
+        "Massachusetts Institute of Technology",
+        "US"
+      ],
+      [
+        "https://www.virginia.edu/",
+        "University of Virginia",
+        "US"
+      ],
+      [
+        "https://www.caltech.edu/",
+        "California Institute of Technology",
+        "US"
+      ]
+    ],
+    "10.1038/s41563-026-02826-w": [
+      [
+        "https://www.linkedin.com/company/slidetro/",
+        "SlideTro",
+        "IL"
+      ],
+      [
+        "https://english.tau.ac.il/",
+        "Tel Aviv University",
+        "IL"
+      ],
+      [
+        "https://www.vscht.cz/?jazyk=en&lang=en",
+        "University of Chemistry and Technology, Prague",
+        "CZ"
+      ],
+      [
+        "https://www.nims.go.jp/eng/",
+        "National Institute for Materials Science",
+        "JP"
+      ]
+    ],
+    "10.1038/s41467-026-79972-x": [
+      [
+        "https://www.sysu.edu.cn/sysuen/",
+        "Sun Yat-sen University",
+        "CN"
+      ],
+      [
+        "https://www.tsinghua.edu.cn/en/",
+        "Tsinghua University",
+        "CN"
+      ],
+      [
+        "https://english.sim.cas.cn/",
+        "Shanghai Institute of Microsystem and Information Technology, Chinese Academy of Sciences",
+        "CN"
+      ],
+      [
+        "https://english.ucas.ac.cn/",
+        "University of Chinese Academy of Sciences",
+        "CN"
+      ],
+      [
+        "https://en.ustc.edu.cn/",
+        "University of Science and Technology of China",
+        "CN"
+      ]
+    ],
+    "10.1038/s41566-026-02058-z": [
+      [
+        "https://en.xmu.edu.cn/",
+        "Xiamen University",
+        "CN"
+      ]
+    ],
+    "10.1038/s41566-026-02067-y": [
+      [
+        "https://www.yonsei.ac.kr/en_sc/index.do",
+        "Yonsei University",
+        "KR"
       ]
     ]
   }

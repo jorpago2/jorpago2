@@ -238,5 +238,10 @@
     "es": "En un enlace óptico, el brillo que queda después de cada pulso puede estropear el mensaje. En cambio, para contar los disparos de una neurona electrónica o distinguir ritmos con nanopartículas de oro, interesa que cada pulso deje huella. ¿Cuánto tiempo conviene que dure?",
     "en": "How soon would you like a signal to fade? A little afterglow can slow down an optical link, yet a trace of the last pulse is just what you need to write to a magnetic track or tell two rhythms apart with gold nanoparticles.",
     "ca": "Quant de temps et convé que dure un senyal? Si la llum tarda a apagar-se, pot alentir un enllaç òptic. En canvi, aprofitar el rastre de l’últim pols permet escriure en una pista magnètica o distingir dos ritmes amb nanopartícules d’or."
+  },
+  "2026-12-02": {
+    "es": "¿Cuántas veces te puedes permitir pasar la luz de una guía a otra dentro de un chip? La respuesta depende hasta del color. Y, si seguimos mirando qué pasa entre capas, encontramos una forma de leer una memoria de grafeno y una pista para entender por qué un haz se desenfoca aunque dejemos quietos todos los mandos.",
+    "en": "How often can you afford to switch waveguides on a chip? Even the colour of the light makes a difference. A closer look at what happens between layers also turns up a way to read a graphene memory and a clue as to why a beam can lose focus long after you’ve finished adjusting the voltages.",
+    "ca": "Quantes vegades et podries permetre passar la llum d’una guia a una altra dins d’un xip? La resposta depén fins i tot del color. I, si continuem mirant què passa entre capes, trobem una manera de llegir una memòria de grafé i una pista per a entendre per què un feix es desenfoca encara que deixem quiets tots els comandaments."
   }
 }

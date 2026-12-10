@@ -566,5 +566,15 @@
     "weekStart": "2026-11-25",
     "weekEnd": "2026-12-02",
     "coverDoi": "10.1038/s41565-026-02311-0"
+  },
+  {
+    "id": "post-week-2026-12-02",
+    "slug": "blog-2026-12-02",
+    "title": "De una capa a otra",
+    "description": "¿Cuántas veces te puedes permitir pasar la luz de una guía a otra dentro de un chip? La respuesta depende hasta del color. Y, si seguimos mirando qué pasa entre capas, encontramos una forma de leer una memoria de grafeno y una pista para entender por qué un haz se desenfoca aunque dejemos quietos todos los mandos.",
+    "modified": "2026-12-10T00:00:00",
+    "weekStart": "2026-12-02",
+    "weekEnd": "2026-12-09",
+    "coverDoi": "10.1038/s41586-026-11355-0"
   }
 ]
