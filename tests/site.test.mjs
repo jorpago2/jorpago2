@@ -183,7 +183,7 @@ test("weekly editions exist in every language with matching dates and alternates
       assert.equal((html.match(/class="note-meta mention-source"/g) ?? []).length, 1);
       const figureSources = new Set();
       for (const [figure] of figures) {
-        assert.match(figure, /<img src="https:\/\/(?:media\.springernature\.com|cdn\.ncbi\.nlm\.nih\.gov|www\.frontiersin\.org|aipp\.silverchair-cdn\.com)\//);
+        assert.match(figure, /<img src="https:\/\/(?:media\.springernature\.com|cdn\.ncbi\.nlm\.nih\.gov|www\.frontiersin\.org|aipp\.silverchair-cdn\.com|(?:advanced\.)?onlinelibrary\.wiley\.com\/cms\/asset)\//);
         assert.match(figure, /href="https:\/\/creativecommons\.org\/licenses\//);
         assert.match(figure.match(/alt="([^"]*)"/)?.[1] ?? "", /\p{L}{2}/u);
         figureSources.add(figure.match(/<img src="([^"]+)"/)[1]);

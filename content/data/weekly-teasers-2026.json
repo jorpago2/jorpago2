@@ -243,5 +243,10 @@
     "es": "¿Cuántas veces te puedes permitir pasar la luz de una guía a otra dentro de un chip? La respuesta depende hasta del color. Y, si seguimos mirando qué pasa entre capas, encontramos una forma de leer una memoria de grafeno y una pista para entender por qué un haz se desenfoca aunque dejemos quietos todos los mandos.",
     "en": "How often can you afford to switch waveguides on a chip? Even the colour of the light makes a difference. A closer look at what happens between layers also turns up a way to read a graphene memory and a clue as to why a beam can lose focus long after you’ve finished adjusting the voltages.",
     "ca": "Quantes vegades et podries permetre passar la llum d’una guia a una altra dins d’un xip? La resposta depén fins i tot del color. I, si continuem mirant què passa entre capes, trobem una manera de llegir una memòria de grafé i una pista per a entendre per què un feix es desenfoca encara que deixem quiets tots els comandaments."
+  },
+  "2026-12-09": {
+    "es": "Un láser arranca con menos corriente a 45 °C que a 15 °C. Mientras tanto, en un condensador se distinguen ocho valores y una lámina de grafeno permite averiguar qué cifras pasaron por una pantalla antes de que apareciera el último ocho. ¿Cuánto conviene que dure un recuerdo?",
+    "en": "A laser needs less current to start lasing at 45 °C than at 15 °C. Elsewhere, a capacitor holds eight distinct values, while a sheet of graphene helps tell which digits flashed across a screen before the final eight. How long should a memory last?",
+    "ca": "Un làser s’engega amb menys corrent a 45 °C que a 15 °C. Mentrestant, un condensador permet distingir huit valors i una làmina de grafé ajuda a esbrinar quines xifres han passat per una pantalla abans que hi apareguera l’últim huit. Quant convé que dure un record?"
   }
 }

@@ -576,5 +576,15 @@
     "weekStart": "2026-12-02",
     "weekEnd": "2026-12-09",
     "coverDoi": "10.1038/s41586-026-11355-0"
+  },
+  {
+    "id": "post-week-2026-12-09",
+    "slug": "blog-2026-12-09",
+    "title": "Un làser al qual li prova la calor i dues maneres de guardar un número",
+    "description": "Un làser s’engega amb menys corrent a 45 °C que a 15 °C. Mentrestant, un condensador permet distingir huit valors i una làmina de grafé ajuda a esbrinar quines xifres han passat per una pantalla abans que hi apareguera l’últim huit. Quant convé que dure un record?",
+    "modified": "2026-12-17T00:00:00",
+    "weekStart": "2026-12-09",
+    "weekEnd": "2026-12-16",
+    "coverDoi": "10.1002/lpor.72329"
   }
 ]

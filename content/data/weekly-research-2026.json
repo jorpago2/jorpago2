@@ -22821,6 +22821,433 @@
         ]
       },
       "versionOfRecordDate": "2026-12-02"
+    },
+    "10.1002/lpor.72329": {
+      "reference": {
+        "title": [
+          "Single‐Mode Control of High‐Speed and Low‐Threshold III–V/Si Quantum Dot Microring Lasers via Azimuthal Gratings"
+        ],
+        "container-title": [
+          "Laser & Photonics Reviews"
+        ],
+        "article-number": "e72329",
+        "author": [
+          {
+            "given": "Xucheng",
+            "family": "Yang"
+          },
+          {
+            "given": "Yingtao",
+            "family": "Hu"
+          },
+          {
+            "given": "Eunso",
+            "family": "Shin"
+          },
+          {
+            "given": "Antoine",
+            "family": "Descos"
+          },
+          {
+            "given": "Yatiraj",
+            "family": "Ramanujam"
+          },
+          {
+            "given": "Bassem",
+            "family": "Tossoun"
+          },
+          {
+            "given": "Yuan",
+            "family": "Yuan"
+          },
+          {
+            "given": "Geza",
+            "family": "Kurczveil"
+          },
+          {
+            "given": "Jonathan",
+            "family": "Wierer"
+          },
+          {
+            "given": "Ray",
+            "family": "Beausoleil"
+          },
+          {
+            "given": "Di",
+            "family": "Liang"
+          },
+          {
+            "given": "Stanley",
+            "family": "Cheung"
+          }
+        ]
+      },
+      "versionOfRecordDate": "2026-12-09",
+      "backgroundReading": {
+        "doi": "10.1364/oe.23.005335",
+        "title": "Grating integrated single mode microring laser",
+        "journal": "Optics Express",
+        "year": 2015
+      },
+      "figure": {
+        "url": "https://onlinelibrary.wiley.com/cms/asset/25c04f6e-9956-40b8-a9b8-dd7bd838cd93/lpor72329-fig-0010-m.jpg",
+        "source": "https://onlinelibrary.wiley.com/doi/full/10.1002/lpor.72329#lpor72329-fig-0010",
+        "number": "10",
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "caption": "As the laser mount warms up, peak optical power falls. The threshold current reaches a minimum between 45 and 50 °C before rising again.",
+        "localizedCaptions": {
+          "es": "Al calentar el soporte del láser disminuye la potencia óptica máxima, mientras que la corriente de umbral alcanza su mínimo entre 45 y 50 °C y después vuelve a subir.",
+          "en": "As the laser mount warms up, peak optical power falls. The threshold current reaches a minimum between 45 and 50 °C before rising again.",
+          "ca": "Quan s’escalfa el suport del làser, la potència òptica màxima baixa, mentre que el corrent de llindar arriba al mínim entre 45 i 50 °C i després torna a pujar."
+        },
+        "width": 1440,
+        "height": 668,
+        "socialImage": {
+          "url": "https://onlinelibrary.wiley.com/cms/asset/25c04f6e-9956-40b8-a9b8-dd7bd838cd93/lpor72329-fig-0010-m.jpg",
+          "width": 1440,
+          "height": 668,
+          "type": "image/jpeg"
+        }
+      }
+    },
+    "10.1002/aelm.70678": {
+      "reference": {
+        "title": [
+          "Relaxor Material for Neuromorphic Memcapacitor"
+        ],
+        "container-title": [
+          "Advanced Electronic Materials"
+        ],
+        "article-number": "e70678",
+        "author": [
+          {
+            "given": "Long",
+            "family": "Cheng"
+          },
+          {
+            "given": "Haoyuan",
+            "family": "Ma"
+          },
+          {
+            "given": "Shenglan",
+            "family": "Hao"
+          },
+          {
+            "given": "Arthur",
+            "family": "Chaudron"
+          },
+          {
+            "given": "Jianquan",
+            "family": "Liu"
+          },
+          {
+            "given": "Oana",
+            "family": "Condurache"
+          },
+          {
+            "given": "Abdullah",
+            "family": "Al‐Barakaty"
+          },
+          {
+            "given": "Benjamin",
+            "family": "Carcan"
+          },
+          {
+            "given": "Mimoun",
+            "family": "EL Marssi"
+          },
+          {
+            "given": "Laurent",
+            "family": "Bellaiche"
+          },
+          {
+            "given": "Charles",
+            "family": "Paillard"
+          },
+          {
+            "given": "Stéphane",
+            "family": "Fusil"
+          },
+          {
+            "given": "Vincent",
+            "family": "Garcia"
+          },
+          {
+            "given": "Houssny",
+            "family": "Bouyanfif"
+          },
+          {
+            "given": "Mojca",
+            "family": "Otonic̆ar"
+          },
+          {
+            "given": "Brahim",
+            "family": "Dkhil"
+          },
+          {
+            "given": "Bobo",
+            "family": "Tian"
+          }
+        ]
+      },
+      "versionOfRecordDate": "2026-12-11",
+      "backgroundReading": {
+        "doi": "10.1002/exp.20220126",
+        "title": "Ultralow‐power in‐memory computing based on ferroelectric memcapacitor network",
+        "journal": "Exploration",
+        "year": 2023
+      },
+      "figure": {
+        "url": "https://advanced.onlinelibrary.wiley.com/cms/asset/0ab5c496-d7f9-4264-ba35-f1fb8e8cfc0b/aelm70678-fig-0002-m.jpg",
+        "source": "https://advanced.onlinelibrary.wiley.com/doi/full/10.1002/aelm.70678#aelm70678-fig-0002",
+        "number": "2",
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "caption": "Electrical pulses change the capacitance. In panel d, all eight levels remain distinct for just over a hundred seconds, even as some drift.",
+        "localizedCaptions": {
+          "es": "Los pulsos eléctricos modifican la capacidad del condensador. En el panel d se distinguen los ocho niveles durante algo más de cien segundos, aunque algunos van cambiando con el tiempo.",
+          "en": "Electrical pulses change the capacitance. In panel d, all eight levels remain distinct for just over a hundred seconds, even as some drift.",
+          "ca": "Els polsos elèctrics modifiquen la capacitat del condensador. En el panell d es distingeixen els huit nivells durant poc més de cent segons, tot i que alguns van canviant amb el temps."
+        },
+        "width": 1640,
+        "height": 1392
+      }
+    },
+    "10.1002/adfm.80246": {
+      "reference": {
+        "title": [
+          "Graphene Aqueous Chemimemristor for Robust Electrochemical Reservoir Computing"
+        ],
+        "container-title": [
+          "Advanced Functional Materials"
+        ],
+        "article-number": "e80246",
+        "author": [
+          {
+            "given": "Senlin",
+            "family": "Tang"
+          },
+          {
+            "given": "Yedam",
+            "family": "Lee"
+          },
+          {
+            "given": "Chansu",
+            "family": "Kim"
+          },
+          {
+            "given": "Ali",
+            "family": "Esfandiar"
+          },
+          {
+            "given": "Harsha",
+            "family": "Parchani"
+          },
+          {
+            "given": "Sergei",
+            "family": "Nesterenko"
+          },
+          {
+            "given": "C. H.",
+            "family": "Lee"
+          },
+          {
+            "given": "Hongwei",
+            "family": "Tan"
+          },
+          {
+            "given": "Paul W. M.",
+            "family": "Blom"
+          },
+          {
+            "given": "Yongkang",
+            "family": "Wang"
+          },
+          {
+            "given": "Mischa",
+            "family": "Bonn"
+          }
+        ]
+      },
+      "versionOfRecordDate": "2026-12-15",
+      "backgroundReading": {
+        "doi": "10.1073/pnas.2314347121",
+        "title": "Aqueous chemimemristor based on proton-permeable graphene membranes",
+        "journal": "Proceedings of the National Academy of Sciences",
+        "year": 2024
+      },
+      "figure": {
+        "url": "https://advanced.onlinelibrary.wiley.com/cms/asset/7a692a5e-331e-449d-8dd6-aa9589f25f14/adfm80246-fig-0003-m.jpg",
+        "source": "https://advanced.onlinelibrary.wiley.com/doi/full/10.1002/adfm.80246#adfm80246-fig-0003",
+        "number": "3",
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "caption": "The graphene device responds to sixteen pulse patterns. Panels e and f show how the system distinguishes six digit sequences ending in eight and which ones it confuses.",
+        "localizedCaptions": {
+          "es": "El dispositivo de grafeno responde a dieciséis secuencias de pulsos. Los paneles e y f muestran cómo se distinguen seis secuencias de cifras que acaban en ocho y en qué casos se confunden.",
+          "en": "The graphene device responds to sixteen pulse patterns. Panels e and f show how the system distinguishes six digit sequences ending in eight and which ones it confuses.",
+          "ca": "El dispositiu de grafé respon a setze seqüències de polsos. Els panells e i f mostren com es distingeixen sis seqüències de xifres que acaben en huit i en quins casos es confonen."
+        },
+        "width": 1640,
+        "height": 1308
+      }
+    },
+    "10.1002/adom.72168": {
+      "reference": {
+        "title": [
+          "Post‐Fabrication Nucleation Control for Deterministic Crystallization of Confined Sb₂S₃ Photonic Structures"
+        ],
+        "container-title": [
+          "Advanced Optical Materials"
+        ],
+        "article-number": "e72168",
+        "author": [
+          {
+            "given": "Christian",
+            "family": "Valencia"
+          },
+          {
+            "given": "Bruno",
+            "family": "Figeys"
+          },
+          {
+            "given": "Sandeep",
+            "family": "Saseendran"
+          },
+          {
+            "given": "Gokhan",
+            "family": "Kara"
+          },
+          {
+            "given": "Florian",
+            "family": "Maudet"
+          },
+          {
+            "given": "Xavier",
+            "family": "Rottenberg"
+          },
+          {
+            "given": "Pol",
+            "family": "Van Dorpe"
+          }
+        ]
+      },
+      "versionOfRecordDate": "2026-12-09"
+    },
+    "10.1038/s41563-026-02821-1": {
+      "reference": {
+        "title": [
+          "Low-energy in-memory computing with high-resistance and low-current memristor arrays"
+        ],
+        "container-title": [
+          "Nature Materials"
+        ],
+        "author": [
+          {
+            "given": "Yichun",
+            "family": "Xu"
+          },
+          {
+            "given": "Wenhao",
+            "family": "Song"
+          },
+          {
+            "given": "Zixu",
+            "family": "Wang"
+          },
+          {
+            "given": "Zihan",
+            "family": "Wang"
+          },
+          {
+            "given": "Tong",
+            "family": "Wang"
+          },
+          {
+            "given": "Byeongsoo",
+            "family": "Kang"
+          },
+          {
+            "given": "Davide",
+            "family": "Rossetti"
+          },
+          {
+            "given": "Murat",
+            "family": "Pamuk"
+          },
+          {
+            "given": "Krishnamurthy",
+            "family": "Mahalingam"
+          },
+          {
+            "given": "Cynthia",
+            "family": "Bowers"
+          },
+          {
+            "given": "Chuqiao",
+            "family": "Shi"
+          },
+          {
+            "given": "Seung Ju",
+            "family": "Kim"
+          },
+          {
+            "given": "Ruoyu",
+            "family": "Zhao"
+          },
+          {
+            "given": "Ye",
+            "family": "Zhuo"
+          },
+          {
+            "given": "Han-Ting",
+            "family": "Liao"
+          },
+          {
+            "given": "Jian",
+            "family": "Zhao"
+          },
+          {
+            "given": "Cameron S.",
+            "family": "Jorgensen"
+          },
+          {
+            "given": "Alon",
+            "family": "Ascoli"
+          },
+          {
+            "given": "Fernando",
+            "family": "Corinto"
+          },
+          {
+            "given": "Wei",
+            "family": "Wu"
+          },
+          {
+            "given": "Qiangfei",
+            "family": "Xia"
+          },
+          {
+            "given": "Ajit K.",
+            "family": "Roy"
+          },
+          {
+            "given": "Yu-Tsun",
+            "family": "Shao"
+          },
+          {
+            "given": "R. Stanley",
+            "family": "Williams"
+          },
+          {
+            "given": "Sabyasachi",
+            "family": "Ganguli"
+          },
+          {
+            "given": "J. Joshua",
+            "family": "Yang"
+          }
+        ]
+      },
+      "versionOfRecordDate": "2026-12-14"
     }
   },
   "institutions": {
@@ -23399,6 +23826,97 @@
         "https://www.yonsei.ac.kr/en_sc/index.do",
         "Yonsei University",
         "KR"
+      ]
+    ],
+    "10.1002/lpor.72329": [
+      [
+        "https://www.ncsu.edu/",
+        "North Carolina State University",
+        "US"
+      ],
+      [
+        "https://www.hpe.com/us/en/hewlett-packard-labs.html",
+        "Hewlett Packard Labs",
+        "US"
+      ],
+      [
+        "https://umich.edu/",
+        "University of Michigan",
+        "US"
+      ],
+      [
+        "https://www.northeastern.edu/",
+        "Northeastern University",
+        "US"
+      ]
+    ],
+    "10.1002/aelm.70678": [
+      [
+        "https://www.universite-paris-saclay.fr/",
+        "Université Paris-Saclay",
+        "FR"
+      ],
+      [
+        "https://www.centralesupelec.fr/",
+        "CentraleSupélec",
+        "FR"
+      ],
+      [
+        "https://www.cnrs.fr/",
+        "CNRS",
+        "FR"
+      ],
+      [
+        "https://www.thalesgroup.com/",
+        "Thales",
+        "FR"
+      ],
+      [
+        "https://www.u-picardie.fr/",
+        "Université de Picardie Jules Verne",
+        "FR"
+      ],
+      [
+        "https://english.ecnu.edu.cn/",
+        "East China Normal University",
+        "CN"
+      ],
+      [
+        "https://uqu.edu.sa/en",
+        "Umm Al-Qura University",
+        "SA"
+      ],
+      [
+        "https://www.uark.edu/",
+        "University of Arkansas",
+        "US"
+      ],
+      [
+        "https://english.tau.ac.il/",
+        "Tel Aviv University",
+        "IL"
+      ],
+      [
+        "https://www.ijs.si/ijsw/JSI",
+        "Jožef Stefan Institute",
+        "SI"
+      ],
+      [
+        "https://www.mps.si/en/",
+        "Jožef Stefan International Postgraduate School",
+        "SI"
+      ]
+    ],
+    "10.1002/adfm.80246": [
+      [
+        "https://www.mpip-mainz.mpg.de/en",
+        "Max Planck Institute for Polymer Research",
+        "DE"
+      ],
+      [
+        "https://en.whu.edu.cn/",
+        "Wuhan University",
+        "CN"
       ]
     ]
   }

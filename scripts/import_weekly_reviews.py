@@ -26,6 +26,7 @@ METADATA = DATA["articles"]
 INSTITUTIONS = DATA["institutions"]
 COUNTRIES = {
     "CZ": ("Chequia", "Czechia", "Txèquia"), "IL": ("Israel", "Israel", "Israel"),
+    "SI": ("Eslovenia", "Slovenia", "Eslovènia"), "FR": ("Francia", "France", "França"),
     "IT": ("Italia", "Italy", "Itàlia"),
     "AU": ("Australia", "Australia", "Austràlia"), "CN": ("China", "China", "Xina"),
     "BE": ("Bélgica", "Belgium", "Bèlgica"), "CA": ("Canadá", "Canada", "Canadà"),

@@ -576,5 +576,15 @@
     "weekStart": "2026-12-02",
     "weekEnd": "2026-12-09",
     "coverDoi": "10.1038/s41586-026-11355-0"
+  },
+  {
+    "id": "post-week-2026-12-09",
+    "slug": "blog-2026-12-09",
+    "title": "Un láser al que le sienta bien el calor y dos maneras de guardar un número",
+    "description": "Un láser arranca con menos corriente a 45 °C que a 15 °C. Mientras tanto, en un condensador se distinguen ocho valores y una lámina de grafeno permite averiguar qué cifras pasaron por una pantalla antes de que apareciera el último ocho. ¿Cuánto conviene que dure un recuerdo?",
+    "modified": "2026-12-17T00:00:00",
+    "weekStart": "2026-12-09",
+    "weekEnd": "2026-12-16",
+    "coverDoi": "10.1002/lpor.72329"
   }
 ]

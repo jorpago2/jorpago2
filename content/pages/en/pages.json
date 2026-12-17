@@ -597,5 +597,15 @@
     "weekStart": "2026-12-02",
     "weekEnd": "2026-12-09",
     "coverDoi": "10.1038/s41586-026-11355-0"
+  },
+  {
+    "id": "post-week-2026-12-09",
+    "slug": "blog-2026-12-09",
+    "title": "A laser that likes the heat and two ways to store a number",
+    "description": "A laser needs less current to start lasing at 45 °C than at 15 °C. Elsewhere, a capacitor holds eight distinct values, while a sheet of graphene helps tell which digits flashed across a screen before the final eight. How long should a memory last?",
+    "modified": "2026-12-17T00:00:00",
+    "weekStart": "2026-12-09",
+    "weekEnd": "2026-12-16",
+    "coverDoi": "10.1002/lpor.72329"
   }
 ]
