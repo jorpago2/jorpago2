@@ -607,5 +607,15 @@
     "weekStart": "2026-12-09",
     "weekEnd": "2026-12-16",
     "coverDoi": "10.1002/lpor.72329"
+  },
+  {
+    "id": "post-week-2026-12-16",
+    "slug": "blog-2026-12-16",
+    "title": "Light beyond the waveguide core, fine-tuning a synapse and memory in MoS₂",
+    "description": "Some of the light in a waveguide travels outside the core. Could we put it to work amplifying the signal? We also look at how a synapse could come within 0.07 µS of its target and a flake that responds in two different ways to the same laser.",
+    "modified": "2026-12-23T00:00:00",
+    "weekStart": "2026-12-16",
+    "weekEnd": "2026-12-23",
+    "coverDoi": "10.1002/nap2.70421"
   }
 ]

@@ -586,5 +586,15 @@
     "weekStart": "2026-12-09",
     "weekEnd": "2026-12-16",
     "coverDoi": "10.1002/lpor.72329"
+  },
+  {
+    "id": "post-week-2026-12-16",
+    "slug": "blog-2026-12-16",
+    "title": "La llum que trau el cap per la guia, l’ajust d’una sinapsi i la memòria del MoS₂",
+    "description": "Una part de la llum viatja per fora del nucli d’una guia. La podríem aprofitar per a amplificar el senyal? També ens acostem a una sinapsi que, segons els càlculs, es queda a 0,07 µS del valor buscat i a una làmina que respon de dos maneres al mateix làser.",
+    "modified": "2026-12-23T00:00:00",
+    "weekStart": "2026-12-16",
+    "weekEnd": "2026-12-23",
+    "coverDoi": "10.1002/nap2.70421"
   }
 ]

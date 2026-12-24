@@ -23248,6 +23248,343 @@
         ]
       },
       "versionOfRecordDate": "2026-12-14"
+    },
+    "10.1002/nap2.70421": {
+      "reference": {
+        "title": [
+          "Hybrid Active‐Cladding Lithium Niobate‐On‐Insulator Waveguide Amplifier for High‐Gain On‐Chip Optical Amplification"
+        ],
+        "container-title": [
+          "Nanophotonics"
+        ],
+        "volume": "15",
+        "issue": "24",
+        "article-number": "e70421",
+        "author": [
+          {
+            "given": "Yuqing",
+            "family": "Zhao"
+          },
+          {
+            "given": "Yu",
+            "family": "Yan"
+          },
+          {
+            "given": "Ziming",
+            "family": "Dong"
+          },
+          {
+            "given": "Guoqing",
+            "family": "Sun"
+          },
+          {
+            "given": "Yaxin",
+            "family": "Wang"
+          },
+          {
+            "given": "Lei",
+            "family": "Ding"
+          },
+          {
+            "given": "Liqin",
+            "family": "Tang"
+          },
+          {
+            "given": "Guofu",
+            "family": "Hou"
+          },
+          {
+            "given": "Yigang",
+            "family": "Li"
+          }
+        ]
+      },
+      "versionOfRecordDate": "2026-12-22",
+      "backgroundReading": {
+        "doi": "10.1364/ol.420250",
+        "title": "Efficient erbium-doped thin-film lithium niobate waveguide amplifiers",
+        "journal": "Optics Letters",
+        "year": 2021
+      },
+      "figure": {
+        "url": "https://onlinelibrary.wiley.com/cms/asset/1f82d6e4-c62f-4989-9a66-c1afe12fc00b/nap270421-fig-0007-m.jpg",
+        "source": "https://onlinelibrary.wiley.com/doi/10.1002/nap2.70421#nap270421-fig-0007",
+        "number": "7",
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "caption": "Fabrication of the alumina-clad lithium niobate waveguide and electron micrographs of the spiral, bends and cross section.",
+        "localizedCaptions": {
+          "es": "Fabricación de la guía de niobato de litio con recubrimiento de alúmina y micrografías de la espiral, las curvas y la sección transversal.",
+          "en": "Fabrication of the alumina-clad lithium niobate waveguide and electron micrographs of the spiral, bends and cross section.",
+          "ca": "Fabricació de la guia de niobat de liti amb recobriment d’alúmina i micrografies de l’espiral, les corbes i la secció transversal."
+        },
+        "width": 2128,
+        "height": 942,
+        "socialImage": {
+          "url": "https://onlinelibrary.wiley.com/cms/asset/1f82d6e4-c62f-4989-9a66-c1afe12fc00b/nap270421-fig-0007-m.jpg",
+          "width": 2128,
+          "height": 942,
+          "type": "image/jpeg"
+        }
+      }
+    },
+    "10.3389/fnano.2026.1925647": {
+      "reference": {
+        "title": [
+          "Programming noise mitigation by adaptive quantization in spintronic memristive artificial synapses"
+        ],
+        "container-title": [
+          "Frontiers in Nanotechnology"
+        ],
+        "volume": "8",
+        "article-number": "1925647",
+        "author": [
+          {
+            "given": "Caterina",
+            "family": "Baldassini"
+          },
+          {
+            "given": "Saleh",
+            "family": "Mir Mohammad Rezaei"
+          },
+          {
+            "given": "Rajib Kumar",
+            "family": "Rakshit"
+          },
+          {
+            "given": "Patrizio",
+            "family": "Graziosi"
+          },
+          {
+            "given": "Ilaria",
+            "family": "Bergenti"
+          },
+          {
+            "given": "Raimondo",
+            "family": "Cecchini"
+          },
+          {
+            "given": "Samuele",
+            "family": "Sanna"
+          },
+          {
+            "given": "Luca",
+            "family": "Gnoli"
+          },
+          {
+            "given": "Alberto",
+            "family": "Riminucci"
+          }
+        ]
+      },
+      "versionOfRecordDate": "2026-12-16",
+      "backgroundReading": {
+        "doi": "10.1038/s41467-018-04933-y",
+        "title": "Neuromorphic computing with multi-memristive synapses",
+        "journal": "Nature Communications",
+        "year": 2018
+      },
+      "figure": {
+        "url": "https://www.frontiersin.org/files/Articles/1925647/xml-images/fnano-08-1925647-g003.webp",
+        "source": "https://www.frontiersin.org/journals/nanotechnology/articles/10.3389/fnano.2026.1925647/full#F3",
+        "number": "3",
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "caption": "Conductance of the three junctions as the magnetic field sweeps in both directions. Each step height sets that junction’s contribution to the adjustment.",
+        "localizedCaptions": {
+          "es": "Conductancia de las tres uniones al barrer el campo magnético en ambos sentidos. La altura de cada salto determina cuánto aporta esa unión al ajuste.",
+          "en": "Conductance of the three junctions as the magnetic field sweeps in both directions. Each step height sets that junction’s contribution to the adjustment.",
+          "ca": "Conductància de les tres unions en variar el camp magnètic en els dos sentits. L’altura de cada salt determina quant aporta eixa unió a l’ajust."
+        },
+        "width": 926,
+        "height": 713
+      }
+    },
+    "10.1002/advs.78632": {
+      "reference": {
+        "title": [
+          "Power‐Gated Synaptic Plasticity in MoS₂ 2D Memitter"
+        ],
+        "container-title": [
+          "Advanced Science"
+        ],
+        "article-number": "e78632",
+        "author": [
+          {
+            "given": "Ivan",
+            "family": "De Carlo"
+          },
+          {
+            "given": "Mateo",
+            "family": "Rosero‐Realpe"
+          },
+          {
+            "given": "Angelo",
+            "family": "Angelini"
+          },
+          {
+            "given": "Christian",
+            "family": "Martella"
+          },
+          {
+            "given": "Gianluca",
+            "family": "Milano"
+          },
+          {
+            "given": "Carlo",
+            "family": "Grazianetti"
+          },
+          {
+            "given": "Federico",
+            "family": "Ferrarese Lupi"
+          }
+        ]
+      },
+      "versionOfRecordDate": "2026-12-20",
+      "backgroundReading": {
+        "doi": "10.1038/s43246-026-01097-x",
+        "title": "Multidimensional and reconfigurable optical neuromorphic computing using perovskite-based all-photonic synapses",
+        "journal": "Communications Materials",
+        "year": 2026
+      },
+      "figure": {
+        "url": "https://advanced.onlinelibrary.wiley.com/cms/asset/f72cde59-9d88-40f4-90a0-ced7b19aca15/advs78632-fig-0003-m.jpg",
+        "source": "https://advanced.onlinelibrary.wiley.com/doi/10.1002/advs.78632#advs78632-fig-0003",
+        "number": "3",
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "caption": "MoS₂ emission with and without erase pulses, the effect of pulse spacing and the responses of five flakes.",
+        "localizedCaptions": {
+          "es": "Evolución de la emisión del MoS₂ con y sin pulsos de borrado, efecto del intervalo entre pulsos y respuesta de cinco láminas.",
+          "en": "MoS₂ emission with and without erase pulses, the effect of pulse spacing and the responses of five flakes.",
+          "ca": "Evolució de l’emissió del MoS₂ amb polsos d’esborrament i sense, efecte de l’interval entre polsos i resposta de cinc làmines."
+        },
+        "width": 1640,
+        "height": 1756
+      }
+    },
+    "10.1002/adfm.80322": {
+      "reference": {
+        "title": [
+          "Filling‐Controlled Mottronics in Correlated Vanadium Dioxide Through Ionic Evolution"
+        ],
+        "container-title": [
+          "Advanced Functional Materials"
+        ],
+        "article-number": "e80322",
+        "author": [
+          {
+            "given": "Xuanchi",
+            "family": "Zhou"
+          },
+          {
+            "given": "Xiaohui",
+            "family": "Yao"
+          },
+          {
+            "given": "Xiaomei",
+            "family": "Qiao"
+          }
+        ]
+      },
+      "versionOfRecordDate": "2026-12-16"
+    },
+    "10.1038/s41928-026-01763-5": {
+      "reference": {
+        "title": [
+          "A fully integrated memristor compute-in-memory for parallel retrieval augmentation in large language models"
+        ],
+        "container-title": [
+          "Nature Electronics"
+        ],
+        "volume": "9",
+        "issue": "12",
+        "page": "1356-1365",
+        "author": [
+          {
+            "given": "Xueqi",
+            "family": "Li"
+          },
+          {
+            "given": "Jiaming",
+            "family": "Li"
+          },
+          {
+            "given": "Peng",
+            "family": "Yao"
+          },
+          {
+            "given": "Zhenqi",
+            "family": "Hao"
+          },
+          {
+            "given": "Zhenyu",
+            "family": "Zhang"
+          },
+          {
+            "given": "Yiming",
+            "family": "Zhou"
+          },
+          {
+            "given": "Sheng",
+            "family": "Hu"
+          },
+          {
+            "given": "Han",
+            "family": "Zhao"
+          },
+          {
+            "given": "Junyang",
+            "family": "Zhang"
+          },
+          {
+            "given": "Liang",
+            "family": "Zhang"
+          },
+          {
+            "given": "Haishu",
+            "family": "Xianyu"
+          },
+          {
+            "given": "Zhenping",
+            "family": "Hu"
+          },
+          {
+            "given": "Haiyu",
+            "family": "Ding"
+          },
+          {
+            "given": "Xiaotao",
+            "family": "Li"
+          },
+          {
+            "given": "Taiwei",
+            "family": "Chiu"
+          },
+          {
+            "given": "Wenming",
+            "family": "Li"
+          },
+          {
+            "given": "Qingtian",
+            "family": "Zhang"
+          },
+          {
+            "given": "Jianshi",
+            "family": "Tang"
+          },
+          {
+            "given": "Bin",
+            "family": "Gao"
+          },
+          {
+            "given": "He",
+            "family": "Qian"
+          },
+          {
+            "given": "Huaqiang",
+            "family": "Wu"
+          }
+        ]
+      },
+      "versionOfRecordDate": "2026-12-21"
     }
   },
   "institutions": {
@@ -23917,6 +24254,42 @@
         "https://en.whu.edu.cn/",
         "Wuhan University",
         "CN"
+      ]
+    ],
+    "10.1002/nap2.70421": [
+      [
+        "https://en.nankai.edu.cn/",
+        "Nankai University",
+        "CN"
+      ]
+    ],
+    "10.3389/fnano.2026.1925647": [
+      [
+        "https://www.ismn.cnr.it/",
+        "CNR-ISMN",
+        "IT"
+      ],
+      [
+        "https://www.unibo.it/en/",
+        "University of Bologna",
+        "IT"
+      ]
+    ],
+    "10.1002/advs.78632": [
+      [
+        "https://www.polito.it/en",
+        "Politecnico di Torino",
+        "IT"
+      ],
+      [
+        "https://www.inrim.it/en/about-us",
+        "INRiM",
+        "IT"
+      ],
+      [
+        "https://www.imm.cnr.it/imm-agrate-brianza/",
+        "CNR-IMM",
+        "IT"
       ]
     ]
   }

@@ -248,5 +248,10 @@
     "es": "Un láser arranca con menos corriente a 45 °C que a 15 °C. Mientras tanto, en un condensador se distinguen ocho valores y una lámina de grafeno permite averiguar qué cifras pasaron por una pantalla antes de que apareciera el último ocho. ¿Cuánto conviene que dure un recuerdo?",
     "en": "A laser needs less current to start lasing at 45 °C than at 15 °C. Elsewhere, a capacitor holds eight distinct values, while a sheet of graphene helps tell which digits flashed across a screen before the final eight. How long should a memory last?",
     "ca": "Un làser s’engega amb menys corrent a 45 °C que a 15 °C. Mentrestant, un condensador permet distingir huit valors i una làmina de grafé ajuda a esbrinar quines xifres han passat per una pantalla abans que hi apareguera l’últim huit. Quant convé que dure un record?"
+  },
+  "2026-12-16": {
+    "es": "Parte de la luz viaja por fuera del núcleo de una guía. ¿Se podría aprovechar para amplificar la señal? También nos acercamos a una sinapsis que, según los cálculos, se queda a 0,07 µS del valor buscado y a una lámina que responde de dos maneras al mismo láser.",
+    "en": "Some of the light in a waveguide travels outside the core. Could we put it to work amplifying the signal? We also look at how a synapse could come within 0.07 µS of its target and a flake that responds in two different ways to the same laser.",
+    "ca": "Una part de la llum viatja per fora del nucli d’una guia. La podríem aprofitar per a amplificar el senyal? També ens acostem a una sinapsi que, segons els càlculs, es queda a 0,07 µS del valor buscat i a una làmina que respon de dos maneres al mateix làser."
   }
 }

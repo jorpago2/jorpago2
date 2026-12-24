@@ -586,5 +586,15 @@
     "weekStart": "2026-12-09",
     "weekEnd": "2026-12-16",
     "coverDoi": "10.1002/lpor.72329"
+  },
+  {
+    "id": "post-week-2026-12-16",
+    "slug": "blog-2026-12-16",
+    "title": "La luz que asoma por la guía, el ajuste de una sinapsis y la memoria del MoS₂",
+    "description": "Parte de la luz viaja por fuera del núcleo de una guía. ¿Se podría aprovechar para amplificar la señal? También nos acercamos a una sinapsis que, según los cálculos, se queda a 0,07 µS del valor buscado y a una lámina que responde de dos maneras al mismo láser.",
+    "modified": "2026-12-23T00:00:00",
+    "weekStart": "2026-12-16",
+    "weekEnd": "2026-12-23",
+    "coverDoi": "10.1002/nap2.70421"
   }
 ]
