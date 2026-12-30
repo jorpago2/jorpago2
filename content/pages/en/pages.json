@@ -617,5 +617,15 @@
     "weekStart": "2026-12-16",
     "weekEnd": "2026-12-23",
     "coverDoi": "10.1002/nap2.70421"
+  },
+  {
+    "id": "post-week-2026-12-23",
+    "slug": "blog-2026-12-23",
+    "title": "Where to shine the light and when to read the memory",
+    "description": "What difference does it make if a pulse of light comes in from above the chip? In an optical memory, you can tell when you read it back. A memristor may be hard to coax back to its old behaviour once you turn up the voltage, while in a capacitor part of the signal disappears if you wait ten seconds.",
+    "modified": "2026-12-30T00:00:00",
+    "weekStart": "2026-12-23",
+    "weekEnd": "2026-12-30",
+    "coverDoi": "10.1002/advs.79445"
   }
 ]

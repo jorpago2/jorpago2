@@ -253,5 +253,10 @@
     "es": "Parte de la luz viaja por fuera del núcleo de una guía. ¿Se podría aprovechar para amplificar la señal? También nos acercamos a una sinapsis que, según los cálculos, se queda a 0,07 µS del valor buscado y a una lámina que responde de dos maneras al mismo láser.",
     "en": "Some of the light in a waveguide travels outside the core. Could we put it to work amplifying the signal? We also look at how a synapse could come within 0.07 µS of its target and a flake that responds in two different ways to the same laser.",
     "ca": "Una part de la llum viatja per fora del nucli d’una guia. La podríem aprofitar per a amplificar el senyal? També ens acostem a una sinapsi que, segons els càlculs, es queda a 0,07 µS del valor buscat i a una làmina que respon de dos maneres al mateix làser."
+  },
+  "2026-12-23": {
+    "es": "¿Qué cambia si el pulso de luz le llega al chip por arriba? En una memoria óptica, la diferencia se nota al leer lo que has escrito. En un memristor quizá te cueste volver atrás si subes la tensión y, en un condensador, basta con esperar diez segundos para que desaparezca parte de la señal.",
+    "en": "What difference does it make if a pulse of light comes in from above the chip? In an optical memory, you can tell when you read it back. A memristor may be hard to coax back to its old behaviour once you turn up the voltage, while in a capacitor part of the signal disappears if you wait ten seconds.",
+    "ca": "Què canvia si el pols de llum arriba al xip des de dalt? En una memòria òptica, la diferència es nota quan lliges el que has escrit. En un memristor potser et costarà tornar arrere si apuges la tensió i, en un condensador, n’hi ha prou d’esperar deu segons perquè desaparega una part del senyal."
   }
 }

@@ -596,5 +596,15 @@
     "weekStart": "2026-12-16",
     "weekEnd": "2026-12-23",
     "coverDoi": "10.1002/nap2.70421"
+  },
+  {
+    "id": "post-week-2026-12-23",
+    "slug": "blog-2026-12-23",
+    "title": "Per on entra la llum i quan convé llegir la memòria",
+    "description": "Què canvia si el pols de llum arriba al xip des de dalt? En una memòria òptica, la diferència es nota quan lliges el que has escrit. En un memristor potser et costarà tornar arrere si apuges la tensió i, en un condensador, n’hi ha prou d’esperar deu segons perquè desaparega una part del senyal.",
+    "modified": "2026-12-30T00:00:00",
+    "weekStart": "2026-12-23",
+    "weekEnd": "2026-12-30",
+    "coverDoi": "10.1002/advs.79445"
   }
 ]

@@ -596,5 +596,15 @@
     "weekStart": "2026-12-16",
     "weekEnd": "2026-12-23",
     "coverDoi": "10.1002/nap2.70421"
+  },
+  {
+    "id": "post-week-2026-12-23",
+    "slug": "blog-2026-12-23",
+    "title": "Por dónde entra la luz y cuándo conviene leer la memoria",
+    "description": "¿Qué cambia si el pulso de luz le llega al chip por arriba? En una memoria óptica, la diferencia se nota al leer lo que has escrito. En un memristor quizá te cueste volver atrás si subes la tensión y, en un condensador, basta con esperar diez segundos para que desaparezca parte de la señal.",
+    "modified": "2026-12-30T00:00:00",
+    "weekStart": "2026-12-23",
+    "weekEnd": "2026-12-30",
+    "coverDoi": "10.1002/advs.79445"
   }
 ]

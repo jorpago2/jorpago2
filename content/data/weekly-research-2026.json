@@ -23585,6 +23585,350 @@
         ]
       },
       "versionOfRecordDate": "2026-12-21"
+    },
+    "10.1002/advs.79445": {
+      "reference": {
+        "title": [
+          "Distributed Phase Change Photonic Synapses for Multi‐Dimensional Learning and Computing"
+        ],
+        "container-title": [
+          "Advanced Science"
+        ],
+        "article-number": "e79445",
+        "author": [
+          {
+            "given": "Hengyu",
+            "family": "Zhang"
+          },
+          {
+            "given": "Bing",
+            "family": "Song"
+          },
+          {
+            "given": "Zhenyuan",
+            "family": "Sun"
+          },
+          {
+            "given": "Hui",
+            "family": "Xu"
+          },
+          {
+            "given": "Wei",
+            "family": "Wang"
+          },
+          {
+            "given": "Rongrong",
+            "family": "Cao"
+          },
+          {
+            "given": "Xuan",
+            "family": "Li"
+          },
+          {
+            "given": "Yang",
+            "family": "Chai"
+          },
+          {
+            "given": "Qingjiang",
+            "family": "Li"
+          },
+          {
+            "given": "Jianlu",
+            "family": "Wang"
+          }
+        ]
+      },
+      "versionOfRecordDate": "2026-12-25",
+      "backgroundReading": {
+        "doi": "10.1126/sciadv.1700160",
+        "title": "On-chip photonic synapse",
+        "journal": "Science Advances",
+        "year": 2017
+      },
+      "figure": {
+        "url": "https://advanced.onlinelibrary.wiley.com/cms/asset/22bc87f0-faf9-4675-ad47-d84625957053/advs79445-fig-0002-m.jpg",
+        "source": "https://advanced.onlinelibrary.wiley.com/doi/10.1002/advs.79445#advs79445-fig-0002",
+        "number": "2",
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "caption": "Micrographs of the silicon waveguide, simulated temperature maps and transmission measurements for writing through the waveguide or from above.",
+        "localizedCaptions": {
+          "es": "Micrografías de la guía de silicio, mapas de temperatura simulados y medidas de transmisión al escribir por la guía o desde arriba.",
+          "en": "Micrographs of the silicon waveguide, simulated temperature maps and transmission measurements for writing through the waveguide or from above.",
+          "ca": "Micrografies de la guia de silici, mapes de temperatura simulats i mesures de transmissió en escriure per la guia o des de dalt."
+        },
+        "width": 1640,
+        "height": 1295,
+        "socialImage": {
+          "url": "https://advanced.onlinelibrary.wiley.com/cms/asset/22bc87f0-faf9-4675-ad47-d84625957053/advs79445-fig-0002-m.jpg",
+          "width": 1640,
+          "height": 1295,
+          "type": "image/jpeg"
+        }
+      }
+    },
+    "10.1002/smll.77386": {
+      "reference": {
+        "title": [
+          "Realizing Dual‐Mode Memristor Based on Ni₀.₈Fe₀.₂‐BaTiO₃/BaTiO₃/Ni₀.₈Fe₀.₂‐BaTiO₃ Tri‐Layer Vertically Aligned Nanocomposites"
+        ],
+        "container-title": [
+          "Small"
+        ],
+        "article-number": "e77386",
+        "author": [
+          {
+            "given": "Zhengliang",
+            "family": "Lin"
+          },
+          {
+            "given": "Henan",
+            "family": "Wang"
+          },
+          {
+            "given": "Xiaoyu",
+            "family": "Zhao"
+          },
+          {
+            "given": "Boyang",
+            "family": "Wu"
+          },
+          {
+            "given": "Sandeep",
+            "family": "Saravanakumar"
+          },
+          {
+            "given": "Jialong",
+            "family": "Huang"
+          },
+          {
+            "given": "Zedong",
+            "family": "Hu"
+          },
+          {
+            "given": "Jeremy B.",
+            "family": "Gan"
+          },
+          {
+            "given": "Helen",
+            "family": "Yi"
+          },
+          {
+            "given": "Benson Kunhung",
+            "family": "Tsai"
+          },
+          {
+            "given": "Lizabeth",
+            "family": "Quigley"
+          },
+          {
+            "given": "Juanjuan",
+            "family": "Lu"
+          },
+          {
+            "given": "Chien‐Wen",
+            "family": "Chen"
+          },
+          {
+            "given": "Changxin",
+            "family": "Han"
+          },
+          {
+            "given": "Chang",
+            "family": "Liu"
+          },
+          {
+            "given": "Shiyu",
+            "family": "Zhou"
+          },
+          {
+            "given": "Amirr",
+            "family": "Neal"
+          },
+          {
+            "given": "Ping",
+            "family": "Lu"
+          },
+          {
+            "given": "Scott X.",
+            "family": "Mao"
+          },
+          {
+            "given": "Ye",
+            "family": "Cao"
+          },
+          {
+            "given": "Xinghang",
+            "family": "Zhang"
+          },
+          {
+            "given": "Haiyan",
+            "family": "Wang"
+          }
+        ]
+      },
+      "versionOfRecordDate": "2026-12-24",
+      "backgroundReading": {
+        "doi": "10.1038/s41467-021-27575-z",
+        "title": "Evolution of the conductive filament system in HfO2-based memristors observed by direct atomic-scale imaging",
+        "journal": "Nature Communications",
+        "year": 2021
+      },
+      "figure": {
+        "url": "https://onlinelibrary.wiley.com/cms/asset/3d7a528b-f1e3-4a6c-b7c2-1e7e92e5a732/smll77386-fig-0006-m.jpg",
+        "source": "https://onlinelibrary.wiley.com/doi/10.1002/smll.77386#smll77386-fig-0006",
+        "number": "6",
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "caption": "Retention and cycling endurance in the two operating modes of the memristor. The lower plots show how the conductance changes with successive pulses.",
+        "localizedCaptions": {
+          "es": "Retención y resistencia a los ciclos de escritura en los dos modos del memristor. Las curvas inferiores muestran cómo cambia la conductancia con los pulsos.",
+          "en": "Retention and cycling endurance in the two operating modes of the memristor. The lower plots show how the conductance changes with successive pulses.",
+          "ca": "Retenció i resistència als cicles d’escriptura en els dos modes del memristor. Les corbes inferiors mostren com varia la conductància amb els polsos."
+        },
+        "width": 1640,
+        "height": 877
+      }
+    },
+    "10.1002/aelm.70693": {
+      "reference": {
+        "title": [
+          "Characterization and Modeling of Multi‐Stage Switching Dynamics in Mixed Ferroelectric‐Antiferroelectric HZO"
+        ],
+        "container-title": [
+          "Advanced Electronic Materials"
+        ],
+        "article-number": "e70693",
+        "author": [
+          {
+            "given": "Hannes",
+            "family": "Dahlberg"
+          },
+          {
+            "given": "André",
+            "family": "Andersen"
+          },
+          {
+            "given": "Mamidala Karthik",
+            "family": "Ram"
+          },
+          {
+            "given": "Lars‐Erik",
+            "family": "Wernersson"
+          }
+        ]
+      },
+      "versionOfRecordDate": "2026-12-29",
+      "backgroundReading": {
+        "doi": "10.1038/s41467-025-59603-7",
+        "title": "Reconfigurable neuromorphic functions in antiferroelectric transistors through coupled polarization switching and charge trapping dynamics",
+        "journal": "Nature Communications",
+        "year": 2025
+      },
+      "figure": {
+        "url": "https://advanced.onlinelibrary.wiley.com/cms/asset/ef5e8ecb-f56c-4c4f-be52-dc5cd2421dc4/aelm70693-fig-0010-m.jpg",
+        "source": "https://advanced.onlinelibrary.wiley.com/doi/10.1002/aelm.70693#aelm70693-fig-0010",
+        "number": "10",
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "caption": "Capacitor response for different delays between writing and reading. Changes in the current peaks depend on the polarity of the write pulse.",
+        "localizedCaptions": {
+          "es": "Respuesta del condensador al variar la espera entre escritura y lectura. El cambio de los picos de corriente depende de la polaridad del pulso de escritura.",
+          "en": "Capacitor response for different delays between writing and reading. Changes in the current peaks depend on the polarity of the write pulse.",
+          "ca": "Resposta del condensador en variar el temps d’espera entre l’escriptura i la lectura. El canvi dels pics de corrent depén de la polaritat del pols d’escriptura."
+        },
+        "width": 1200,
+        "height": 1375
+      }
+    },
+    "10.1002/adfm.80419": {
+      "reference": {
+        "title": [
+          "Electrothermal Fingerprints of Substrate Control in Identically Grown VO₂ Devices"
+        ],
+        "container-title": [
+          "Advanced Functional Materials"
+        ],
+        "article-number": "e80419",
+        "author": [
+          {
+            "given": "Juan A.",
+            "family": "Hofer"
+          },
+          {
+            "given": "Yuan‐Hang",
+            "family": "Zhang"
+          },
+          {
+            "given": "I‐Ching",
+            "family": "Lin"
+          },
+          {
+            "given": "Ali C.",
+            "family": "Basaran"
+          },
+          {
+            "given": "Erbin",
+            "family": "Qiu"
+          },
+          {
+            "given": "Tianxing D.",
+            "family": "Wang"
+          },
+          {
+            "given": "Alexandre",
+            "family": "Pofelski"
+          },
+          {
+            "given": "Massimiliano",
+            "family": "Di Ventra"
+          },
+          {
+            "given": "Yimei",
+            "family": "Zhu"
+          },
+          {
+            "given": "Ivan K.",
+            "family": "Schuller"
+          }
+        ]
+      },
+      "versionOfRecordDate": "2026-12-25"
+    },
+    "10.1002/adfm.80307": {
+      "reference": {
+        "title": [
+          "Non‐Volatile Polarity‐Programmable Transistors for Adaptive Computing"
+        ],
+        "container-title": [
+          "Advanced Functional Materials"
+        ],
+        "article-number": "e80307",
+        "author": [
+          {
+            "given": "Dongju",
+            "family": "Yeom"
+          },
+          {
+            "given": "Minsu",
+            "family": "Kim"
+          },
+          {
+            "given": "Yongwook",
+            "family": "Seok"
+          },
+          {
+            "given": "Kenji",
+            "family": "Watanabe"
+          },
+          {
+            "given": "Takashi",
+            "family": "Taniguchi"
+          },
+          {
+            "given": "Kayoung",
+            "family": "Lee"
+          }
+        ]
+      },
+      "versionOfRecordDate": "2026-12-23"
     }
   },
   "institutions": {
@@ -24290,6 +24634,57 @@
         "https://www.imm.cnr.it/imm-agrate-brianza/",
         "CNR-IMM",
         "IT"
+      ]
+    ],
+    "10.1002/advs.79445": [
+      [
+        "https://english.nudt.edu.cn/",
+        "National University of Defense Technology",
+        "CN"
+      ],
+      [
+        "https://www.tsinghua.edu.cn/en/",
+        "Tsinghua University",
+        "CN"
+      ],
+      [
+        "https://www.polyu.edu.hk/",
+        "The Hong Kong Polytechnic University",
+        "HK"
+      ],
+      [
+        "https://www.fudan.edu.cn/en/",
+        "Fudan University",
+        "CN"
+      ]
+    ],
+    "10.1002/smll.77386": [
+      [
+        "https://www.purdue.edu/",
+        "Purdue University",
+        "US"
+      ],
+      [
+        "https://www.uta.edu/en",
+        "The University of Texas at Arlington",
+        "US"
+      ],
+      [
+        "https://www.sandia.gov/",
+        "Sandia National Laboratories",
+        "US"
+      ],
+      [
+        "https://cint.lanl.gov/",
+        "Center for Integrated Nanotechnologies",
+        "US"
+      ]
+    ],
+    "10.1002/aelm.70693": [
+      [
+        "https://www.lunduniversity.lu.se/",
+        "Lund University",
+        "SE"
       ]
     ]
   }
