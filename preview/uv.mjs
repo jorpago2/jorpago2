@@ -47,7 +47,7 @@ export async function prepareFirma(entries, bundles, root, route, basePath) {
       let target = destinations.get(src);
       if (!target) {
         const name = src.slice((prefix + "maqueta/").length);
-        if (!/^(?:fonts\/newsreader\/|fonts\/)?[\w.-]+\.(?:css|js|svg|woff2)$/.test(name)) {
+        if (!/^(?:fonts\/newsreader\/|fonts\/)?[\w.-]+\.(?:css|js|jpg|svg|woff2)$/.test(name)) {
           throw new Error(`Unmapped link from ${url} to ${src}`);
         }
         assets.add(name);

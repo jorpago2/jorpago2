@@ -4,6 +4,8 @@ La maqueta se genera con `SITE_PREVIEW=true` en GitHub Pages. La portada en cast
 
 Firma usa [Newsreader de Production Type](https://productiontype.com/font/newsreader) con los ejes de peso y tamaño óptico. El archivo local `newsreader-latin-standard-normal.woff2` procede de [Fontsource 6.0.3](https://www.npmjs.com/package/@fontsource-variable/newsreader/v/6.0.3) y conserva la [licencia OFL](maqueta/fonts/newsreader/LICENSE). Las propuestas anteriores usan la variante de solo peso.
 
+La cabecera de la portada usa el [logotipo en una línea sin xano](https://www.uv.es/uwm/LogotipUV/logo_UV_1_linia.jpg) del [manual de identidad de la Universitat de València](https://www.uv.es/unidad-web-marketing/es/identidad-visual/elementos-identidad/logotipo.html). Se sirve una copia local del original para que la portada pueda cargar sin conectarse a la UV.
+
 ## Dónde se edita cada sección
 
 - `investigar.json` contiene el ejemplo, las respuestas abreviadas sobre el doctorado y las cinco preguntas sobre la carrera investigadora. Los enunciados de las preguntas frecuentes y los enlaces proceden de las guías en `content/pages`.
