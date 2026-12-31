@@ -35,7 +35,7 @@ window.navigation?.addEventListener("navigate", ({ sourceElement }) => {
 window.addEventListener("pageswap", ({ activation, viewTransition }) => {
   if (!viewTransition || activation?.navigationType !== "push" || !headlineLink ||
       headlineLink.href !== activation.entry.url) return;
-  const title = headlineLink.querySelector("h2") ?? headlineLink;
+  const title = headlineLink.querySelector("h2, .profile-name") ?? headlineLink;
   // Only an opaque navigation ID and the heading key cross the page boundary.
   try {
     sessionStorage.setItem("firma-headline", activation.from.id + headlineLink.dataset.headline);

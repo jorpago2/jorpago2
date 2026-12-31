@@ -751,8 +751,12 @@ test("the homepage mockup is only included in the GitHub Pages preview", async (
     assert.deepEqual([...paths.matchAll(/href="([^"]+)"/g)].map((match) => match[1]),
       [researchUrl + "#publications", softwareUrl, blogUrl, contactUrl]);
     const biographyUrl = `/jorpago2/maqueta/firma/trayectoria/${folder ? folder + "/" : ""}`;
-    assert.ok(signature.includes(`<h1><a href="${biographyUrl}"`));
-    assert.match(signature, />Jorge Parra Gómez<\/a><\/h1>/);
+    assert.ok(signature.includes(`<h1><a href="${biographyUrl}" data-headline="biography"`));
+    assert.match(signature, /<bdi class="profile-name">Jorge Parra Gómez<\/bdi><\/a><\/h1>/);
+    assert.match(signature, /<script defer src="\/jorpago2\/maqueta\/sections\.js/);
+    const biography = await readAcademicPreview("trayectoria", locale, folder ? folder + "/" : "");
+    const header = biography.match(/<header>([\s\S]*?)<\/header>/)[1];
+    assert.match(header, /<span aria-hidden="true">←<\/span> <bdi class="profile-name" data-headline="biography">Jorge Parra Gómez<\/bdi><\/a>/);
     assert.match(signature, /<script defer src="\/jorpago2\/maqueta\/prisma\.js"/);
     assert.equal(signature.match(/<p>/g)?.length, 1);
     const introduction = signature.match(/<p>([\s\S]*?)<\/p>/)[1];

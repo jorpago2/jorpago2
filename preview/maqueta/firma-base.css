@@ -98,13 +98,13 @@ header {
   h2.shared-title > [aria-hidden] { visibility: hidden }
   h1[data-headline].shared-title { width: fit-content }
   .shared-title { view-transition-name: page-title }
-  :root:has(h1.shared-title)::view-transition-old(root),
-  :root:has(h1.shared-title)::view-transition-new(root) {
+  :root:has(.shared-title)::view-transition-old(root),
+  :root:has(.shared-title)::view-transition-new(root) {
     mask-image: none;
     animation-timing-function: ease-in-out;
   }
-  :root:has(h1.shared-title)::view-transition-old(root) { animation-name: clear-page }
-  :root:has(h1.shared-title)::view-transition-new(root) { animation-name: read-page }
+  :root:has(.shared-title)::view-transition-old(root) { animation-name: clear-page }
+  :root:has(.shared-title)::view-transition-new(root) { animation-name: read-page }
   @keyframes clear-page { from { opacity: 1 } 23%, to { opacity: 0 } }
   @keyframes read-page { from, 70% { opacity: 0 } to { opacity: 1 } }
   ::view-transition-group(page-title) { animation-timing-function: cubic-bezier(.62, 0, .15, 1) }
@@ -120,7 +120,7 @@ header {
   /* Only the narrow layouts share the same position for the language switcher. */
   @media (width < 48rem) {
     .languages { view-transition-name: languages }
-    :root:has(.shared-title):has([data-headline]) .languages { view-transition-name: none }
+    :root:has(.shared-title:not(.profile-name)):has([data-headline]) .languages { view-transition-name: none }
     ::view-transition-group(languages), ::view-transition-old(languages) { animation: none }
     ::view-transition-new(languages) { animation: none; opacity: 0 }
   }

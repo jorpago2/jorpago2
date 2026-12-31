@@ -9,6 +9,7 @@
     <link rel="preload" href="/jorpago2/maqueta/fonts/newsreader/newsreader-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/jorpago2/maqueta/fonts/public-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/jorpago2/maqueta/optics.css">
+    <script defer src="/jorpago2/maqueta/sections.js?v=3"></script>
     {{pageMotion}}
     <link rel="stylesheet" href="/jorpago2/maqueta/firma.css?v=7">
     <script defer src="/jorpago2/maqueta/prisma.js"></script>
@@ -24,7 +25,7 @@
         <div class="glass" aria-hidden="true"></div>
       </figure>
       <div class="profile">
-        <h1><a href="{{aboutUrl}}" aria-label="Jorge Parra Gómez · {{bio}}" title="{{bio}}">Jorge Parra Gómez</a></h1>
+        <h1><a href="{{aboutUrl}}" data-headline="biography" aria-label="Jorge Parra Gómez · {{bio}}" title="{{bio}}"><bdi class="profile-name">Jorge Parra Gómez</bdi></a></h1>
         <template data-locale="es">
           <p><a href="{{teachingUrl}}">Profesor</a> e <a href="{{researchUrl}}">investigador</a><br>
             en electrónica y fotónica</p>

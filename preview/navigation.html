@@ -18,7 +18,7 @@
           viewTransition.skipTransition();
           return;
         }
-        const title = document.querySelector("h1[data-headline]");
+        const title = document.querySelector('h1[data-headline], .profile-name[data-headline="biography"]');
         if (!title || visit?.navigationType !== "push" || !visit.from) return;
         try {
           const source = sessionStorage.getItem("firma-headline");
@@ -31,4 +31,4 @@
         viewTransition.finished.then(() => title.classList.remove("shared-title"));
       });
     </script>
-    <link rel="stylesheet" href="/jorpago2/maqueta/firma-base.css?v=7">
+    <link rel="stylesheet" href="/jorpago2/maqueta/firma-base.css?v=8">
