@@ -1,15 +1,30 @@
 {
   "es": {
+    "archiveTitle": "Archivo",
+    "findReviews": "Buscar en {count} reseñas",
+    "searching": "Buscando…",
+    "searchError": "No se ha podido iniciar la búsqueda. Puedes consultar las entradas por mes.",
+    "moreReviews": "Más resultados",
     "previous": "← Anterior",
     "next": "Siguiente →",
     "source": "Ver figura en la editorial"
   },
   "ca": {
+    "archiveTitle": "Arxiu",
+    "findReviews": "Cerca en {count} ressenyes",
+    "searching": "Buscant…",
+    "searchError": "No s’ha pogut iniciar la cerca. Pots consultar les entrades per mes.",
+    "moreReviews": "Més resultats",
     "previous": "← Anterior",
     "next": "Següent →",
     "source": "Veure la figura en l’editorial"
   },
   "en": {
+    "archiveTitle": "Archive",
+    "findReviews": "Search {count} reviews",
+    "searching": "Searching…",
+    "searchError": "Search is unavailable. You can still browse the archive by month.",
+    "moreReviews": "More results",
     "previous": "← Previous",
     "next": "Next →",
     "source": "View figure at the publisher"

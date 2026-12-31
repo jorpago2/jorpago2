@@ -10,8 +10,25 @@
     <link rel="preload" href="/jorpago2/maqueta/fonts/public-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
     {{pageMotion}}
     <link rel="stylesheet" href="/jorpago2/maqueta/academic.css?v=5">
-    <link rel="stylesheet" href="/jorpago2/maqueta/blog.css?v=4">
-    <script defer src="/jorpago2/maqueta/blog.js?v=2"></script>
+    <link rel="stylesheet" href="/jorpago2/maqueta/blog.css?v=5">
+    <template data-layout="blog">
+      <link rel="stylesheet" href="/jorpago2/maqueta/search.css">
+      <script type="module" src="/jorpago2/maqueta/blog-search.js"></script>
+    </template>
+    <template data-layout="edition">
+      <script>
+        // Register before the first paint. Only a visit from this language's blog shares a title.
+        window.addEventListener("pagereveal", ({ viewTransition }) => {
+          const visit = window.navigation?.activation;
+          if (!viewTransition || location.hash || visit?.navigationType !== "push" || !visit.from) return;
+          if (new URL(visit.from.url).pathname !== document.querySelector(".blog-back a")?.pathname) return;
+          const title = document.querySelector(".weekly-issue-title");
+          title.classList.add("shared-title");
+          viewTransition.finished.then(() => title.classList.remove("shared-title"));
+        });
+      </script>
+    </template>
+    <script defer src="/jorpago2/maqueta/blog.js?v=3"></script>
   </head>
   <body class="{{layout}}">
     <header>
@@ -45,9 +62,25 @@
           </svg>
         </div>
         <section class="latest" aria-labelledby="blog-latest">{{featured}}</section>
-        <section class="archive">
-          <h2>{{archiveTitle}}</h2>
-          <div>{{archive}}</div>
+        <section class="archive" id="archive" aria-labelledby="archive-title">
+          <div class="archive-index">
+            <h2 id="archive-title">{{archiveTitle}}</h2>
+            <search hidden>
+              <div class="query">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                  <circle cx="10" cy="10" r="7.5"/><path d="M15.5 15.5 22 22"/>
+                </svg>
+                <input type="search" placeholder="{{findReviews}}" aria-label="{{findReviews}}" aria-controls="matches" spellcheck="false" enterkeyhint="search">
+                <button type="button" aria-label="{{clearSearch}}" hidden>×</button>
+              </div>
+              <output data-results="{{showResults}}" data-empty="{{noMatches}}" data-loading="{{searching}}" data-error="{{searchError}}" aria-live="polite"></output>
+            </search>
+          </div>
+          <div class="months">{{archive}}</div>
+          <div id="matches" hidden>
+            <ul></ul>
+            <button type="button" hidden>{{moreReviews}}</button>
+          </div>
         </section>
       </template>
       <template data-layout="edition">

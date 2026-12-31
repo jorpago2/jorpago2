@@ -726,7 +726,7 @@ function previewArchive(posts, code, editionUrl) {
     if (!months.has(key)) months.set(key, { label: month.format(end), links: [] });
     const range = date.formatRange(new Date(post.weekStart), end);
     months.get(key).links.push(`<li><a href="${editionUrl(post)}">
-      <time datetime="${post.weekStart}">${range}</time>${escapeHtml(post.title)}
+      <time datetime="${post.weekStart}">${range}</time><span class="issue-title">${escapeHtml(post.title)}</span>
     </a></li>`);
   }
   return [...months].map(([key, { label, links }], index) => {
@@ -847,6 +847,8 @@ async function buildSitePreview(bundles, { publications, teaching, weeklyResearc
   const sizeFigures = previewFigureLayout(weeklyResearch.articles,
     JSON.parse(await readFile("preview/blog-figure-sizes.json", "utf8")));
   const blogTemplate = await readFile("preview/blog.html", "utf8");
+  const { blogReviews, buildBlogIndex } = await import("../preview/blog-search.mjs");
+  const searchReviews = [];
   const pageMotion = (await readFile("preview/navigation.html", "utf8")).trim();
   const academic = await readFile("preview/academic.html", "utf8");
   if (!draft) await cp(path.resolve("preview/maqueta"), root, { recursive: true });
@@ -949,24 +951,33 @@ async function buildSitePreview(bundles, { publications, teaching, weeklyResearc
     const { featured } = renderBlogFrontPage(
       posts.slice(0, 1), locale, strings.blogArchive, () => editionUrl(latest), weeklyResearch.articles,
     );
+    const editions = await Promise.all(posts.map(async (post, i) => {
+      const fragment = await readFile(path.join(localeRoot, post.id + ".html"), "utf8");
+      return { name: "edition", postId: post.id, path: editionPath(post), template: blogTemplate, fields: {
+        ...blog[code],
+        pageTitle: escapeHtml(post.title),
+        edition: sizeFigures(previewEdition(fragment, signatureLinks.blogUrl, values.blog, post.title)),
+        previous: adjacent(posts[i + 1], blog[code].previous),
+        next: adjacent(posts[i - 1], blog[code].next),
+      } };
+    }));
+    const reviews = editions.flatMap(({ fields }, i) => {
+      const post = posts[i];
+      return blogReviews(fields.edition, draft ? route(post.slug, locale) : editionUrl(post), code, post.weekStart);
+    });
+    searchReviews.push(...reviews);
     const blogLayouts = [
       { name: "blog", path: blogPath, template: blogTemplate, fields: {
         ...blog[code],
         leaves: previewLeaves(posts.length),
         featured: sizeFigures(previewLatest(featured, strings.blogArchive.latest)),
-        archiveTitle: strings.blogArchive.title,
+        findReviews: blog[code].findReviews.replace("{count}", reviews.length),
+        clearSearch: library[code].clearSearch,
+        showResults: library[code].showResults,
+        noMatches: library[code].noMatches,
         archive: previewArchive(older, code, editionUrl),
       } },
-      ...await Promise.all(posts.map(async (post, i) => {
-        const fragment = await readFile(path.join(localeRoot, post.id + ".html"), "utf8");
-        return { name: "edition", postId: post.id, path: editionPath(post), template: blogTemplate, fields: {
-          ...blog[code],
-          pageTitle: escapeHtml(post.title),
-          edition: sizeFigures(previewEdition(fragment, signatureLinks.blogUrl, values.blog, post.title)),
-          previous: adjacent(posts[i + 1], blog[code].previous),
-          next: adjacent(posts[i - 1], blog[code].next),
-        } };
-      })),
+      ...editions,
     ];
     for (const layout of [...layouts, ...blogLayouts]) {
       if (draft && !layout.path.startsWith(signaturePath)) continue;
@@ -1019,6 +1030,7 @@ async function buildSitePreview(bundles, { publications, teaching, weeklyResearc
       await writeFile(path.join(folder, "index.html"), html);
     }
   }
+  await buildBlogIndex(searchReviews, draft ? path.join(OUTPUT_ROOT, "assets", "firma") : root);
 }
 
 async function main() {

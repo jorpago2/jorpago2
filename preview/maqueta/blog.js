@@ -1,3 +1,14 @@
+// Match only the outgoing edition. Review links have fragments and jump directly to their text.
+window.addEventListener("pageswap", ({ activation, viewTransition }) => {
+  if (!viewTransition || activation?.navigationType !== "push") return;
+  const link = Array.from(document.querySelectorAll(".latest h2 a, .months a"))
+    .find((item) => item.href === activation.entry.url);
+  if (!link) return;
+  const title = link.closest("h2") ?? link.querySelector(".issue-title");
+  title.classList.add("shared-title");
+  viewTransition.finished.then(() => title.classList.remove("shared-title"));
+});
+
 // The publishers host the figures. Keep the source link and credit if an image is unavailable.
 for (const image of document.querySelectorAll("figure img")) {
   const fallback = () => {

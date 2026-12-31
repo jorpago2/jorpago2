@@ -873,6 +873,37 @@ test("Firma distinguishes the personal essay from the textbook and restores prof
   }
 });
 
+test("Firma indexes individual reviews in each language, including the featured edition", async () => {
+  const index = path.join(OUTPUT_ROOT, "maqueta", "pagefind");
+  assert.equal(await exists(index), IS_PREVIEW);
+  if (!IS_PREVIEW) return;
+
+  const { blogReviews } = await import("../preview/blog-search.mjs");
+  const { languages } = JSON.parse(await readFile(path.join(index, "pagefind-entry.json"), "utf8"));
+  const labels = JSON.parse(await readFile("preview/blog.json", "utf8"));
+  for (const [locale, folder] of [["es", ""], ["ca", "va/"], ["en", "en/"]]) {
+    const blog = await readAcademicPreview("blog", locale, folder);
+    const posts = localizedPages.get(locale).filter((post) => post.weekStart);
+    const count = posts.length * 3;
+    assert.equal(languages[locale].page_count, count);
+    assert.ok(blog.includes(`aria-label="${labels[locale].findReviews.replace("{count}", count)}"`));
+    assert.match(blog, /<search hidden>/);
+    assert.match(blog, /class="months"><details/);
+    assert.equal(blog.match(/class="issue-title"/g).length, posts.length - 1);
+    for (const { weekStart } of posts) {
+      const url = `/jorpago2/maqueta/firma/blog/${weekStart}/${folder}`;
+      const html = await readFile(outputFileForUrl(url), "utf8");
+      assert.doesNotMatch(html, /blog-search\.js|<search\b/);
+      const reviews = blogReviews(html, url, locale, weekStart);
+      assert.deepEqual(reviews.map((review) => review.url), [1, 2, 3].map((n) => url + "#review-" + n));
+      for (const { content } of reviews) {
+        assert.equal(content.match(/class="review-copy"/g).length, 1);
+        assert.doesNotMatch(content, /class="(?:weekly-lead|notes-mention|neighbours)"/);
+      }
+    }
+  }
+});
+
 test("Firma mirrors the weekly editions without changing their text, references or figures", async () => {
   const dir = path.join(OUTPUT_ROOT, "maqueta", "firma", "blog");
   assert.equal(await exists(dir), IS_PREVIEW);
