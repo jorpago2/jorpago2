@@ -684,7 +684,69 @@ async function previewContact(localeRoot, code) {
   };
 }
 
-async function buildSitePreview(bundles, { publications, teaching }) {
+// The preview reads the existing editions. The weekly importer and UV pages keep their own markup.
+function previewArchive(posts, code, editionUrl) {
+  const format = (options) => new Intl.DateTimeFormat(code, { ...options, timeZone: "UTC" });
+  const month = format({ month: "long", year: "numeric" });
+  const date = format({ day: "numeric", month: "short" });
+  const months = new Map();
+  for (const post of posts) {
+    // Match the blog archive, including weeks that cross a month or year boundary.
+    const end = new Date(Date.parse(post.weekEnd) - 86_400_000);
+    const label = month.format(end);
+    if (!months.has(label)) months.set(label, []);
+    const range = date.formatRange(new Date(post.weekStart), end);
+    months.get(label).push(`<li><a href="${editionUrl(post)}">
+      <time datetime="${post.weekStart}">${range}</time>${escapeHtml(post.title)}
+    </a></li>`);
+  }
+  return [...months].map(([label, links], index) =>
+    `<details${index === 0 ? " open" : ""}><summary><span>${label}</span></summary><ul>${links.join("")}</ul></details>`,
+  ).join("\n");
+}
+
+function previewLatest(featured, label) {
+  // Reuse the full, credited cover. The date and label share a line above the headline.
+  return externalLinksInNewTab(featured
+    .replace(/<h3 id="blog-latest">.*?<\/h3>/, "")
+    .replace('<time ', `<strong id="blog-latest">${escapeHtml(label)}</strong> <time `)
+    .replace(/<(\/?)h4\b/g, "<$1h2")
+    .replace(/(<figure\b[\s\S]*?<\/figure>)\s*(<div class="blog-card-copy">[\s\S]*?<\/div>)/, "$2$1"));
+}
+
+function previewEdition(fragment, blogUrl, blogTitle, title) {
+  const jumps = [];
+  const content = fragment
+    .replace(/<p class="blog-back">.*?<\/p>/, `<p class="blog-back"><a href="${blogUrl}">${blogTitle}</a></p>`)
+    .replace(/<h2 class="weekly-issue-title">([\s\S]*?)<\/h2>/, '<h1 class="weekly-issue-title">$1</h1>')
+    .replace(/<(\/?)h3\b/g, "<$1h2")
+    .replaceAll('<aside class="further-reading">', '<aside class="further-reading" role="note">')
+    .replace(/<article class="weekly-review">\s*<p class="eyebrow weekly-review-category">([^<]+)<\/p>/g,
+      (_, category) => {
+        const id = `review-${jumps.length + 1}`;
+        jumps.push(`<a href="#${id}">${category} <span aria-hidden="true">↓</span></a>`);
+        return `<article class="weekly-review" id="${id}" tabindex="-1"><p class="eyebrow weekly-review-category">${category}</p>`;
+      })
+    // Keep references together in the margin on desktop, after the review on small screens.
+    .replace(/(<p class="note-meta weekly-reference">[\s\S]*?<\/p>(?:\s*<p class="note-meta institutions">[\s\S]*?<\/p>)?)([\s\S]*?)<\/article>/g,
+      '<div class="review-copy">$2</div><div class="sources">$1</div></article>');
+  const nav = jumps.length ? `<nav class="reviews" aria-label="${escapeHtml(title)}">${jumps.join("")}</nav>` : "";
+  return externalLinksInNewTab(content.replace(/(<p class="weekly-lead">[\s\S]*?<\/p>)/, `$1${nav}`));
+}
+
+// A section through a sheaf of paper, one leaf per edition up to the last year.
+function previewLeaves(count) {
+  const leaves = Math.min(count, 52);
+  return Array.from({ length: leaves }, (_, i) => {
+    const t = (i + 1) / leaves;
+    const rise = 238 * t ** 1.65;
+    const x = 756 - 88 * t ** 3;
+    const points = [279 - rise * .04, x, 279 - rise].map((n) => n.toFixed(2));
+    return `<path d="M0 279 C380 279 434 ${points.join(" ")}" />`;
+  }).join("");
+}
+
+async function buildSitePreview(bundles, { publications, teaching, weeklyResearch }) {
   const root = path.join(OUTPUT_ROOT, "maqueta");
   const profile = await readFile(path.resolve("preview/profile.html"), "utf8");
   const cover = await readFile(path.resolve("preview/cover.html"), "utf8");
@@ -694,6 +756,8 @@ async function buildSitePreview(bundles, { publications, teaching }) {
   const biography = JSON.parse(await readFile("preview/biography.json", "utf8"));
   const software = JSON.parse(await readFile("preview/software.json", "utf8"));
   const contact = JSON.parse(await readFile("preview/contact.json", "utf8"));
+  const blog = JSON.parse(await readFile("preview/blog.json", "utf8"));
+  const blogTemplate = await readFile("preview/blog.html", "utf8");
   const academic = await readFile("preview/academic.html", "utf8");
   await cp(path.resolve("preview/maqueta"), root, { recursive: true });
 
@@ -705,6 +769,7 @@ async function buildSitePreview(bundles, { publications, teaching }) {
   const teachingPath = signaturePath + "docencia/";
   const softwarePath = signaturePath + "software/";
   const contactPath = signaturePath + "contacto/";
+  const blogPath = signaturePath + "blog/";
   const layouts = [
     { name: "cover", path: "", template: cover },
     { name: "luz", path: "luz/", template: await readFile("preview/luz.html", "utf8") },
@@ -725,7 +790,8 @@ async function buildSitePreview(bundles, { publications, teaching }) {
   for (const { locale, localeRoot, strings, pages, pagesById } of bundles) {
     const { code } = locale;
     const url = (id) => canonicalUrl(pagesById.get(id).slug, locale);
-    const latest = weeklyPosts(pages)[0];
+    const posts = weeklyPosts(pages);
+    const [latest, ...older] = posts;
     const dates = new Intl.DateTimeFormat(code, { dateStyle: "long", timeZone: "UTC" });
     const values = {
       ...strings,
@@ -763,11 +829,38 @@ async function buildSitePreview(bundles, { publications, teaching }) {
       teachingUrl: previewUrl(teachingPath),
       softwareUrl: previewUrl(softwarePath),
       contactUrl: previewUrl(contactPath),
+      blogUrl: previewUrl(blogPath),
     };
     const courses = previewTeaching(teaching, guide, code);
     const { proposedTopics, ...visit } = await previewContact(localeRoot, code);
     const cv = await previewCV(localeRoot, teaching, publications, code);
-    for (const layout of layouts) {
+    const editionPath = (post) => blogPath + post.weekStart + "/";
+    const editionUrl = (post) => previewUrl(editionPath(post));
+    const adjacent = (item, label) => item
+      ? `<a href="${editionUrl(item)}" title="${escapeHtml(item.title)}">${label}</a>` : "";
+    const { featured } = renderBlogFrontPage(
+      posts.slice(0, 1), locale, strings.blogArchive, () => editionUrl(latest), weeklyResearch.articles,
+    );
+    const blogLayouts = [
+      { name: "blog", path: blogPath, template: blogTemplate, fields: {
+        ...blog[code],
+        leaves: previewLeaves(posts.length),
+        featured: previewLatest(featured, strings.blogArchive.latest),
+        archiveTitle: strings.blogArchive.title,
+        archive: previewArchive(older, code, editionUrl),
+      } },
+      ...await Promise.all(posts.map(async (post, i) => {
+        const fragment = await readFile(path.join(localeRoot, post.id + ".html"), "utf8");
+        return { name: "edition", path: editionPath(post), template: blogTemplate, fields: {
+          ...blog[code],
+          pageTitle: escapeHtml(post.title),
+          edition: previewEdition(fragment, signatureLinks.blogUrl, values.blog, post.title),
+          previous: adjacent(posts[i + 1], blog[code].previous),
+          next: adjacent(posts[i - 1], blog[code].next),
+        } };
+      })),
+    ];
+    for (const layout of [...layouts, ...blogLayouts]) {
       const home = (language) => previewUrl(layout.path, language);
       const fields = {
         ...values,
@@ -781,6 +874,7 @@ async function buildSitePreview(bundles, { publications, teaching }) {
         ...(layout.name === "biography" || layout.name === "cv" ? biography[code] : {}),
         ...(layout.name === "cv" ? cv : {}),
         pageTitle: layout.name === "biography" ? values.bio : values[layout.name],
+        ...layout.fields,
         visualAssets: layout.name === "software"
           ? '<script type="module" src="/jorpago2/maqueta/software.js"></script>'
           : '<link rel="stylesheet" href="/jorpago2/maqueta/optics.css?v=3">\n    <script defer src="/jorpago2/maqueta/prisma.js"></script>',

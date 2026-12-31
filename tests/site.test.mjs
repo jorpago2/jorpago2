@@ -745,10 +745,11 @@ test("the homepage mockup is only included in the GitHub Pages preview", async (
     };
     const researchUrl = `/jorpago2/maqueta/firma/investigacion/${folder ? folder + "/" : ""}`;
     const softwareUrl = `/jorpago2/maqueta/firma/software/${folder ? folder + "/" : ""}`;
+    const blogUrl = `/jorpago2/maqueta/firma/blog/${folder ? folder + "/" : ""}`;
     const contactUrl = `/jorpago2/maqueta/firma/contacto/${folder ? folder + "/" : ""}`;
     const paths = signature.match(/<nav class="paths"[^>]*>([\s\S]*?)<\/nav>/)[1];
     assert.deepEqual([...paths.matchAll(/href="([^"]+)"/g)].map((match) => match[1]),
-      [researchUrl + "#publications", softwareUrl, pageUrl("research-notes"), contactUrl]);
+      [researchUrl + "#publications", softwareUrl, blogUrl, contactUrl]);
     const biographyUrl = `/jorpago2/maqueta/firma/trayectoria/${folder ? folder + "/" : ""}`;
     assert.ok(signature.includes(`<h1><a href="${biographyUrl}"`));
     assert.match(signature, />Jorge Parra Gómez<\/a><\/h1>/);
@@ -803,6 +804,43 @@ async function readAcademicPreview(section, locale, folder) {
   }
   return html;
 }
+
+test("Firma mirrors the weekly editions without changing their text, references or figures", async () => {
+  const dir = path.join(OUTPUT_ROOT, "maqueta", "firma", "blog");
+  assert.equal(await exists(dir), IS_PREVIEW);
+  if (!IS_PREVIEW) return;
+
+  const labels = JSON.parse(await readFile("preview/profile.json", "utf8"));
+  const links = (html) => [...html.matchAll(/(?:src|href)="(https?:[^"]+)"/g)].map(([, url]) => url).sort();
+  for (const [locale, folder] of [["es", ""], ["ca", "va/"], ["en", "en/"]]) {
+    const blog = await readAcademicPreview("blog", locale, folder);
+    const posts = localizedPages.get(locale).filter((page) => page.weekStart)
+      .sort((a, b) => b.weekStart.localeCompare(a.weekStart));
+    const url = (post) => `/jorpago2/maqueta/firma/blog/${post.weekStart}/${folder}`;
+    assert.ok(blog.includes(labels[locale].credit));
+    assert.deepEqual([...blog.matchAll(/<time datetime="([^"]+)"/g)].map(([, date]) => date),
+      posts.map((post) => post.weekStart));
+    assert.equal(blog.match(/<img /g)?.length, 1);
+    assert.ok(blog.includes(`href="${url(posts[0])}"`));
+    for (const [i, post] of posts.entries()) {
+      assert.ok(blog.includes(`href="${url(post)}"`));
+      const edition = await readAcademicPreview("blog/" + post.weekStart, locale, folder);
+      const source = await readFile(path.join("content/pages", locale, post.id + ".html"), "utf8");
+      assert.ok(edition.includes(`href="/jorpago2/maqueta/firma/blog/${folder}"`));
+      assert.equal(edition.match(/<h1\b/g)?.length, 1);
+      assert.equal(edition.match(/class="review-copy"/g)?.length, 3);
+      assert.equal(edition.match(/href="#review-/g)?.length, 3);
+      assert.equal(edition.match(/class="note-meta mention-reference"/g)?.length, 2);
+      assert.deepEqual(links(edition), links(source));
+      for (const [, text] of source.replace(/<p class="blog-back">.*?<\/p>/, "").matchAll(/>([^<>]+)</g)) {
+        if (text.trim()) assert.ok(edition.includes(text.trim()), `Missing ${locale} text in ${post.id}: ${text}`);
+      }
+      for (const other of [posts[i - 1], posts[i + 1]].filter(Boolean)) {
+        assert.ok(edition.includes(`href="${url(other)}"`));
+      }
+    }
+  }
+});
 
 test("Firma links the biography to its sources and a printable CV in the same language", async () => {
   const dir = path.join(OUTPUT_ROOT, "maqueta", "firma", "trayectoria");

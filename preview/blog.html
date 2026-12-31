@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="{{lang}}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow, noarchive">
+    <meta name="theme-color" content="#fbfbfa">
+    <title>{{pageTitle}} | Jorge Parra Gómez | Universitat de València</title>
+    <link rel="preload" href="/jorpago2/maqueta/fonts/newsreader/newsreader-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/jorpago2/maqueta/fonts/public-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/jorpago2/maqueta/firma-base.css">
+    <link rel="stylesheet" href="/jorpago2/maqueta/academic.css?v=2">
+    <link rel="stylesheet" href="/jorpago2/maqueta/blog.css">
+    <script defer src="/jorpago2/maqueta/blog.js"></script>
+  </head>
+  <body class="{{layout}}">
+    <header>
+      <a class="home" href="{{signatureUrl}}"><span aria-hidden="true">←</span> Jorge Parra Gómez</a>
+      <nav class="languages" aria-label="{{languageNavigation}}">{{languages}}</nav>
+    </header>
+    <main data-source="{{source}}">
+      <template data-layout="blog">
+        <div class="masthead">
+          <div class="nameplate">
+            <h1>{{blog}}</h1>
+            <p>{{credit}}</p>
+          </div>
+          <svg class="leaves" viewBox="0 0 760 284" aria-hidden="true" fill="none">
+            <defs>
+              <linearGradient id="edge" x1="0" x2="760" y1="0" y2="0" gradientUnits="userSpaceOnUse" gradientTransform="skewX(-23)">
+                <stop offset="14%" stop-color="#fbfbfa"/>
+                <stop offset="47%" stop-color="#4c4d51"/>
+                <stop offset="65%" stop-color="#151723"/>
+                <stop offset="69%" stop-color="#333276"/>
+                <stop offset="72%" stop-color="#0464da"/>
+                <stop offset="75%" stop-color="#71d5ed"/>
+                <stop offset="77%" stop-color="#fffadf"/>
+                <stop offset="79%" stop-color="#ffbf35"/>
+                <stop offset="82%" stop-color="#ec4421"/>
+                <stop offset="88%" stop-color="#1b1921"/>
+                <stop offset="100%" stop-color="#151723"/>
+              </linearGradient>
+            </defs>
+            <g stroke="url(#edge)" stroke-width="1.45">{{leaves}}</g>
+          </svg>
+        </div>
+        <section class="latest" aria-labelledby="blog-latest">{{featured}}</section>
+        <section class="archive">
+          <h2>{{archiveTitle}}</h2>
+          <div>{{archive}}</div>
+        </section>
+      </template>
+      <template data-layout="edition">
+        {{edition}}
+        <nav class="neighbours" aria-label="{{weeklyBlog}}">
+          {{previous}}
+          <a class="all" href="{{blogUrl}}">{{weeklyBlog}}</a>
+          {{next}}
+        </nav>
+      </template>
+    </main>
+    <footer>
+      <nav aria-label="{{primaryNavigation}}">
+        <a href="{{researchUrl}}">{{research}}</a>
+        <a href="{{teachingUrl}}">{{teaching}}</a>
+        <a href="{{softwareUrl}}">{{software}}</a>
+        <a href="{{contactUrl}}">{{contact}}</a>
+      </nav>
+    </footer>
+  </body>
+</html>
