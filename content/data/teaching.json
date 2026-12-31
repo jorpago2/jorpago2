@@ -1,63 +1,90 @@
 {
+  "programmes": {
+    "1402": {
+      "en": "BSc in Telecommunications Electronic Engineering",
+      "es": "Grado en Ingeniería Electrónica de Telecomunicación",
+      "ca": "Grau en Enginyeria Electrònica de Telecomunicació"
+    },
+    "1404": {
+      "en": "BSc in Industrial Electronic Engineering",
+      "es": "Grado en Ingeniería Electrónica Industrial",
+      "ca": "Grau en Enginyeria Electrònica Industrial"
+    },
+    "2269": {
+      "en": "Master’s Degree in Electronic Engineering",
+      "es": "Máster Universitario en Ingeniería Electrónica",
+      "ca": "Màster Universitari en Enginyeria Electrònica"
+    }
+  },
   "currentCourses": [
     {
+      "code": 34814,
+      "degree": 1402,
       "title": {
         "en": "Analogue Electronics II",
         "es": "Electrónica analógica II",
         "ca": "Electrònica analògica II"
       },
-      "details": {
-        "en": "Lectures and problem classes, BSc in Telecommunications Electronic Engineering",
-        "es": "Teoría y prácticas en aula, Grado en Ingeniería Electrónica de Telecomunicación",
-        "ca": "Teoria i pràctiques a l’aula, Grau en Enginyeria Electrònica de Telecomunicació"
+      "activity": {
+        "en": "Lectures and problem classes",
+        "es": "Teoría y prácticas en aula",
+        "ca": "Teoria i pràctiques a l’aula"
       }
     },
     {
+      "code": 34815,
+      "degree": 1402,
       "title": {
         "en": "High-Frequency Circuits and Subsystems",
         "es": "Circuitos y subsistemas de alta frecuencia",
         "ca": "Circuits i subsistemes d’alta freqüència"
       },
-      "details": {
-        "en": "Lectures and problem classes, BSc in Telecommunications Electronic Engineering",
-        "es": "Teoría y prácticas en aula, Grado en Ingeniería Electrónica de Telecomunicación",
-        "ca": "Teoria i pràctiques a l’aula, Grau en Enginyeria Electrònica de Telecomunicació"
+      "activity": {
+        "en": "Lectures and problem classes",
+        "es": "Teoría y prácticas en aula",
+        "ca": "Teoria i pràctiques a l’aula"
       }
     },
     {
+      "code": 34798,
+      "degree": 1402,
       "title": {
         "en": "Fundamentals of Communications",
         "es": "Fundamentos de las comunicaciones",
         "ca": "Fonaments de les comunicacions"
       },
-      "details": {
-        "en": "Laboratory, BSc in Telecommunications Electronic Engineering",
-        "es": "Laboratorio, Grado en Ingeniería Electrónica de Telecomunicación",
-        "ca": "Laboratori, Grau en Enginyeria Electrònica de Telecomunicació"
+      "activity": {
+        "en": "Laboratory",
+        "es": "Laboratorio",
+        "ca": "Laboratori"
       }
     },
     {
+      "code": 34928,
+      "degree": 1404,
       "title": {
         "en": "Electronic Technology",
         "es": "Tecnología electrónica",
         "ca": "Tecnologia electrònica"
       },
-      "details": {
-        "en": "Lectures and problem classes, BSc in Industrial Electronic Engineering",
-        "es": "Teoría y prácticas en aula, Grado en Ingeniería Electrónica Industrial",
-        "ca": "Teoria i pràctiques a l’aula, Grau en Enginyeria Electrònica Industrial"
+      "activity": {
+        "en": "Lectures and problem classes",
+        "es": "Teoría y prácticas en aula",
+        "ca": "Teoria i pràctiques a l’aula"
       }
     },
     {
+      "code": 46799,
+      "degree": 2269,
       "title": {
         "en": "Optoelectronics and Photonic Devices",
         "es": "Optoelectrónica y dispositivos fotónicos",
         "ca": "Optoelectrònica i dispositius fotònics"
       },
-      "details": {
-        "en": "Lectures and laboratory, Master’s Degree in Electronic Engineering",
-        "es": "Teoría y laboratorio, Máster Universitario en Ingeniería Electrónica",
-        "ca": "Teoria i laboratori, Màster Universitari en Enginyeria Electrònica"
+      "activity": {
+        "en": "Lectures and laboratory",
+        "es": "Teoría y laboratorio",
+        "ca": "Teoria i laboratori"
       }
     }
   ],

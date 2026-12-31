@@ -2,26 +2,67 @@
 
 La maqueta se genera con `SITE_PREVIEW=true` en GitHub Pages. La portada en castellano está en [maqueta/firma/](https://jorpago2.github.io/jorpago2/maqueta/firma/). Las versiones en inglés y valenciano terminan en `en/` y `va/`.
 
-Firma usa [Newsreader de Production Type](https://productiontype.com/font/newsreader) con los ejes de peso y tamaño óptico. El archivo local `newsreader-latin-standard-normal.woff2` procede de [Fontsource 6.0.3](https://www.npmjs.com/package/@fontsource-variable/newsreader/v/6.0.3) y conserva la [licencia OFL](maqueta/fonts/newsreader/LICENSE). Las propuestas anteriores usan la variante de solo peso.
+Firma usa [Newsreader de Production Type](https://productiontype.com/font/newsreader) con los ejes de peso y tamaño óptico. El archivo local `newsreader-latin-standard-normal.woff2` procede de [Fontsource 6.0.3](https://www.npmjs.com/package/@fontsource-variable/newsreader/v/6.0.3) y conserva la [licencia OFL](static/fonts/newsreader/LICENSE). Las propuestas anteriores usan la variante de solo peso.
 
 La cabecera de la portada usa el [logotipo en una línea sin xano](https://www.uv.es/uwm/LogotipUV/logo_UV_1_linia.jpg) del [manual de identidad de la Universitat de València](https://www.uv.es/unidad-web-marketing/es/identidad-visual/elementos-identidad/logotipo.html). Se sirve una copia local del original para que la portada pueda cargar sin conectarse a la UV.
 
-## Dónde se edita cada sección
+## Organización
 
-- `investigar.json` contiene el ejemplo, las respuestas abreviadas sobre el doctorado y las cinco preguntas sobre la carrera investigadora. Los enunciados de las preguntas frecuentes y los enlaces proceden de las guías en `content/pages`.
-- `libro.json` contiene la ficha del ensayo y la cita de su presentación pública en LinkedIn. El manual de circuitos continúa en `content/data/teaching.json`.
-- `recursos.json` contiene los textos de la interfaz. Las aplicaciones y las referencias se leen de `content/data/resources.json`.
-- La portada del blog, el archivo y las ediciones utilizan las mismas semanas y figuras que la web de la UV. Cada edición se escribe una sola vez por idioma en el flujo semanal habitual.
+El punto de entrada sigue siendo [scripts/build.mjs](../scripts/build.mjs). Solo carga [preview/build.mjs](build.mjs) para GitHub Pages y el ensayo local de la UV. El generador escribe HTML estático para los tres idiomas.
+
+| Para cambiar | Archivo o directorio |
+|---|---|
+| Una dirección o su variante de idioma | [routes.mjs](routes.mjs) |
+| El contenido de una página | [data/](data/) y [pages/](pages/) |
+| El HTML de una sección | [templates/pages/](templates/pages/) |
+| La cabecera, los idiomas y los pies comunes | [templates/components/](templates/components/) |
+| Las fuentes, el cristal o las transiciones | [styles/base/](styles/base/) |
+| Los estilos de una página | [styles/](styles/) |
+| El comportamiento en el navegador | [scripts/](scripts/) |
+| Las fuentes, los logotipos o el plano | [static/](static/) |
+| La presentación del blog y su buscador | [blog/](blog/) |
+| Los metadatos y las imágenes para compartir | [metadata.mjs](metadata.mjs) y [share.mjs](share.mjs) |
+| Las propuestas anteriores y el comparador | [legacy/](legacy/) |
+
+[assets.mjs](assets.mjs) reúne los estilos de base, cristal y transiciones en `firma-base.css`. El navegador recibe las mismas rutas de CSS, JavaScript, fuentes e imágenes que antes. [templates.mjs](templates.mjs) selecciona los recursos necesarios para cada página. Las variables de las plantillas admiten fragmentos HTML, por lo que los textos y enlaces se escapan al preparar los datos.
+
+## Contenidos compartidos
+
+- En [teaching.json](../content/data/teaching.json), cada asignatura actual tiene un código UV (`code`), una titulación (`degree`) y dos campos traducidos (`title` y `activity`). El nombre de la titulación se edita una vez en `programmes`. El curso académico de los enlaces se actualiza en [data/teaching.json](data/teaching.json).
+- Investigación y el CV leen las mismas [publicaciones](../content/data/publications.json). El título de cada cita se delimita con comillas, la revista con `em` y el DOI con el destino del enlace. Los artículos destacados se eligen por DOI.
+
+- `data/investigar.json` contiene el ejemplo, las respuestas abreviadas sobre el doctorado y las cinco preguntas sobre la carrera investigadora. Los enunciados de las preguntas frecuentes y los enlaces proceden de las guías en `content/pages`.
+- `data/libro.json` contiene la ficha del ensayo y la cita de su presentación pública en LinkedIn. El manual de circuitos continúa en `content/data/teaching.json`.
+- `data/recursos.json` contiene los textos de la interfaz. Las aplicaciones y las referencias se leen de `content/data/resources.json`.
+
+## Blog semanal
+
+La portada del blog, el archivo y las ediciones utilizan las mismas semanas y figuras que la web de la UV. Cada edición se escribe una sola vez por idioma en el flujo semanal habitual. La maqueta lee el HTML ya publicado en `content/pages` con `parse5` y adapta en memoria los encabezados, las referencias y la navegación. No escribe en los archivos editoriales.
+
 - [Pagefind](https://pagefind.app/docs/node-api/) genera el índice al compilar la maqueta. Cada resultado enlaza a una reseña de su idioma, incluida la última semana. El buscador descarga el índice al escribir y las consultas se resuelven en el navegador. El archivo por meses sigue disponible sin JavaScript.
-- La maqueta reserva el espacio de las figuras con las dimensiones de la imagen que se muestra. `blog-figure-sizes.json` recoge las medidas que faltaban en el archivo histórico. Las nuevas figuras sin medidas se muestran completas en un espacio de proporción 4:3. La publicación semanal no requiere actualizar este archivo ni consultar las editoriales durante la compilación.
+- La maqueta reserva el espacio de las figuras con las dimensiones de la imagen que se muestra. `data/blog-figure-sizes.json` recoge las medidas que faltaban en el archivo histórico. Las nuevas figuras sin medidas se muestran completas en un espacio de proporción 4:3. La publicación semanal no requiere actualizar este archivo ni consultar las editoriales durante la compilación.
 
 ## Iconos e imágenes al compartir
 
-Cada página de Firma en GitHub Pages incluye la dirección pública de su propia imagen `social.jpg` de 1200 × 630 píxeles. La compilación con `SITE_PREVIEW=true` usa Playwright y la plantilla `share.html` para generarlas con las fuentes y los recursos locales. El icono vectorial `maqueta/firma.svg` también se exporta en PNG a 32 y 180 píxeles.
+Cada página de Firma en GitHub Pages incluye la dirección pública de su propia imagen `social.jpg` de 1200 × 630 píxeles. La compilación con `SITE_PREVIEW=true` usa Playwright y la plantilla `templates/share.html` para generarlas con las fuentes y los recursos locales. El icono vectorial `static/firma.svg` también se exporta en PNG a 32 y 180 píxeles.
 
 Las imágenes de las ediciones del blog toman el título y la fecha de cada traducción. No hay que preparar archivos adicionales al publicar una semana. Las imágenes se generan en `publish/` y no se guardan en Git.
 
 Para compilar la maqueta en un equipo sin un navegador compatible, se puede instalar Chromium con `pnpm exec playwright install chromium`. La compilación habitual de la UV y el ensayo local de sus direcciones siguen funcionando sin navegador.
+
+## Comprobaciones locales
+
+Desde la raíz del proyecto, en PowerShell, con Node.js 24 y las dependencias instaladas mediante `pnpm install --frozen-lockfile`.
+
+```powershell
+$env:SITE_PREVIEW = "true"
+pnpm test
+node --test tests/preview/browser.mjs
+Remove-Item Env:SITE_PREVIEW
+pnpm test
+```
+
+La primera compilación prueba las páginas, los datos de entrada y las ediciones del blog. La prueba opcional con Playwright revisa el diseño a distintos anchos, la navegación con teclado y la estabilidad del texto cuando las figuras tardan en llegar. Utiliza archivos locales y simula la respuesta de las editoriales. La última compilación vuelve a dejar en `publish/jorpago2/` la versión habitual de la UV. Estos comandos no suben archivos a ningún servidor.
 
 ## Ensayo local de las direcciones de la UV
 

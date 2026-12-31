@@ -1,0 +1,29 @@
+{{header}}
+<main>
+  <div class="index">
+    <h1 data-headline="recursos">{{resources}}</h1>
+    <search hidden>
+      <div class="query">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+          <circle cx="10" cy="10" r="7.5"/><path d="M15.5 15.5 22 22"/>
+        </svg>
+        <input type="search" aria-label="{{findResource}}" placeholder="{{findResource}}" autocomplete="off" spellcheck="false" aria-controls="catalogue">
+        <button type="button" aria-label="{{clearSearch}}" hidden>×</button>
+      </div>
+      <output data-results="{{showResults}}" data-empty="{{noMatches}}" aria-live="polite"></output>
+    </search>
+    <nav class="contents" aria-label="{{resources}}">{{index}}</nav>
+  </div>
+  <div class="catalogue" id="catalogue">
+    {{collections}}
+    <a class="top" href="#top">{{back}}</a>
+  </div>
+</main>
+<footer>
+  <nav aria-label="{{primaryNavigation}}">
+    <a data-apps href="{{softwareUrl}}">{{software}}</a>
+    <a href="{{teachingUrl}}">{{teaching}}</a>
+    <a href="{{blogUrl}}">{{weeklyBlog}}</a>
+    <a href="{{contactUrl}}">{{contact}}</a>
+  </nav>
+</footer>

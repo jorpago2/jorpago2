@@ -10,7 +10,7 @@
   .opening figure { max-height: 36svh }
 }
 .sections { column-gap: .6rem; font-size: clamp(.88rem, 4.2cqi, 1.15rem) }
-main > section {
+.page-content > section {
   border-top: 1px solid var(--line);
   padding-block: var(--space);
   display: grid;
@@ -70,6 +70,6 @@ h3 {
 @media (min-width: 52rem) {
   .intro h1:lang(en) { font-size: 14.2cqi }
   .sections { width: 82%; max-width: 27rem; font-size: clamp(.96rem, 1.3vw, 1.25rem) }
-  main > section { grid-template-columns: var(--column) minmax(0, 1fr) }
+  .page-content > section { grid-template-columns: var(--column) minmax(0, 1fr) }
   h2 { font-size: min(4.65vw, 4.6rem); position: sticky; top: 2rem }
 }

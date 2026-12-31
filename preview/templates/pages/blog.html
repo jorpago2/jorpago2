@@ -1,0 +1,49 @@
+{{header}}
+<main data-source="{{source}}">
+  <div class="masthead">
+    <div class="nameplate">
+      <h1>{{blog}}</h1>
+      <p>{{credit}}</p>
+    </div>
+    <svg class="leaves" viewBox="0 0 760 284" aria-hidden="true" fill="none">
+      <defs>
+        <linearGradient id="edge" x1="0" x2="760" y1="0" y2="0" gradientUnits="userSpaceOnUse" gradientTransform="skewX(-23)">
+          <stop offset="14%" stop-color="#fbfbfa"/>
+          <stop offset="47%" stop-color="#4c4d51"/>
+          <stop offset="65%" stop-color="#151723"/>
+          <stop offset="69%" stop-color="#333276"/>
+          <stop offset="72%" stop-color="#0464da"/>
+          <stop offset="75%" stop-color="#71d5ed"/>
+          <stop offset="77%" stop-color="#fffadf"/>
+          <stop offset="79%" stop-color="#ffbf35"/>
+          <stop offset="82%" stop-color="#ec4421"/>
+          <stop offset="88%" stop-color="#1b1921"/>
+          <stop offset="100%" stop-color="#151723"/>
+        </linearGradient>
+      </defs>
+      <g stroke="url(#edge)" stroke-width="1.45">{{leaves}}</g>
+    </svg>
+  </div>
+  <section class="latest" aria-labelledby="blog-latest">{{featured}}</section>
+  <section class="archive" id="archive" aria-labelledby="archive-title">
+    <div class="archive-index">
+      <h2 id="archive-title">{{archiveTitle}}</h2>
+      <search hidden>
+        <div class="query">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+            <circle cx="10" cy="10" r="7.5"/><path d="M15.5 15.5 22 22"/>
+          </svg>
+          <input type="search" placeholder="{{findReviews}}" aria-label="{{findReviews}}" aria-controls="matches" spellcheck="false" enterkeyhint="search">
+          <button type="button" aria-label="{{clearSearch}}" hidden>×</button>
+        </div>
+        <output data-results="{{showResults}}" data-empty="{{noMatches}}" data-loading="{{searching}}" data-error="{{searchError}}" aria-live="polite"></output>
+      </search>
+    </div>
+    <div class="months">{{archive}}</div>
+    <div id="matches" hidden>
+      <ul></ul>
+      <button type="button" hidden>{{moreReviews}}</button>
+    </div>
+  </section>
+</main>
+{{blogFooter}}

@@ -1,0 +1,106 @@
+// Optional, run against a built preview: node --test tests/preview/browser.mjs
+import assert from "node:assert/strict";
+import path from "node:path";
+import { after, before, test } from "node:test";
+import { openBrowser } from "../../preview/browser.mjs";
+import { localizedPages, OUTPUT_ROOT } from "../site-fixtures.mjs";
+
+const origin = "http://127.0.0.1:48237";
+const home = origin + "/jorpago2/maqueta/firma/";
+const latest = localizedPages.get("es").map((post) => post.weekStart).filter(Boolean).sort().at(-1);
+const edition = `blog/${latest}/`;
+const routes = ["", "investigacion/", "docencia/", "software/", "investigar/", "recursos/",
+  "trayectoria/", "trayectoria/cv/", "trayectoria/libro/", "contacto/", "blog/", edition];
+const sizes = [[390, 844], [768, 1024], [831, 600], [832, 600], [1024, 768], [1280, 800], [1440, 900]];
+
+let browser;
+before(async () => { browser = await openBrowser(); });
+after(async () => { await browser?.close(); });
+
+async function localPage(t, external = (route) => route.fulfill({ status: 204 })) {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: "reduce" });
+  const errors = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  // Serve files straight from the build. No port is opened and no publisher is contacted.
+  await page.route("**/*", (request) => {
+    const url = new URL(request.request().url());
+    if (url.origin !== origin || !url.pathname.startsWith("/jorpago2/")) return external(request);
+    const file = decodeURIComponent(url.pathname.slice("/jorpago2/".length));
+    return request.fulfill({ path: path.join(OUTPUT_ROOT, file, file.endsWith("/") ? "index.html" : "") });
+  });
+  t.after(async () => {
+    await page.close();
+    assert.deepEqual(errors, []);
+  });
+  return page;
+}
+
+test("all Firma layouts keep the banner clickable and the heading below it", async (t) => {
+  const page = await localPage(t);
+  for (const route of routes) {
+    await page.goto(home + route);
+    await page.evaluate(() => document.fonts.ready);
+    assert.equal(await page.getByRole("banner").count(), 1, route);
+    assert.equal(await page.getByRole("main").getByRole("heading", { level: 1 }).count(), 1, route);
+    for (const [width, height] of sizes) {
+      await page.setViewportSize({ width, height });
+      const problems = await page.evaluate(() => {
+        const issues = [];
+        const banner = document.querySelector("header");
+        if (document.documentElement.scrollWidth > innerWidth) issues.push("horizontal overflow");
+        if (document.querySelector("h1").getBoundingClientRect().top < banner.getBoundingClientRect().bottom) {
+          issues.push("heading overlaps banner");
+        }
+        for (const link of banner.querySelectorAll("a")) {
+          const { left, top, width, height } = link.getBoundingClientRect();
+          const hit = document.elementFromPoint(left + width / 2, top + height / 2);
+          if (!link.contains(hit)) issues.push("covered link: " + link.href);
+        }
+        return issues;
+      });
+      assert.deepEqual(problems, [], `${route} ${width}×${height}`);
+    }
+  }
+});
+
+test("late figures leave the following text in place on mobile and desktop", async (t) => {
+  const { promise, resolve } = Promise.withResolvers();
+  const page = await localPage(t, async (route) => {
+    await promise;
+    await route.fulfill({ contentType: "image/svg+xml",
+      body: '<svg xmlns="http://www.w3.org/2000/svg" width="900" height="640"></svg>' });
+  });
+  await page.goto(home + edition, { waitUntil: "domcontentloaded" });
+  await page.evaluate(async () => {
+    for (const image of document.images) image.loading = "eager";
+    await document.fonts.ready;
+  });
+  const measure = async () => {
+    const positions = [];
+    for (const [width, height] of [[390, 844], [1280, 800]]) {
+      await page.setViewportSize({ width, height });
+      positions.push(await page.locator("figcaption, .weekly-review-title, .neighbours")
+        .evaluateAll((nodes) => nodes.map((node) => node.getBoundingClientRect().top)));
+    }
+    return positions;
+  };
+  const initial = await measure();
+  resolve();
+  assert.equal(await page.locator("figure img").count(), 3);
+  await page.evaluate(() => Promise.all(Array.from(document.images, (image) => image.decode())));
+  assert.deepEqual(await measure(), initial);
+});
+
+test("keyboard search opens an individual review and retains its language anchor", async (t) => {
+  const page = await localPage(t);
+  await page.goto(home + "blog/");
+  await page.getByRole("searchbox").fill("silicio");
+  const result = page.locator("#matches a").first();
+  await result.press("Enter");
+  await page.waitForURL(/#review-\d+$/);
+  const anchor = new URL(page.url()).hash;
+  await page.locator(anchor).waitFor();
+  await page.locator('header a[hreflang="ca"]').press("Enter");
+  await page.waitForURL((url) => url.pathname.endsWith("/va/") && url.hash === anchor);
+  await page.locator(anchor).waitFor();
+});

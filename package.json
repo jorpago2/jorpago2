@@ -16,6 +16,7 @@
   "devDependencies": {
     "@storybook/html-vite": "^10.5.7",
     "pagefind": "1.6.0",
+    "parse5": "8.1.1",
     "playwright": "1.62.1",
     "storybook": "^10.5.7"
   }

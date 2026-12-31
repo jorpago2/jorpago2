@@ -1,0 +1,35 @@
+<div class="cover frosted">
+  <header>
+    <a class="university" lang="ca" href="https://www.uv.es/" target="_blank" rel="noopener noreferrer">
+      <img src="/jorpago2/maqueta/uv-1-linia.jpg" width="522" height="36" alt="Universitat de València">
+    </a>
+    {{languageNav}}
+  </header>
+  <main>
+    <figure>
+      <img src="/jorpago2/assets/media/2025/08/Imagen1.jpg" width="890" height="1024" alt="{{portraitAlt}}" fetchpriority="high" draggable="false">
+      <div class="glass" aria-hidden="true"></div>
+    </figure>
+    <div class="profile">
+      <h1><a href="{{aboutUrl}}" data-headline="biography" aria-label="Jorge Parra Gómez · {{bio}}" title="{{bio}}"><bdi class="profile-name">Jorge Parra Gómez</bdi></a></h1>
+      <template data-locale="es">
+        <p><a href="{{teachingUrl}}">Profesor</a> e <a href="{{researchUrl}}">investigador</a><br>
+          en electrónica y fotónica</p>
+      </template>
+      <template data-locale="ca">
+        <p><a href="{{teachingUrl}}">Professor</a> i <a href="{{researchUrl}}">investigador</a><br>
+          en electrònica i fotònica</p>
+      </template>
+      <template data-locale="en">
+        <p><a href="{{teachingUrl}}">Assistant professor</a> and <a href="{{researchUrl}}">researcher</a><br>
+          in electronics and photonics</p>
+      </template>
+    </div>
+    <nav class="paths" aria-label="{{primaryNavigation}}">
+      <a href="{{researchUrl}}#publications">{{publications}}</a>
+      <a href="{{softwareUrl}}">{{software}}</a>
+      <a href="{{blogUrl}}" title="{{blog}}. {{credit}}">{{weeklyBlog}}</a>
+      <a href="{{contactUrl}}">{{contact}}</a>
+    </nav>
+  </main>
+</div>

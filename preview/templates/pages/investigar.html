@@ -1,0 +1,56 @@
+{{header}}
+<main>
+  <div class="opening frosted">
+    <figure>
+      <img src="/jorpago2/assets/media/2025/08/1750954398478.jpg" width="725" height="508" alt="{{sitePhoto}}" fetchpriority="high" draggable="false">
+      <div class="glass" aria-hidden="true"></div>
+    </figure>
+    <div class="intro">
+      <h1 data-headline="investigar">{{investigar}}</h1>
+      <p>{{intro}}</p>
+      <nav class="sections" aria-label="{{investigar}}">
+        <a href="#empezar">{{first}}</a>
+        <a href="#doctorado">{{phd}}</a>
+        <a href="#carrera">{{career}}</a>
+      </nav>
+    </div>
+  </div>
+  <div class="page-content">
+    <section id="empezar">
+      <h2>{{startTitle}}</h2>
+      <div class="reading">
+        <p>{{startA}}</p>
+        <p class="question">{{startB}}</p>
+        <p>{{startC}}</p>
+        <p>{{invitation}}</p>
+        <p class="source">{{reading}} · Claude Shannon, {{startingPoint}}</p>
+        <nav aria-label="{{first}}">
+          <a href="{{teachingUrl}}#student-projects-title">{{projectsLink}}</a>
+          <a href="{{contactUrl}}">{{contact}}</a>
+        </nav>
+      </div>
+    </section>
+    <section id="doctorado">
+      <h2>{{phdTitle}}</h2>
+      <div class="reading">
+        <p>{{phdIntro}}</p>
+        {{questions}}
+        <p class="source">{{phdNote}}</p>
+      </div>
+    </section>
+    <section id="carrera">
+      <h2>{{careerTitle}}</h2>
+      <div class="reading">
+        <p>{{careerIntro}}</p>
+        <ol>{{careerNotes}}</ol>
+        <p class="source">{{examples}}</p>
+        {{furtherReading}}
+        <nav aria-label="{{career}}">
+          <a href="{{researchUrl}}">{{moreResearch}}</a>
+          <a href="{{contactUrl}}">{{contact}}</a>
+        </nav>
+      </div>
+    </section>
+  </div>
+</main>
+{{academicFooter}}

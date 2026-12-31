@@ -34,11 +34,31 @@ main li a:is(:hover, :focus-visible, :active) {
 }
 
 header, .intro { padding-inline: var(--gutter); container-type: inline-size }
+/* The banner owns the first row. Share its actual height with the opening
+   so the photograph can extend behind it, even when the languages wrap. */
+.academic, .academic > main, .opening {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.academic { isolation: isolate }
+.academic > header { grid-area: 1 / 1; position: relative }
+.academic > main { grid-area: 1 / 1 / span 4; grid-template-rows: subgrid }
+.opening { grid-row: 1 / span 3; grid-template-rows: subgrid }
+/* The glass spans the shared rows behind both the banner and the introduction. */
+.opening.frosted { isolation: auto; position: static }
 .opening::after {
+  content: "";
+  position: static;
+  grid-area: 1 / 1 / -1 / -1;
+  z-index: -1;
+  pointer-events: none;
   opacity: .75;
   mask-image: linear-gradient(black 52%, transparent);
 }
 @media (width < 52rem) {
+  .opening > * { grid-column: 1 }
+  .opening > .field { grid-row: 2 }
+  .opening > .intro { grid-row: 3 }
   .opening > figure { box-shadow: 0 -1px #fffe, 0 1px #fffe, 0 4px 12px -10px #1120344a }
 }
 .home {
@@ -85,11 +105,11 @@ h1 { font-size: min(17cqi, 6rem); margin-bottom: .28em }
 .advice-link span { font-size: .73em }
 .advice-link p { font-size: clamp(1rem, 1.34vw, 1.32rem); color: var(--muted); text-wrap: pretty }
 
-main > section, footer {
+main > section, .page-content > section, footer {
   margin-inline: auto;
   width: min(100% - var(--gutter) * 2, 94rem);
 }
-main > section { scroll-margin-block-start: 1.4rem }
+main > section, .page-content > section { scroll-margin-block-start: 1.4rem }
 summary, footer {
   border-top: 1px solid var(--line);
 }
@@ -126,19 +146,21 @@ footer .home { margin-right: auto }
 @media (min-width: 52rem) {
   :root { --gutter: 5vw }
   .advice-link { grid-template-columns: var(--column) minmax(0, 1fr) }
+  .academic { grid-template-rows: auto 1fr auto auto }
+  .academic > main { grid-row: 1 / span 3 }
   .opening {
-    display: grid;
+    grid-row: 1 / span 2;
     grid-template-columns: 45% minmax(0, 1fr);
-    grid-template-rows: auto 1fr;
-    min-height: clamp(29rem, 42vw, 47rem);
     margin-bottom: var(--space);
   }
   .opening::after {
+    min-height: clamp(29rem, 42vw, 47rem);
     background-size: auto, 135% auto;
     background-position: left 45%;
     mask-image: linear-gradient(black 65%, transparent);
   }
-  header { grid-area: 1 / 1; padding-block: clamp(1.15rem, 2.4vw, 3rem) 0 }
+  .academic > header { width: 45% }
+  header { padding-block: clamp(1.15rem, 2.4vw, 3rem) 0 }
   :where(.opening) > figure {
     grid-area: 1 / 2 / -1 / -1;
     height: auto;

@@ -1,0 +1,11 @@
+<script>
+  // Register before the first paint. Only a visit from this language's blog shares a title.
+  window.addEventListener("pagereveal", ({ viewTransition }) => {
+    const visit = window.navigation?.activation;
+    if (!viewTransition || location.hash || visit?.navigationType !== "push" || !visit.from) return;
+    if (new URL(visit.from.url).pathname !== document.querySelector(".blog-back a")?.pathname) return;
+    const title = document.querySelector(".weekly-issue-title");
+    title.classList.add("shared-title");
+    viewTransition.finished.then(() => title.classList.remove("shared-title"));
+  });
+</script>

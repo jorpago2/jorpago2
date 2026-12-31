@@ -1,15 +1,13 @@
-import { cp, mkdir, readFile } from "node:fs/promises";
 import path from "node:path";
+import { writeAssets } from "./assets.mjs";
+import { sourceId } from "./routes.mjs";
 
 // The ordinary UV build and GitHub Pages never import this module.
-const ids = {
-  firma: "home", biography: "about-me", investigar: "new-students", blog: "research-notes",
-};
 const bookSlugs = { es: "libro", ca: "llibre", en: "book" };
 
 function register(bundle, entry, descriptions) {
   const { locale, pages, pagesById, pagesBySlug } = bundle;
-  const id = entry.postId ?? ids[entry.name] ?? entry.name;
+  const id = sourceId(entry);
   let page = pagesById.get(id);
   if (!page) {
     const parent = pagesById.get("about-me").slug;
@@ -28,8 +26,7 @@ function register(bundle, entry, descriptions) {
   return page;
 }
 
-export async function prepareFirma(entries, bundles, root, route, basePath) {
-  const descriptions = JSON.parse(await readFile("preview/uv-descriptions.json", "utf8"));
+export async function prepareFirma(entries, bundles, root, route, basePath, descriptions) {
   const destinations = new Map();
   // Resolve all locales before rewriting hreflang, including custom weekly slugs.
   for (const entry of entries) {
@@ -65,8 +62,5 @@ export async function prepareFirma(entries, bundles, root, route, basePath) {
   }
 
   const destination = path.join(root, "assets", "firma");
-  await mkdir(destination, { recursive: true });
-  for (const file of [...assets, "fonts/LICENSE", "fonts/newsreader/LICENSE"]) {
-    await cp(path.join("preview/maqueta", file), path.join(destination, file));
-  }
+  await writeAssets(destination, [...assets, "fonts/LICENSE", "fonts/newsreader/LICENSE"]);
 }

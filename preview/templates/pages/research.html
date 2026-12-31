@@ -1,0 +1,37 @@
+{{header}}
+<main>
+  <div class="opening frosted">
+    <figure>
+      <img src="/jorpago2/assets/media/2025/08/IMG20250730124304-scaled.jpg" width="2560" height="1828" alt="{{bench}}" fetchpriority="high" draggable="false">
+      <div class="glass" aria-hidden="true"></div>
+    </figure>
+    <div class="intro">
+      <h1>{{research}}</h1>
+      <p>{{lead}}</p>
+      <nav class="sections" aria-label="{{research}}">
+        <a href="#topics">{{areas}}</a>
+        <a href="#publications">{{publications}}</a>
+      </nav>
+    </div>
+  </div>
+  <div class="page-content">
+    <section id="topics" aria-label="{{areas}}">
+      {{topics}}
+    </section>
+    <div class="advice-link" id="investigar">
+      <a href="{{adviceUrl}}" data-headline="investigar">{{investigar}} <span aria-hidden="true">→</span></a>
+      <p>{{adviceIntro}}</p>
+    </div>
+    <section id="publications" aria-labelledby="publications-title">
+      <div class="heading">
+        <h2 id="publications-title">{{publications}}</h2>
+        <nav aria-label="{{professionalProfiles}}">
+          <a href="https://scholar.google.es/citations?user=5kYBpXIAAAAJ&amp;hl={{lang}}">Google Scholar</a>
+          <a href="https://orcid.org/0000-0003-4610-3411">ORCID</a>
+        </nav>
+      </div>
+      {{bibliography}}
+    </section>
+  </div>
+</main>
+{{academicFooter}}

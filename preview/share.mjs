@@ -1,16 +1,8 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
-import { chromium } from "playwright";
-
-// Use the browser provided by Playwright, or the installed browser on Windows and GitHub runners.
-async function openBrowser() {
-  try {
-    return await chromium.launch();
-  } catch (error) {
-    if (!error.message.includes("Executable doesn't exist")) throw error;
-    return chromium.launch({ channel: process.platform === "win32" ? "msedge" : "chrome" });
-  }
-}
+import { openBrowser } from "./browser.mjs";
+import { attribute, elements, readMarkup, required } from "./markup.mjs";
+import { SITE_BASE_PATH } from "../scripts/site/urls.mjs";
 
 // Only local artwork is used. Even an edition whose figures live on a publisher's
 // website can be rendered offline, using the same fan of pages as the blog.
@@ -21,24 +13,21 @@ async function artwork(cards) {
   for (const { name, folder, code } of cards) {
     if (name === "edition" || (code !== "es" && name !== "firma")) continue;
     const html = await readFile(path.join(folder, "index.html"), "utf8");
-    const photo = html.match(/<img src="\/jorpago2\/assets\/media\/([^"]+)"/);
-    if (photo) pictures[name] = "../content/media/" + photo[1];
-    if (name === "firma") captions[code] = html.match(/<p>([\s\S]*?)<\/p>/)[1].replace(/<[^>]+>/g, "").replace(/\s+/g, " ");
-    if (name === "blog") fan = html.match(/<svg class="leaves"[\s\S]*?<\/svg>/)[0];
+    const { root, inner, outer } = readMarkup(html);
+    const photo = elements(root, "img").map((image) => attribute(image, "src"))
+      .find((src) => src?.startsWith(SITE_BASE_PATH + "/assets/media/"));
+    if (photo) pictures[name] = photo;
+    if (name === "firma") captions[code] = inner(required(root, "p")).replace(/<[^>]+>/g, "").replace(/\s+/g, " ");
+    if (name === "blog") fan = outer(required(root, "svg", "leaves"));
   }
   pictures.contact = "maqueta/etse.svg";
-  pictures.cv = "../content/media/2025/08/Doctoral-Extraordinary-Prize-2025.jpg";
-  pictures.resources = "../content/media/2025/08/SPIE-2024.jpg";
+  pictures.cv = "assets/media/2025/08/Doctoral-Extraordinary-Prize-2025.jpg";
+  pictures.resources = "assets/media/2025/08/SPIE-2024.jpg";
   return { pictures, captions, fan };
 }
 
 // Draw the actual simulator once, with its normal initial parameters and motion off.
-async function softwareField(page, root, url) {
-  const base = new URL("../../", url).href;
-  await page.route(base + "**", (route) => {
-    const file = route.request().url().slice(base.length).split("?")[0];
-    return route.fulfill({ path: path.join(root, file.endsWith("/") ? file + "index.html" : file) });
-  });
+async function softwareField(page, url) {
   await page.goto(url);
   await page.addStyleTag({ content: ".field { width: 588px; height: 630px }" });
   await page.waitForFunction(() => document.querySelector(".field").height === 630);
@@ -84,16 +73,24 @@ export async function renderShareImages(root, cards) {
   const browser = await openBrowser();
   try {
     const page = await browser.newPage({ reducedMotion: "reduce" });
-    await page.route(/^https?:/, (route) => route.abort());
-    await page.goto(new URL("maqueta/firma.svg", import.meta.url).href);
+    const software = cards.find((card) => card.name === "software" && card.code === "es");
+    const base = new URL(SITE_BASE_PATH + "/", software.url).href;
+    // Load the very same compiled fonts, styles, simulator and photos as the site.
+    await page.route("**/*", (route) => {
+      const url = route.request().url();
+      if (!url.startsWith(base)) return route.abort();
+      const file = url.slice(base.length).split("?")[0];
+      if (file === "share.html") return route.fulfill({ path: "preview/templates/share.html" });
+      return route.fulfill({ path: path.join(path.dirname(root), file.endsWith("/") ? file + "index.html" : file) });
+    });
+    await page.goto(base + "maqueta/firma.svg");
     for (const size of [32, 180]) {
       await page.setViewportSize({ width: size, height: size });
       await page.screenshot({ path: path.join(root, `firma-${size}.png`), omitBackground: true });
     }
     await page.setViewportSize({ width: 1200, height: 630 });
-    const software = cards.find((card) => card.name === "software" && card.code === "es");
-    pictures.software = await softwareField(page, root, software.url);
-    await page.goto(new URL("share.html", import.meta.url).href);
+    pictures.software = await softwareField(page, software.url);
+    await page.goto(base + "share.html");
     await page.locator("#fan").evaluate((node, svg) => { node.innerHTML = svg; }, fan);
     for (const card of cards) {
       const { name, code, folder } = card;

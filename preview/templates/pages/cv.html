@@ -1,0 +1,62 @@
+{{header}}
+<main>
+  <div class="identity">
+    <p>{{cv}}</p>
+    <h1>Jorge Parra Gómez</h1>
+    <p>{{jobTitle}}<br>{{footerInstitution}}</p>
+    <div class="actions">
+      <a href="https://orcid.org/0000-0003-4610-3411">ORCID 0000-0003-4610-3411</a>
+      <a href="{{contactUrl}}">{{contact}}</a>
+      <button type="button" hidden>{{print}}</button>
+    </div>
+  </div>
+  <nav class="contents" aria-label="{{cv}}">
+    <a href="#academic-trajectory-title">{{bio}}</a>
+    <a href="#awards">{{awards}}</a>
+    <a href="#courses">{{teaching}}</a>
+    <a href="#publications">{{publications}}</a>
+  </nav>
+  {{academicHistory}}
+  <section>
+    <h2>{{thesisLabel}}</h2>
+    <p lang="en">Toward a new generation of photonic devices based on the integration of metal oxides in silicon technology. <a href="https://doi.org/10.4995/thesis/10251/190883">doi.org/10.4995/thesis/10251/190883</a></p>
+  </section>
+  <section id="awards">
+    <h2>{{awards}}</h2>
+    <ul class="dated">
+      <li><span>2025</span><div>{{upv}}</div></li>
+      <li><span>2024</span><div><a href="https://vigotecnoloxico.uvigo.es/primer-premio-atlanttic-tesis-doctoral/">{{vigo}}</a></div></li>
+      <li><span>2021</span><div>{{coit}}</div></li>
+    </ul>
+  </section>
+  <section id="courses">
+    <h2>{{teaching}}</h2>
+    <h3>Universitat de València · {{period}}</h3>
+    <ul>{{current}}</ul>
+    <h3 lang="ca">Universitat de València · 2025–2026</h3>
+    <ul>{{pastUV}}</ul>
+    <h3 lang="ca">Universitat Politècnica de València · 2019–2025</h3>
+    <ul>{{pastUPV}}</ul>
+    <h3>{{bookLabel}}</h3>
+    <p><a href="{{bookUrl}}" lang="es">{{bookTitle}}</a><br>{{bookAuthors}}</p>
+    <h3>{{undergraduate}}</h3>
+    <ul class="dated">{{bachelors}}</ul>
+    <h3>{{postgraduate}}</h3>
+    <ul class="dated">{{masters}}</ul>
+  </section>
+  <section id="publications">
+    <h2>{{publications}}</h2>
+    {{journals}}
+  </section>
+</main>
+<footer>
+  <nav aria-label="{{primaryNavigation}}">
+    <a href="{{signatureUrl}}">Jorge Parra Gómez</a>
+    <a href="#top">{{back}}</a>
+  </nav>
+</footer>
+<script>
+  const printButton = document.querySelector("button");
+  printButton.addEventListener("click", () => window.print());
+  printButton.hidden = false;
+</script>

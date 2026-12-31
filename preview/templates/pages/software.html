@@ -1,0 +1,57 @@
+{{header}}
+<main>
+  <div class="opening frosted">
+    <canvas class="field" role="img" aria-label="{{models}}" aria-describedby="description" hidden></canvas>
+    <div class="intro">
+      <h1>{{software}}</h1>
+      <div class="experiment" hidden>
+        <div role="radiogroup" aria-label="{{models}}">{{choices}}</div>
+        <div class="parameter">
+          <label for="parameter"></label>
+          <output for="parameter"></output>
+        </div>
+        <div class="playback">
+          <input id="parameter" type="range">
+          <button type="button" aria-label="{{play}}" data-play="{{play}}" data-pause="{{pause}}">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+              <path class="play" d="M6 3.5 21 12 6 20.5Z"/>
+              <path class="pause" d="M5 4H10V20H5Z M14 4H19V20H14Z"/>
+            </svg>
+          </button>
+        </div>
+        <div class="more">
+          <a class="launch" href="#simulators">{{launch}}</a>
+          <details>
+            <summary>{{model}}</summary>
+            <p id="description"></p>
+          </details>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="page-content">
+    <section id="simulators" aria-label="{{software}}">
+      <div>
+        <h2>{{simulations}}</h2>
+        <ul>{{simulationLinks}}</ul>
+      </div>
+      <div>
+        <h2>{{lab}}</h2>
+        <ul>{{labLinks}}</ul>
+      </div>
+      <div class="applications">
+        <h2>{{extraTools}}</h2>
+        <ul>{{applications}}</ul>
+      </div>
+      <div class="library" id="recursos">
+        <h2><a href="{{resourcesUrl}}" data-headline="recursos">{{resources}} <span aria-hidden="true">→</span></a></h2>
+        <p>{{libraryIntro}}</p>
+      </div>
+      <nav aria-label="{{projectsLabel}}">
+        <a href="https://jorpago2.github.io/">{{portal}}</a>
+        <a href="https://github.com/jorpago2">GitHub</a>
+      </nav>
+    </section>
+  </div>
+</main>
+{{academicFooter}}

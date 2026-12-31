@@ -1,0 +1,68 @@
+{{header}}
+<main>
+  <div class="opening frosted">
+    <figure>
+      <img src="/jorpago2/assets/media/2025/08/PhD-Defense.jpg" width="2048" height="1151" alt="{{photoAlt}}" fetchpriority="high" draggable="false">
+      <div class="glass" aria-hidden="true"></div>
+    </figure>
+    <div class="intro">
+      <h1>{{teaching}}</h1>
+      <p>{{period}} <a href="{{officeHoursUrl}}">{{officeHours}}</a></p>
+      <nav class="sections" aria-label="{{teaching}}">
+        <a href="#courses">{{subjectsLabel}}</a>
+        <a href="#books">{{materials}}</a>
+        <a href="#theses">{{projects}}</a>
+      </nav>
+    </div>
+  </div>
+  <div class="page-content">
+    <section id="courses" aria-label="{{subjectsLabel}}">
+      {{programmes}}
+      <details class="history">
+        <summary>{{history}}</summary>
+        <h2 lang="ca">Universitat de València · 2025–2026</h2>
+        <ul>{{pastUV}}</ul>
+        <h2 lang="ca">Universitat Politècnica de València · 2019–2025</h2>
+        <ul>{{pastUPV}}</ul>
+      </details>
+    </section>
+    <section id="books" aria-labelledby="materials-title">
+      <h2 id="materials-title">{{materials}}</h2>
+      <div class="materials">
+        <a class="book" href="{{bookUrl}}">
+          <img src="{{bookCover}}" width="700" height="1024" alt="" loading="lazy" decoding="async">
+          <div>
+            <cite lang="es">{{bookTitle}}</cite>
+            <p>{{bookAuthors}}</p>
+          </div>
+        </a>
+        <div class="tools">
+          <h3>{{tools}}</h3>
+          <ul>{{simulators}}</ul>
+          <a href="{{softwareUrl}}">{{allTools}}</a>
+        </div>
+      </div>
+    </section>
+    <section id="theses" aria-labelledby="theses-title">
+      <h2 id="theses-title">{{projects}}</h2>
+      <details class="proposals" id="student-projects">
+        <summary id="student-projects-title">{{proposals}}</summary>
+        <ul>{{proposedTopics}}</ul>
+        <a href="{{contactUrl}}">{{contact}}</a>
+      </details>
+      <details>
+        <summary>{{undergraduate}}</summary>
+        <ul>{{bachelors}}</ul>
+      </details>
+      <details>
+        <summary>{{postgraduate}}</summary>
+        <ul>{{masters}}</ul>
+      </details>
+    </section>
+    <div class="advice-link" id="investigar">
+      <a href="{{adviceUrl}}" data-headline="investigar">{{investigar}} <span aria-hidden="true">→</span></a>
+      <p>{{adviceIntro}}</p>
+    </div>
+  </div>
+</main>
+{{academicFooter}}

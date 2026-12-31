@@ -1,9 +1,17 @@
-main {
+.cover {
   --photo: url("/jorpago2/assets/media/2025/08/Imagen1.jpg");
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto minmax(13rem, 1fr) auto auto;
   min-height: 100svh;
+}
+/* The portrait shares the full height of the cover with the independent banner. */
+header { grid-area: 1 / 1; position: relative }
+main {
+  display: grid;
+  grid-area: 1 / 1 / -1 / -1;
+  grid-template-rows: subgrid;
+  grid-template-columns: subgrid;
 }
 figure { box-shadow: 0 -1px #fffe, 0 1px #fffe, 0 4px 12px -10px #1120344a }
 
@@ -22,7 +30,7 @@ header, .profile, .paths {
   header { mix-blend-mode: multiply }
 }
 
-.profile { padding-block: 4.5svh 3svh }
+.profile { grid-row: 3; padding-block: 4.5svh 3svh }
 h1 {
   font-size: 11.5cqi;
   margin-bottom: .3em;
@@ -45,6 +53,7 @@ p a {
 }
 p a:is(:hover, :focus-visible) { text-decoration-color: currentColor }
 .paths {
+  grid-row: 4;
   justify-content: space-between;
   column-gap: .5rem;
   padding-bottom: var(--edge);
@@ -66,9 +75,9 @@ p a:is(:hover, :focus-visible) { text-decoration-color: currentColor }
 
 @media (min-width: 48rem) and (orientation: landscape) {
   :root { --gutter: 4vw; --edge: clamp(1rem, 4svh, 3.8rem) }
-  main { grid-template-columns: 43.5% minmax(0, 1fr); grid-template-rows: auto 1fr auto }
+  .cover { grid-template-columns: 43.5% minmax(0, 1fr); grid-template-rows: auto 1fr auto }
   /* On wide screens only the instruments should show behind the name. */
-  main.frosted::after { background-size: auto, 138% auto; background-position: left 41% }
+  .cover.frosted::after { background-size: auto, 138% auto; background-position: left 41% }
   header { padding-block: var(--edge) 0 }
   figure {
     box-shadow: none;
@@ -89,6 +98,7 @@ p a:is(:hover, :focus-visible) { text-decoration-color: currentColor }
   }
   .profile a, p { pointer-events: auto }
   p { width: fit-content; font-size: clamp(1rem, 1.82vw, 1.9rem); line-height: 1.33 }
+  .paths { grid-row: 3 }
   .paths a { font-size: clamp(.875rem, 3.8cqi, 1.3rem) }
 }
 
