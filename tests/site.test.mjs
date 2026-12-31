@@ -879,6 +879,25 @@ test("Firma mirrors the weekly editions without changing their text, references 
   if (!IS_PREVIEW) return;
 
   const labels = JSON.parse(await readFile("preview/profile.json", "utf8"));
+  const archived = JSON.parse(await readFile("preview/blog-figure-sizes.json", "utf8"));
+  const { articles } = JSON.parse(await readFile("content/data/weekly-research-2026.json", "utf8"));
+  const byUrl = new Map(Object.values(articles).map(({ figure }) => [figure?.url, figure]));
+  function checkFigureSpace(html, count) {
+    const figures = [...html.matchAll(/<figure\b([^>]*)>[\s\S]*?<img src="([^"]+)"/g)];
+    assert.equal(figures.length, count);
+    for (const [, attributes, src] of figures) {
+      const url = src.replaceAll("&amp;", "&");
+      const image = byUrl.get(url);
+      const size = image?.width && image.height ? [image.width, image.height] : archived[url];
+      if (size) {
+        assert.ok(attributes.includes(`--figure-ratio: ${size[0]} / ${size[1]}`), url);
+        assert.ok(attributes.includes(`--figure-width: ${size[0]}px`), url);
+      } else {
+        // New editions can rely on the stylesheet without any metadata changes.
+        assert.doesNotMatch(attributes, /--figure-ratio/);
+      }
+    }
+  }
   const links = (html) => [...html.matchAll(/(?:src|href)="(https?:[^"]+)"/g)].map(([, url]) => url).sort();
   for (const [locale, folder] of [["es", ""], ["ca", "va/"], ["en", "en/"]]) {
     const blog = await readAcademicPreview("blog", locale, folder);
@@ -889,6 +908,7 @@ test("Firma mirrors the weekly editions without changing their text, references 
     assert.deepEqual([...blog.matchAll(/<time datetime="([^"]+)"/g)].map(([, date]) => date),
       posts.map((post) => post.weekStart));
     assert.equal(blog.match(/<img /g)?.length, 1);
+    checkFigureSpace(blog, 1);
     assert.ok(blog.includes(`href="${url(posts[0])}"`));
     for (const [i, post] of posts.entries()) {
       assert.ok(blog.includes(`href="${url(post)}"`));
@@ -900,6 +920,7 @@ test("Firma mirrors the weekly editions without changing their text, references 
       assert.equal(edition.match(/href="#review-/g)?.length, 3);
       assert.equal(edition.match(/class="note-meta mention-reference"/g)?.length, 2);
       assert.deepEqual(links(edition), links(source));
+      checkFigureSpace(edition, 3);
       for (const [, text] of source.replace(/<p class="blog-back">.*?<\/p>/, "").matchAll(/>([^<>]+)</g)) {
         if (text.trim()) assert.ok(edition.includes(text.trim()), `Missing ${locale} text in ${post.id}: ${text}`);
       }

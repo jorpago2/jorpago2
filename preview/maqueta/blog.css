@@ -12,7 +12,22 @@ figcaption, .note-meta, .eyebrow, .further-reading {
   color: var(--muted);
   letter-spacing: -.012em;
 }
-figure img { display: block; width: auto; height: auto; max-width: 100%; margin-inline: auto }
+/* The link keeps its size while the publisher responds, even on an image error. */
+figure > a {
+  display: grid;
+  place-items: center;
+  contain: size;
+  width: min(100%, var(--figure-width, 100%));
+  aspect-ratio: var(--figure-ratio, 4 / 3);
+  margin-inline: auto;
+}
+figure img { width: 100%; height: 100%; min-width: 0; min-height: 0; object-fit: scale-down }
+.unavailable > a {
+  background: color-mix(in srgb, var(--line) 16%, var(--paper));
+  color: var(--muted);
+  font-size: var(--small);
+  text-align: center;
+}
 figcaption { margin-top: .8rem }
 :is(figcaption, .unavailable, .weekly-copy p, .review-copy, .notes-mention) a {
   text-decoration: underline;
@@ -60,7 +75,7 @@ a:hover { text-decoration-color: currentColor }
 #blog-latest { color: var(--ink); font-weight: 560 }
 .blog-card { display: grid; gap: 1.3rem }
 .blog-card-figure { grid-row: 2; text-align: center }
-.blog-card-figure img { max-height: min(78svh, 33rem) }
+.blog-card-figure > a { max-height: min(78svh, 33rem) }
 .blog-card-copy h2 { margin: .52em 0 .4em; font-weight: 405 }
 .blog-card-copy p:not(.note-meta) { font-size: clamp(1.04rem, 1.36vw, 1.35rem); max-width: 58ch }
 .blog-card-copy .button {
@@ -144,7 +159,7 @@ a:hover { text-decoration-color: currentColor }
 }
 .review-copy p + p { margin-top: .85em }
 .weekly-figure { margin: 1.65rem 0 }
-.weekly-figure img { max-height: 90svh }
+.weekly-figure > a { max-height: 90svh }
 .further-reading, .sources, .mention-reference { margin-top: 1.3rem }
 .further-reading p, .sources p { letter-spacing: inherit }
 .institutions { margin-top: 1em }
@@ -175,10 +190,8 @@ a:hover { text-decoration-color: currentColor }
   .masthead { grid-template-columns: 54% 46% }
   .nameplate { padding-bottom: var(--space) }
   .leaves { width: 111% }
-  .blog-card:not(:has(.unavailable)) { grid-template-columns: 1.1fr 1fr; gap: var(--gap); align-items: start }
+  .blog-card { grid-template-columns: 1.1fr 1fr; gap: var(--gap); align-items: start }
   .blog-card-figure { grid-area: auto }
-  .blog-card-figure.unavailable { text-align: left }
-  .blog-card:has(.unavailable) { gap: 0; max-width: 52rem }
   .archive, .weekly-review, .notes-mention, .weekly-copy {
     display: grid;
     grid-template-columns: var(--side) minmax(0, 1fr);

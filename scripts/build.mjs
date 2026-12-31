@@ -700,6 +700,20 @@ async function previewContact(localeRoot, code) {
 }
 
 // The preview reads the existing editions. The weekly importer and UV pages keep their own markup.
+function previewFigureLayout(articles, archiveSizes) {
+  // Only dimensions for the displayed URL apply. Social cards can use a different image.
+  const sizes = new Map(Object.entries(archiveSizes));
+  for (const { figure } of Object.values(articles)) {
+    if (figure?.width && figure.height) sizes.set(figure.url, [figure.width, figure.height]);
+  }
+  return (html) => html.replace(/<figure\b[^>]*>[\s\S]*?<\/figure>/g, (figure) => {
+    const url = figure.match(/<img\b[^>]*\bsrc="([^"]+)"/)?.[1]?.replaceAll("&amp;", "&");
+    const [width, height] = sizes.get(url) ?? [];
+    if (![width, height].every((n) => Number.isInteger(n) && n > 0)) return figure;
+    return figure.replace("<figure ", `<figure style="--figure-width: ${width}px; --figure-ratio: ${width} / ${height}" `);
+  });
+}
+
 function previewArchive(posts, code, editionUrl) {
   const format = (options) => new Intl.DateTimeFormat(code, { ...options, timeZone: "UTC" });
   const month = format({ month: "long", year: "numeric" });
@@ -830,6 +844,8 @@ async function buildSitePreview(bundles, { publications, teaching, weeklyResearc
   const library = JSON.parse(await readFile("preview/recursos.json", "utf8"));
   const essay = JSON.parse(await readFile("preview/libro.json", "utf8"));
   const blog = JSON.parse(await readFile("preview/blog.json", "utf8"));
+  const sizeFigures = previewFigureLayout(weeklyResearch.articles,
+    JSON.parse(await readFile("preview/blog-figure-sizes.json", "utf8")));
   const blogTemplate = await readFile("preview/blog.html", "utf8");
   const academic = await readFile("preview/academic.html", "utf8");
   if (!draft) await cp(path.resolve("preview/maqueta"), root, { recursive: true });
@@ -936,7 +952,7 @@ async function buildSitePreview(bundles, { publications, teaching, weeklyResearc
       { name: "blog", path: blogPath, template: blogTemplate, fields: {
         ...blog[code],
         leaves: previewLeaves(posts.length),
-        featured: previewLatest(featured, strings.blogArchive.latest),
+        featured: sizeFigures(previewLatest(featured, strings.blogArchive.latest)),
         archiveTitle: strings.blogArchive.title,
         archive: previewArchive(older, code, editionUrl),
       } },
@@ -945,7 +961,7 @@ async function buildSitePreview(bundles, { publications, teaching, weeklyResearc
         return { name: "edition", postId: post.id, path: editionPath(post), template: blogTemplate, fields: {
           ...blog[code],
           pageTitle: escapeHtml(post.title),
-          edition: previewEdition(fragment, signatureLinks.blogUrl, values.blog, post.title),
+          edition: sizeFigures(previewEdition(fragment, signatureLinks.blogUrl, values.blog, post.title)),
           previous: adjacent(posts[i + 1], blog[code].previous),
           next: adjacent(posts[i - 1], blog[code].next),
         } };

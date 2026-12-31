@@ -2,10 +2,14 @@
 for (const image of document.querySelectorAll("figure img")) {
   const fallback = () => {
     const figure = image.closest("figure");
+    const label = document.querySelector("main").dataset.source;
+    // The cover links to the edition. Its credit links directly to the publisher.
     if (figure.classList.contains("blog-card-figure")) {
-      image.parentElement.hidden = true;
+      const source = figure.querySelector("figcaption a").cloneNode(false);
+      source.textContent = label;
+      image.parentElement.replaceWith(source);
     } else {
-      image.replaceWith(document.querySelector("main").dataset.source);
+      image.replaceWith(label);
     }
     figure.classList.add("unavailable");
   };

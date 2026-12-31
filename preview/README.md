@@ -8,6 +8,7 @@ La maqueta se genera con `SITE_PREVIEW=true` en GitHub Pages. La portada en cast
 - `libro.json` contiene la ficha del ensayo y la cita de su presentación pública en LinkedIn. El manual de circuitos continúa en `content/data/teaching.json`.
 - `recursos.json` contiene los textos de la interfaz. Las aplicaciones y las referencias se leen de `content/data/resources.json`.
 - La portada del blog, el archivo y las ediciones utilizan las mismas semanas y figuras que la web de la UV. Cada edición se escribe una sola vez por idioma en el flujo semanal habitual.
+- La maqueta reserva el espacio de las figuras con las dimensiones de la imagen que se muestra. `blog-figure-sizes.json` recoge las medidas que faltaban en el archivo histórico. Las nuevas figuras sin medidas se muestran completas en un espacio de proporción 4:3. La publicación semanal no requiere actualizar este archivo ni consultar las editoriales durante la compilación.
 
 ## Ensayo local de las direcciones de la UV
 
