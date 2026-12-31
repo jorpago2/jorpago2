@@ -43,7 +43,7 @@ p + p:not(.subtitle) { margin-top: 1em }
 /* Isolate the cover from the photograph in the original homepage carousel. */
 .volume {
   justify-self: center;
-  width: min(58vw, 19rem);
+  width: min(58vw, 19rem, 27svh);
   perspective: 80rem;
 }
 .binding {
@@ -81,10 +81,14 @@ blockquote {
   max-width: 26ch;
 }
 footer nav { column-gap: .85rem }
-@media (min-width: 52rem) {
+/* On short screens the title and cover should be visible together. */
+@media (min-width: 52rem), (min-width: 32rem) and (min-aspect-ratio: 9/10) {
   .edition { grid-template-columns: 1fr 1.16fr; column-gap: 8% }
   .volume { width: min(82%, 29rem) }
   .extract { padding-inline: 8% }
+}
+@media (max-height: 42rem) {
+  .volume { align-self: start; max-width: 46svh }
 }
 @media (prefers-reduced-motion: no-preference) {
   .binding { transition: transform 1s var(--ease) }

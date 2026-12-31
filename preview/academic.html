@@ -9,10 +9,10 @@
     <link rel="preload" href="/jorpago2/maqueta/fonts/newsreader/newsreader-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/jorpago2/maqueta/fonts/public-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
     {{visualAssets}}
-    <script defer src="/jorpago2/maqueta/sections.js"></script>
+    <script defer src="/jorpago2/maqueta/sections.js?v=2"></script>
     {{pageMotion}}
     <link rel="stylesheet" href="/jorpago2/maqueta/academic.css?v=5">
-    <link rel="stylesheet" href="/jorpago2/maqueta/{{layout}}.css?v=6">
+    <link rel="stylesheet" href="/jorpago2/maqueta/{{layout}}.css?v=7">
   </head>
   <body id="top">
     <main>
@@ -84,7 +84,7 @@
             <div class="glass" aria-hidden="true"></div>
           </figure>
           <div class="intro">
-            <h1>{{investigar}}</h1>
+            <h1 data-headline="investigar">{{investigar}}</h1>
             <p>{{intro}}</p>
             <nav class="sections" aria-label="{{investigar}}">
               <a href="#empezar">{{first}}</a>
@@ -123,8 +123,8 @@
             <h2>{{extraTools}}</h2>
             <ul>{{applications}}</ul>
           </div>
-          <div class="library">
-            <h2><a href="{{resourcesUrl}}">{{resources}} <span aria-hidden="true">→</span></a></h2>
+          <div class="library" id="recursos">
+            <h2><a href="{{resourcesUrl}}" data-headline="recursos">{{resources}} <span aria-hidden="true">→</span></a></h2>
             <p>{{libraryIntro}}</p>
           </div>
           <nav aria-label="{{projectsLabel}}">
@@ -157,8 +157,8 @@
             <figcaption>{{prize}}</figcaption>
           </figure>
         </div>
-        <section class="book-note">
-          <a href="{{essayUrl}}">
+        <section class="book-note" id="libro">
+          <a href="{{essayUrl}}" data-headline="libro">
             <div>
               <p>{{essay}} · {{year}}</p>
               <h2 lang="es">{{title}} <span aria-hidden="true">→</span></h2>
@@ -171,8 +171,8 @@
         <section id="topics" aria-label="{{areas}}">
           {{topics}}
         </section>
-        <div class="advice-link">
-          <a href="{{adviceUrl}}">{{investigar}} <span aria-hidden="true">→</span></a>
+        <div class="advice-link" id="investigar">
+          <a href="{{adviceUrl}}" data-headline="investigar">{{investigar}} <span aria-hidden="true">→</span></a>
           <p>{{adviceIntro}}</p>
         </div>
         <section id="publications" aria-labelledby="publications-title">
@@ -230,8 +230,8 @@
             <ul>{{masters}}</ul>
           </details>
         </section>
-        <div class="advice-link">
-          <a href="{{adviceUrl}}">{{investigar}} <span aria-hidden="true">→</span></a>
+        <div class="advice-link" id="investigar">
+          <a href="{{adviceUrl}}" data-headline="investigar">{{investigar}} <span aria-hidden="true">→</span></a>
           <p>{{adviceIntro}}</p>
         </div>
       </template>

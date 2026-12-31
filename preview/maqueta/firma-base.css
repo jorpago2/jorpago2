@@ -72,9 +72,12 @@ header {
 
 .internal .enter i, .internal .enter i::after, .internal .leaves g { animation: none }
 
+/* Leave the surrounding text visible when opening a link to a headline. */
+:is(#investigar, #recursos, #libro) { scroll-margin-block-start: 48svh }
+
 /* Let the old ink fade into the paper just ahead of the new page. */
 @media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
-  ::view-transition-group(root), ::view-transition-group(edition-title) { animation-duration: .6s }
+  ::view-transition-group(root), ::view-transition-group(page-title) { animation-duration: .6s }
   ::view-transition-group(root) { background: var(--paper) }
   ::view-transition-old(root), ::view-transition-new(root) {
     mask-size: 300% 100%;
@@ -88,9 +91,36 @@ header {
   ::view-transition-new(root) { mask-image: linear-gradient(90deg, black 35%, transparent 50%) }
   @keyframes expose { from { mask-position: 100% 0 } to { mask-position: 0 0 } }
 
+  /* Make room for the headline before revealing the new text. Capture only
+     the letters, keeping arrows and book artwork on the outgoing page. */
+  a.shared-title { display: inline-block }
+  a.shared-title > [aria-hidden] { display: none }
+  h2.shared-title > [aria-hidden] { visibility: hidden }
+  h1[data-headline].shared-title { width: fit-content }
+  .shared-title { view-transition-name: page-title }
+  :root:has(h1.shared-title)::view-transition-old(root),
+  :root:has(h1.shared-title)::view-transition-new(root) {
+    mask-image: none;
+    animation-timing-function: ease-in-out;
+  }
+  :root:has(h1.shared-title)::view-transition-old(root) { animation-name: clear-page }
+  :root:has(h1.shared-title)::view-transition-new(root) { animation-name: read-page }
+  @keyframes clear-page { from { opacity: 1 } 23%, to { opacity: 0 } }
+  @keyframes read-page { from, 70% { opacity: 0 } to { opacity: 1 } }
+  ::view-transition-group(page-title) { animation-timing-function: cubic-bezier(.62, 0, .15, 1) }
+  /* The same text grows into place. Scale one sharp copy, without stretching it. */
+  :root:has(h1[data-headline])::view-transition-old(page-title) { animation: none; opacity: 0 }
+  :root:has(h1[data-headline])::view-transition-new(page-title) {
+    animation: none;
+    height: 100%;
+    object-fit: contain;
+    object-position: left top;
+  }
+
   /* Only the narrow layouts share the same position for the language switcher. */
   @media (width < 48rem) {
     .languages { view-transition-name: languages }
+    :root:has(.shared-title):has([data-headline]) .languages { view-transition-name: none }
     ::view-transition-group(languages), ::view-transition-old(languages) { animation: none }
     ::view-transition-new(languages) { animation: none; opacity: 0 }
   }

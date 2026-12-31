@@ -5,6 +5,10 @@
   --top: 48%;
 }
 .intro h1:lang(en) { font-size: min(14cqi, 6.5rem) }
+/* Keep the destination title in view below the photograph on a sideways phone. */
+@media (width < 52rem) {
+  .opening figure { max-height: 36svh }
+}
 .sections { column-gap: .6rem; font-size: clamp(.88rem, 4.2cqi, 1.15rem) }
 main > section {
   border-top: 1px solid var(--line);

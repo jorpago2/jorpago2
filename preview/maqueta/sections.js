@@ -25,3 +25,23 @@ function followFragment() {
 
 followFragment();
 window.addEventListener("hashchange", followFragment);
+
+// Two links can point to the book. Only the full title should travel, including
+// when the reader taps the cover or activates the link with the keyboard.
+let headlineLink;
+window.navigation?.addEventListener("navigate", ({ sourceElement }) => {
+  headlineLink = sourceElement?.closest("a[data-headline]");
+});
+window.addEventListener("pageswap", ({ activation, viewTransition }) => {
+  if (!viewTransition || activation?.navigationType !== "push" || !headlineLink ||
+      headlineLink.href !== activation.entry.url) return;
+  const title = headlineLink.querySelector("h2") ?? headlineLink;
+  // Only an opaque navigation ID and the heading key cross the page boundary.
+  try {
+    sessionStorage.setItem("firma-headline", activation.from.id + headlineLink.dataset.headline);
+  } catch {
+    return; // Keep the ordinary transition when storage is disabled.
+  }
+  title.classList.add("shared-title");
+  viewTransition.finished.then(() => title.classList.remove("shared-title"));
+});

@@ -8,14 +8,27 @@
       }
       window.addEventListener("pagereveal", ({ viewTransition }) => {
         if (!viewTransition) return;
+        const visit = window.navigation?.activation;
         // Let the browser restore the reading position or jump directly to a section.
-        if (location.hash || scrollY || window.navigation?.activation?.navigationType === "traverse") {
+        if (location.hash || scrollY || visit?.navigationType === "traverse") {
           // A deliberate skip rejects ready, even though navigation succeeds.
           viewTransition.ready.catch(error => {
             if (error.name !== "AbortError") throw error;
           });
           viewTransition.skipTransition();
+          return;
         }
+        const title = document.querySelector("h1[data-headline]");
+        if (!title || visit?.navigationType !== "push" || !visit.from) return;
+        try {
+          const source = sessionStorage.getItem("firma-headline");
+          sessionStorage.removeItem("firma-headline");
+          if (source !== visit.from.id + title.dataset.headline) return;
+        } catch {
+          return;
+        }
+        title.classList.add("shared-title");
+        viewTransition.finished.then(() => title.classList.remove("shared-title"));
       });
     </script>
-    <link rel="stylesheet" href="/jorpago2/maqueta/firma-base.css?v=6">
+    <link rel="stylesheet" href="/jorpago2/maqueta/firma-base.css?v=7">

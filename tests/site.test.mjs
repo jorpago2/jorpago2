@@ -807,6 +807,30 @@ async function readAcademicPreview(section, locale, folder) {
 
 const firmaLocales = [["es", ""], ["ca", "va/"], ["en", "en/"]];
 
+test("Firma only carries a section headline to a matching title in the same language", async () => {
+  if (!IS_PREVIEW) return;
+  for (const [locale, folder] of firmaLocales) {
+    for (const [source, destination] of [
+      ["investigacion", "investigar"], ["docencia", "investigar"],
+      ["software", "recursos"], ["trayectoria", "trayectoria/libro"],
+    ]) {
+      const start = await readAcademicPreview(source, locale, folder);
+      const end = await readAcademicPreview(destination, locale, folder);
+      const key = destination.split("/").at(-1);
+      const links = [...start.matchAll(/<a href="([^"]+)" data-headline="([^"]+)">([\s\S]*?)<\/a>/g)];
+      assert.equal(links.length, 1, source);
+      const [, href, name, content] = links[0];
+      assert.equal(href, `/jorpago2/maqueta/firma/${destination}/${folder}`);
+      assert.equal(name, key);
+      assert.ok(start.includes(`id="${key}"`));
+      const heading = end.match(/<h1[^>]*data-headline="([^"]+)">([^<]+)<\/h1>/);
+      assert.equal(heading[1], key);
+      const label = content.match(/<h2[^>]*>(.*?)<\/h2>/)?.[1] ?? content;
+      assert.equal(label.split("<span")[0].trim(), heading[2]);
+    }
+  }
+});
+
 test("Firma links both academic sections to the three student guides with their original references", async () => {
   if (!IS_PREVIEW) return;
   const { careerNotes } = JSON.parse(await readFile("preview/investigar.json", "utf8"));
