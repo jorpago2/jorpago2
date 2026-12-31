@@ -737,22 +737,22 @@ test("the homepage mockup is only included in the GitHub Pages preview", async (
     assert.doesNotMatch(poster, /class="bench"|github-profile\.jpg|\/maqueta\/v5\//);
     assert.match(classic, /class="bench"/);
     assert.doesNotMatch(classic, /poster\.css|Imagen1\.jpg/);
-    const research = localizedPages.get(locale).find((page) => page.id === "research");
     const prefix = localeConfig.locales.find((option) => option.code === locale).path;
-    const archive = [SITE_ORIGIN + SITE_BASE_PATH, prefix, research.slug, "#publications"]
-      .filter(Boolean).join("/");
-    const contact = localizedPages.get(locale).find((page) => page.id === "contact");
-    const contactUrl = [SITE_ORIGIN + SITE_BASE_PATH, prefix, contact.slug].filter(Boolean).join("/") + "/";
+    const pageUrl = (id) => {
+      const { slug } = localizedPages.get(locale).find((page) => page.id === id);
+      return [SITE_ORIGIN + SITE_BASE_PATH, prefix, slug].filter(Boolean).join("/") + "/";
+    };
+    const archive = pageUrl("research") + "#publications";
     const paths = signature.match(/<nav class="paths"[^>]*>([\s\S]*?)<\/nav>/)[1];
     assert.deepEqual([...paths.matchAll(/href="([^"]+)"/g)].map((match) => match[1]),
-      [archive, contactUrl + "#student-projects-title", contactUrl]);
+      [archive, pageUrl("research-notes"), pageUrl("contact")]);
+    assert.ok(signature.includes(`<h1><a href="${pageUrl("about-me")}"`));
+    assert.match(signature, />Jorge Parra Gómez<\/a><\/h1>/);
     assert.match(signature, /<script defer src="\/jorpago2\/maqueta\/prisma\.js"/);
     assert.equal(signature.match(/<p>/g)?.length, 1);
     const introduction = signature.match(/<p>([\s\S]*?)<\/p>/)[1];
     for (const id of ["research", "teaching"]) {
-      const { slug } = localizedPages.get(locale).find((page) => page.id === id);
-      const url = [SITE_ORIGIN + SITE_BASE_PATH, prefix, slug].filter(Boolean).join("/") + "/";
-      assert.ok(introduction.includes(`href="${url}"`));
+      assert.ok(introduction.includes(`href="${pageUrl(id)}"`));
     }
     for (const suffix of ["", "en/", "va/"]) {
       assert.ok(signature.includes(`href="/jorpago2/maqueta/firma/${suffix}"`));

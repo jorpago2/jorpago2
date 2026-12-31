@@ -29,10 +29,10 @@ body, figure, h1, p { margin: 0 }
 main {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: auto minmax(13rem, 1fr) auto;
+  grid-template-rows: auto minmax(13rem, 1fr) auto auto;
   min-height: 100svh;
 }
-header, .profile {
+header, .profile, .paths {
   container-type: inline-size;
   padding-inline: var(--gutter);
 }
@@ -46,30 +46,17 @@ nav a {
   min-height: 2.75rem;
 }
 
-/* The name and language selector share the first line of the masthead. */
 header {
-  display: grid;
-  align-items: start;
-  grid-template-columns: minmax(0, 1fr);
-  padding-block: 4.7svh 1.65svh;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: .6rem;
+  padding-block: 1.55svh;
 }
-h1, .languages { grid-area: 1 / 1 }
-h1 {
-  font: 365 min(16.6cqi, max(3rem, 10.6svh))/1.04 Newsreader, "Times New Roman", serif;
-  letter-spacing: -.043em;
-  word-spacing: .04em;
-}
-h1 span { display: block; width: fit-content; margin-left: auto; text-align: right }
-h1 a:is(:hover, :focus-visible) { color: #174483 }
-h1 a:focus-visible {
-  outline-color: transparent;
-  text-decoration: underline .03em;
-  text-underline-offset: .1em;
-}
+header span { font-size: clamp(.82rem, 4.25cqi, 1.08rem); letter-spacing: -.02em }
 .languages {
-  position: relative;
-  justify-self: end;
-  gap: .45rem;
+  gap: min(2cqi, .45rem);
   font-size: .83rem;
   letter-spacing: 0;
 }
@@ -85,13 +72,14 @@ h1 a:focus-visible {
 }
 .languages a:not([aria-current]):hover { text-decoration: underline; text-underline-offset: .22em }
 
-.profile {
-  display: grid;
-  gap: 3.3svh;
-  padding-block: 4svh var(--edge);
+.profile { padding-block: 4.5svh 3svh }
+h1 {
+  font: 375 13.65cqi/1.04 Newsreader, "Times New Roman", serif;
+  letter-spacing: -.043em;
+  margin-bottom: .3em;
 }
+h1 a:is(:hover, :focus-visible) { color: #174483 }
 p { font-size: clamp(1rem, 5.85cqi, min(3.8svh, 1.85rem)); text-wrap: pretty }
-p span { display: inline-block; max-width: 100% }
 p a {
   text-decoration: underline;
   text-decoration-color: #0006;
@@ -101,12 +89,13 @@ p a {
 p a:is(:hover, :focus-visible) { text-decoration-color: currentColor }
 .paths {
   justify-content: space-between;
-  column-gap: 3cqi;
-  font-size: clamp(.875rem, 5cqi, 1.3rem);
+  column-gap: .5rem;
+  padding-bottom: var(--edge);
   font-weight: 530;
   letter-spacing: -.035em;
 }
 .paths a {
+  font-size: clamp(.875rem, 5cqi, 1.3rem);
   background: linear-gradient(90deg, currentColor 50%, #124ae2 62%, #65caff 65%, #ff8a30 68%, transparent 75%)
     100% calc(50% + .7em) / 400% 1px no-repeat;
 }
@@ -120,18 +109,8 @@ p a:is(:hover, :focus-visible) { text-decoration-color: currentColor }
 
 @media (min-width: 48rem) and (orientation: landscape) {
   :root { --gutter: 4vw; --edge: clamp(1rem, 4svh, 3.8rem) }
-  main { grid-template-columns: 43.5% minmax(0, 1fr); grid-template-rows: 1fr auto }
-  header {
-    grid-area: 1 / 1 / 2 / -1;
-    align-self: center;
-    width: 54.5%;
-    z-index: 1;
-    pointer-events: none;
-    padding-block: 8svh var(--edge);
-  }
-  header a { pointer-events: auto }
-  h1 { font-size: min(17.3cqi, max(3.35rem, 13.3svh)); letter-spacing: -.048em }
-  .languages { margin-right: 20%; margin-top: 1.5cqi }
+  main { grid-template-columns: 43.5% minmax(0, 1fr); grid-template-rows: auto 1fr auto }
+  header { padding-block: var(--edge) 0 }
   figure {
     grid-column: 2;
     grid-row: 1 / -1;
@@ -140,12 +119,19 @@ p a:is(:hover, :focus-visible) { text-decoration-color: currentColor }
     --top: 12%;
     mask-image: linear-gradient(to right, transparent 1%, black 37%);
   }
-  .profile { grid-column: 1; padding-top: 0; gap: 6.25svh }
-  p { font-size: clamp(1rem, 1.82vw, 1.9rem); line-height: 1.33 }
-  .paths { font-size: clamp(.875rem, 3.8cqi, 1.3rem) }
+  /* Let the name reach into the light edge of the portrait. */
+  .profile {
+    grid-area: 2 / 1 / 3 / -1;
+    align-self: center;
+    width: 55%;
+    padding-block: 2rem;
+    pointer-events: none;
+  }
+  .profile a, p { pointer-events: auto }
+  p { width: fit-content; font-size: clamp(1rem, 1.82vw, 1.9rem); line-height: 1.33 }
+  .paths a { font-size: clamp(.875rem, 3.8cqi, 1.3rem) }
 }
 
 @container (max-width: 16rem) {
-  .languages { grid-area: 2 / 1; margin: 0 }
-  .paths { flex-direction: column; align-items: start }
+  .paths a { flex-basis: 100%; justify-content: start }
 }

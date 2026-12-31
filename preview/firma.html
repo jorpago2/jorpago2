@@ -9,13 +9,13 @@
     <link rel="preload" href="/jorpago2/maqueta/fonts/newsreader/newsreader-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/jorpago2/maqueta/fonts/public-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/jorpago2/maqueta/optics.css">
-    <link rel="stylesheet" href="/jorpago2/maqueta/firma.css">
+    <link rel="stylesheet" href="/jorpago2/maqueta/firma.css?v=2">
     <script defer src="/jorpago2/maqueta/prisma.js"></script>
   </head>
   <body>
     <main>
       <header>
-        <h1><a href="{{aboutUrl}}" aria-label="Jorge Parra Gómez · {{bio}}" title="{{bio}}">Jorge <span>Parra Gómez</span></a></h1>
+        <span lang="ca">Universitat de València</span>
         <nav class="languages" aria-label="{{languageNavigation}}">{{languages}}</nav>
       </header>
       <figure>
@@ -23,24 +23,25 @@
         <div class="glass" aria-hidden="true"></div>
       </figure>
       <div class="profile">
+        <h1><a href="{{aboutUrl}}" aria-label="Jorge Parra Gómez · {{bio}}" title="{{bio}}">Jorge Parra Gómez</a></h1>
         <template data-locale="es">
           <p>Diseño <a href="{{researchUrl}}">circuitos fotónicos</a> en silicio.<br>
-            Soy profesor de <a href="{{teachingUrl}}">electrónica</a> en la <span lang="ca">Universitat de València</span>.</p>
+            Soy profesor de <a href="{{teachingUrl}}">electrónica</a>.</p>
         </template>
         <template data-locale="ca">
           <p>Dissenye <a href="{{researchUrl}}">circuits fotònics</a> en silici.<br>
-            Soc professor d’<a href="{{teachingUrl}}">electrònica</a> a la <span>Universitat de València</span>.</p>
+            Soc professor d’<a href="{{teachingUrl}}">electrònica</a>.</p>
         </template>
         <template data-locale="en">
           <p>I design <a href="{{researchUrl}}">silicon photonic circuits</a>.<br>
-            I teach <a href="{{teachingUrl}}">electronics</a> at the <span lang="ca">Universitat de València</span>.</p>
+            I teach <a href="{{teachingUrl}}">electronics</a>.</p>
         </template>
-        <nav class="paths" aria-label="{{primaryNavigation}}">
-          <a href="{{researchUrl}}#publications">{{publications}}</a>
-          <a href="{{contactUrl}}#student-projects-title" title="{{theses}}">{{projects}}</a>
-          <a href="{{contactUrl}}">{{contact}}</a>
-        </nav>
       </div>
+      <nav class="paths" aria-label="{{primaryNavigation}}">
+        <a href="{{researchUrl}}#publications">{{publications}}</a>
+        <a href="{{blogUrl}}" title="{{blog}}">{{weeklyBlog}}</a>
+        <a href="{{contactUrl}}">{{contact}}</a>
+      </nav>
     </main>
   </body>
 </html>
