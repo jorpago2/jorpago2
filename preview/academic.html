@@ -11,7 +11,7 @@
     {{visualAssets}}
     <link rel="stylesheet" href="/jorpago2/maqueta/firma-base.css">
     <link rel="stylesheet" href="/jorpago2/maqueta/academic.css?v=2">
-    <link rel="stylesheet" href="/jorpago2/maqueta/{{layout}}.css?v=2">
+    <link rel="stylesheet" href="/jorpago2/maqueta/{{layout}}.css?v=3">
   </head>
   <body id="top">
     <main>
@@ -178,7 +178,11 @@
         </section>
         <section id="theses" aria-labelledby="theses-title">
           <h2 id="theses-title">{{projects}}</h2>
-          <a class="proposals" href="{{contactUrl}}#student-projects-title">{{proposals}} <span aria-hidden="true">↗</span></a>
+          <details class="proposals" id="student-projects">
+            <summary id="student-projects-title">{{proposals}}</summary>
+            <ul>{{proposedTopics}}</ul>
+            <a href="{{contactUrl}}">{{contact}} <span aria-hidden="true">→</span></a>
+          </details>
           <details>
             <summary>{{undergraduate}}</summary>
             <ul>{{bachelors}}</ul>

@@ -1,0 +1,38 @@
+{
+  "es": {
+    "copy": "Copiar correo",
+    "copied": "Correo copiado",
+    "copyError": "No se ha podido copiar. Selecciona la dirección para copiarla.",
+    "save": "Guardar contacto",
+    "hours": "Horario de tutorías",
+    "floor": "Edificio 2, planta 2",
+    "tram": "Tranvía L4, parada TVV",
+    "directions": "Cómo llegar",
+    "mapLabel": "Abrir la ubicación de la ETSE en Google Maps",
+    "drawing": "Vista esquemática de los pabellones de la ETSE y su entrada junto a la parada TVV."
+  },
+  "ca": {
+    "copy": "Copia el correu",
+    "copied": "Correu copiat",
+    "copyError": "No s’ha pogut copiar. Selecciona l’adreça per a copiar-la.",
+    "save": "Guarda el contacte",
+    "hours": "Horari de tutories",
+    "floor": "Edifici 2, planta 2",
+    "tram": "Tramvia L4, parada TVV",
+    "directions": "Com arribar-hi",
+    "mapLabel": "Obri la ubicació de l’ETSE en Google Maps",
+    "drawing": "Vista esquemàtica dels pavellons de l’ETSE i de l’entrada al costat de la parada TVV."
+  },
+  "en": {
+    "copy": "Copy email address",
+    "copied": "Email copied",
+    "copyError": "Could not copy. Select the address to copy it manually.",
+    "save": "Save contact",
+    "hours": "Office hours",
+    "floor": "Building 2, floor 2",
+    "tram": "Tram line 4, TVV stop",
+    "directions": "Get directions",
+    "mapLabel": "Open the School of Engineering in Google Maps",
+    "drawing": "Schematic view of the School of Engineering and its entrance by the TVV tram stop."
+  }
+}

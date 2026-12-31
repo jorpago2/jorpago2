@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-50 -6 920 696" width="920" height="696">
+  <title>ETSE · Universitat de València</title>
+  <!-- Schematic, looking in from Av. de la Universitat. Reference plans:
+       https://www.uv.es/fatwireed/userfiles/image/Planol_ETSE.jpg
+       https://www.uv.es/preven/Prevencio/Aforament/ETSEval.pdf -->
+  <defs>
+    <linearGradient id="stone" x2="0" y2="1">
+      <stop stop-color="#ebeae6"/><stop offset="1" stop-color="#c1c3c4"/>
+    </linearGradient>
+    <linearGradient id="roof" x2=".95" y2=".6">
+      <stop stop-color="#fbfbfa"/><stop offset="1" stop-color="#e0e1e1"/>
+    </linearGradient>
+    <linearGradient id="glass">
+      <stop stop-color="#616468"/><stop offset=".25" stop-color="#a1a5a9"/>
+      <stop offset=".57" stop-color="#606468"/><stop offset="1" stop-color="#3e4246"/>
+    </linearGradient>
+    <linearGradient id="shadow" x2="0" y2="1">
+      <stop stop-color="#2c3039" stop-opacity=".42"/><stop offset="1" stop-color="#828588" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="light">
+      <stop stop-color="#274693" stop-opacity="0"/>
+      <stop offset=".23" stop-color="#124ad3" stop-opacity=".82"/>
+      <stop offset=".38" stop-color="#50c5fc"/>
+      <stop offset=".49" stop-color="#fff"/>
+      <stop offset=".58" stop-color="#ffdf72"/>
+      <stop offset=".73" stop-color="#ff671c" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#cf5125" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="fade" cx=".38" cy=".58" r=".51">
+      <stop offset=".6" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/>
+    </radialGradient>
+    <mask id="faded" maskUnits="userSpaceOnUse" x="-50" y="-6" width="920" height="696">
+      <rect x="-50" y="-6" width="920" height="696" fill="url(#fade)"/>
+    </mask>
+    <clipPath id="passage"><path d="M220 -12H290L262 493H233Z"/></clipPath>
+    <linearGradient id="glint" x2="0" y2="1">
+      <stop stop-color="white" stop-opacity="0"/><stop offset=".5" stop-color="white"/>
+      <stop offset="1" stop-color="white" stop-opacity="0"/>
+    </linearGradient>
+    <style>
+      @media (prefers-reduced-motion: no-preference) {
+        .glint { animation: pass 1.8s .25s cubic-bezier(.26,.64,.34,1) both }
+        @keyframes pass { from { transform: translateY(645px) } to { transform: translateY(-12px) } }
+      }
+    </style>
+    <pattern id="bays" width="12" height="12" patternUnits="userSpaceOnUse">
+      <path d="M1 0V12" stroke="#eef0f1" stroke-width="1.5"/>
+      <path d="M3 0V12" stroke="#20252a" stroke-width=".8"/>
+    </pattern>
+    <pattern id="seams" width="17" height="62" patternUnits="userSpaceOnUse">
+      <path d="M1 0V62" stroke="#bfc2c4" stroke-width=".65"/>
+    </pattern>
+    <pattern id="fins" width="5" height="52" patternUnits="userSpaceOnUse">
+      <rect width="1.6" height="52" fill="#6d7074"/>
+    </pattern>
+    <pattern id="paving" width="14" height="14" patternUnits="userSpaceOnUse">
+      <path d="M14 0H0V14" fill="none" stroke="#c1c4c6" stroke-width=".75"/>
+    </pattern>
+    <g id="band">
+      <rect width="216" height="10" fill="url(#glass)"/>
+      <rect width="216" height="10" fill="url(#bays)"/>
+      <path d="M0 1H216" stroke="#2b3035" stroke-width="1.8"/>
+      <path d="M0 10H216" stroke="white" stroke-width="1.5"/>
+    </g>
+    <g id="wing">
+      <g transform="skewY(15.1096)">
+        <rect y="-52" width="216" height="52" fill="url(#stone)" stroke="#b4b5b4"/>
+        <use href="#band" y="-44"/><use href="#band" y="-28"/><use href="#band" y="-12"/>
+        <path d="M0 -51H216M0 -33H216M0 -17H216" stroke="white" stroke-width="1.6"/>
+      </g>
+      <g transform="matrix(.56 -.723 0 1 216 58.32)">
+        <rect y="-52" width="62" height="52" fill="#a5a8aa" stroke="#85888a"/>
+        <rect y="-52" width="62" height="52" fill="url(#fins)"/>
+        <path d="M0 -4H62M0 -20H62M0 -36H62" stroke="#717579" stroke-width="1.4"/>
+        <path d="M0 -3H62M0 -19H62M0 -35H62" stroke="#f8f8f7" stroke-width=".9"/>
+      </g>
+      <g transform="matrix(1 .27 -.56 .723 0 -52)" stroke-linejoin="round">
+        <rect y="-62" width="216" height="62" fill="url(#roof)" stroke="#8f9499" stroke-width="1.2"/>
+        <rect x="4" y="-58" width="208" height="54" fill="url(#seams)" stroke="#c7c9cb"/>
+        <path d="M4 -4V-58H212" fill="none" stroke="#afb1b4" stroke-width="1.6"/>
+        <path d="M16 -40H200M16 -21H200" stroke="#d2d3d4" stroke-width="5"/>
+        <path d="M16 -42H200M16 -23H200" stroke="#fbfbfa" stroke-width="3"/>
+        <path d="M0 0H216V-62" fill="none" stroke="white" stroke-width="2"/>
+      </g>
+    </g>
+    <g id="row">
+      <use href="#wing"/>
+      <g transform="matrix(1 .27 -.56 .723 216 31)">
+        <rect x="0" y="-28" width="76" height="16" fill="#eef0ef" stroke="#aaaeb2"/>
+        <path d="M0 -12H76" stroke="#74797e" stroke-width="5"/>
+        <path d="M0 -14H76" stroke="#fefefe" stroke-width="1.5"/>
+      </g>
+      <use href="#wing" x="292" y="78.84"/>
+    </g>
+    <g id="cast">
+      <path d="M0 0H216L193 40H-23Z M292 0H508L485 40H269Z" fill="url(#shadow)"/>
+      <path d="M0 0H216L207 14H-9Z M292 0H508L499 14H283Z" fill="#383c40" opacity=".14"/>
+    </g>
+  </defs>
+
+  <g transform="matrix(1 .27 -.56 .723 282 68)">
+    <path d="M-20 -18H528V485H7Q-20 485 -20 456Z" fill="#ededeb" stroke="#d1d2d3"/>
+    <path d="M-20 -18H528V485H7Q-20 485 -20 456Z" fill="url(#paving)"/>
+    <use href="#cast" y="62"/><use href="#cast" y="162"/>
+    <use href="#cast" y="262"/><use href="#cast" y="362"/>
+    <path d="M294 462H508L493 485H280Z" fill="url(#shadow)"/>
+    <path d="M255 -18V470" stroke="#fcfcfb" stroke-width="36"/>
+    <path d="M236 -18V470M274 -18V470" stroke="#c7c9ca" stroke-width="1"/>
+    <path d="M201 470H302M201 476H302M201 482H302" stroke="#a8abad" stroke-width="2"/>
+  </g>
+
+  <g mask="url(#faded)" fill="none">
+    <g transform="matrix(1 .27 -.56 .723 282 68)">
+      <path d="M-36 -30V463Q-36 502 4 502H650M-98 -30V480Q-98 563 -15 563H690" stroke="#ced0d1" stroke-width="1.8"/>
+      <path d="M-64 -130V460Q-64 530 8 530H758" stroke="#9c9fa4" stroke-width="9"/>
+      <path d="M-64 -130V460Q-64 530 8 530H758" stroke="#fafafa" stroke-width="5"/>
+    </g>
+  </g>
+
+  <use href="#row" x="247.28" y="112.826"/>
+  <use href="#row" x="191.28" y="185.126"/>
+  <use href="#row" x="135.28" y="257.426"/>
+  <use href="#row" x="79.28" y="329.726"/>
+  <use href="#wing" x="315.28" y="480.866"/>
+
+  <!-- Light through the central passage, from the tram stop towards the bridges. -->
+  <g transform="matrix(1 .27 -.56 .723 282 68)">
+    <g opacity=".8" clip-path="url(#passage)">
+      <rect x="220" y="-12" width="70" height="505" fill="url(#light)"/>
+      <path d="M251 0L247 493" stroke="#fff" stroke-width="2" opacity=".78"/>
+      <rect class="glint" x="220" y="-150" width="70" height="148" fill="url(#glint)"/>
+    </g>
+    <path d="M248 485Q242 530 195 530" fill="none" stroke="#414446" stroke-dasharray="4 5" stroke-width="2"/>
+    <path d="M235 462L248 437L261 462L248 457Z" fill="#161819"/>
+  </g>
+  <circle cx="180" cy="504" r="13" fill="#fbfbfa" stroke="#171819" stroke-width="4"/>
+  <circle cx="180" cy="504" r="6" fill="#171819"/>
+  <text x="155" y="566" fill="#171819" font-family="Arial,sans-serif" font-size="32" text-anchor="end">TVV</text>
+  <text transform="translate(240 587) rotate(15.11)" font-family="Arial,sans-serif" font-size="27" fill="#414549">Av. de la Universitat</text>
+</svg>

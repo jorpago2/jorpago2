@@ -745,9 +745,10 @@ test("the homepage mockup is only included in the GitHub Pages preview", async (
     };
     const researchUrl = `/jorpago2/maqueta/firma/investigacion/${folder ? folder + "/" : ""}`;
     const softwareUrl = `/jorpago2/maqueta/firma/software/${folder ? folder + "/" : ""}`;
+    const contactUrl = `/jorpago2/maqueta/firma/contacto/${folder ? folder + "/" : ""}`;
     const paths = signature.match(/<nav class="paths"[^>]*>([\s\S]*?)<\/nav>/)[1];
     assert.deepEqual([...paths.matchAll(/href="([^"]+)"/g)].map((match) => match[1]),
-      [researchUrl + "#publications", softwareUrl, pageUrl("research-notes"), pageUrl("contact")]);
+      [researchUrl + "#publications", softwareUrl, pageUrl("research-notes"), contactUrl]);
     const biographyUrl = `/jorpago2/maqueta/firma/trayectoria/${folder ? folder + "/" : ""}`;
     assert.ok(signature.includes(`<h1><a href="${biographyUrl}"`));
     assert.match(signature, />Jorge Parra Gómez<\/a><\/h1>/);
@@ -882,9 +883,38 @@ test("Firma groups teaching by degree and links to UV subjects, materials and th
     assert.ok(html.includes(`href="${teaching.book.url}"`));
     assert.ok(html.includes(teaching.book.authors[locale]));
     for (const { url } of guide.simulators) assert.ok(html.includes(`href="${url}"`));
-    assert.match(html, /#student-projects-title"/);
+    const original = await readFile(`content/pages/${locale}/contact.html`, "utf8");
+    const proposals = original.match(/<ul class="contact-topics">([\s\S]*?)<\/ul>/)[1].trim();
+    assert.ok(html.includes(proposals));
+    assert.match(html, /<details class="proposals" id="student-projects">/);
     for (const { entries } of teaching.thesisGroups) {
       for (const { url, titleHtml } of entries) assert.ok(html.includes(`href="${url}">${titleHtml}</a>`));
+    }
+  }
+});
+
+test("Firma uses the UV email, office hours and map on a dedicated contact page", async () => {
+  const dir = path.join(OUTPUT_ROOT, "maqueta", "firma", "contacto");
+  assert.equal(await exists(dir), IS_PREVIEW);
+  if (!IS_PREVIEW) return;
+  const guide = JSON.parse(await readFile("preview/teaching.json", "utf8"));
+  const labels = JSON.parse(await readFile("preview/contact.json", "utf8"));
+  const profile = JSON.parse(await readFile("preview/profile.json", "utf8"));
+  for (const [locale, folder] of [["es", ""], ["ca", "va/"], ["en", "en/"]]) {
+    const html = await readAcademicPreview("contacto", locale, folder);
+    assert.match(html, /data-local="jorge\.parra" data-domain="uv\.es"/);
+    assert.match(html, /jorge \[dot\] parra \[at\] uv \[dot\] es/);
+    assert.doesNotMatch(html, /jorge\.parra@uv\.es|student-projects|contact-topics/);
+    assert.match(html, /download="Jorge-Parra-Gomez\.vcf"/);
+    assert.match(html, /src="\/jorpago2\/maqueta\/etse\.svg"/);
+    assert.match(html, /href="https:\/\/maps\.app\.goo\.gl\/LvbvRk8MteuCgczDA"/);
+    assert.ok(html.includes(guide[locale].officeHoursUrl.replaceAll("&", "&amp;")));
+    assert.ok(html.includes(profile[locale].location));
+    assert.ok(html.includes(labels[locale].floor));
+    for (const section of ["docencia", "investigacion", "trayectoria", "trayectoria/cv", "software"]) {
+      const page = await readFile(path.join(OUTPUT_ROOT, "maqueta", "firma", section, folder, "index.html"), "utf8");
+      assert.ok(page.includes(`href="/jorpago2/maqueta/firma/contacto/${folder}"`));
+      assert.doesNotMatch(page, /contacto\/(?:va\/|en\/)?#student-projects-title/);
     }
   }
 });

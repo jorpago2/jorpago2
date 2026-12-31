@@ -46,13 +46,13 @@ ul { list-style: none; padding: 0 }
   text-wrap: balance;
   line-height: 1.09;
 }
-.programme li, .tools li, .proposals {
+.programme li, .tools li, .proposals > a {
   font-size: clamp(1.12rem, 1.65vw, 1.55rem);
   line-height: 1.26;
   font-weight: 525;
 }
 .programme li + li { margin-top: clamp(1.25rem, 2vw, 2rem) }
-.programme p, .book p, details li p, .history li span, .supervision-year {
+.programme p, .book p, details li p, .history li span, .proposals li span, .supervision-year {
   color: var(--muted);
   font-size: clamp(.94rem, 1.1vw, 1.1rem);
   font-weight: 410;
@@ -83,14 +83,14 @@ details ul { padding-bottom: 1.5rem }
 }
 .book p { margin-top: .78rem }
 .tools h3 { margin-bottom: .38em }
-.tools a, .proposals {
+.tools a, .proposals > a {
   display: inline-block;
   padding-block: .62rem;
 }
 .tools > a { color: var(--muted); font-size: clamp(1rem, 1.15vw, 1.15rem) }
-#theses h2 { margin-bottom: .1em }
-.proposals { margin-bottom: 1.6rem }
-#theses li { display: grid; grid-template-columns: auto minmax(0,1fr); column-gap: var(--gap) }
+.proposals li span { display: block }
+.proposals > a { margin-bottom: 1.25rem }
+#theses details:not(.proposals) li { display: grid; grid-template-columns: auto minmax(0,1fr); column-gap: var(--gap) }
 .supervision-year { margin-top: .08rem; font-variant-numeric: tabular-nums }
 #theses li a::after { content: " ↗"; font: .85em Arial, sans-serif }
 

@@ -1,0 +1,113 @@
+body {
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  grid-template-columns: minmax(0, 1fr);
+}
+main {
+  display: grid;
+  align-content: center;
+  grid-template-columns: minmax(0, 1fr);
+  padding-block: clamp(.85rem, 1.8svh, 2rem);
+}
+.reach, .visit { padding-inline: var(--gutter); container-type: inline-size }
+h1 { margin-bottom: .14em }
+.email {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  font-size: clamp(1.38rem, 7.7cqi, 2.4rem);
+  letter-spacing: -.042em;
+}
+.mail {
+  display: inline-block;
+  padding-block: .2em;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--line);
+  text-underline-offset: .2em;
+}
+.mail:not([href]) { font-size: .73em; text-decoration: none }
+.mail:hover { text-decoration-color: currentColor }
+button {
+  background: transparent;
+  cursor: pointer;
+  border: none;
+  padding: 0;
+  color: var(--muted);
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+}
+button svg { vertical-align: middle }
+button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px }
+button:is(:hover, .copied) { color: #174483 }
+button:not(.copied) .check, .copied .sheets { display: none }
+.feedback {
+  font-size: .91rem;
+  line-height: 1.4;
+  min-height: 1.4em;
+  color: #174483;
+}
+.actions, .travel {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  column-gap: clamp(1rem, 6cqi, 2.5rem);
+  font-size: clamp(.94rem, 4.65cqi, 1.23rem);
+}
+.actions a:not([hidden]), .travel a {
+  display: inline-flex;
+  align-items: center;
+  gap: .32em;
+  font-weight: 535;
+  min-height: 2.75rem;
+}
+.campus {
+  display: block;
+  align-self: center;
+  justify-self: center;
+  width: min(100%, 33rem, max(20rem, 46svh));
+  margin-block: .35rem .7rem;
+}
+.campus img { display: block; width: 100%; height: auto }
+.campus:focus-visible { outline-offset: -3px }
+.campus:is(:hover, :focus-visible) + .visit .travel a { color: #174483; text-decoration: underline; text-underline-offset: .22em }
+h2 { font-size: clamp(2rem, 9.3cqi, 3.3rem); margin-bottom: .46em }
+address {
+  font: inherit;
+  font-size: clamp(.96rem, 4.56cqi, 1.25rem);
+  line-height: 1.48;
+  letter-spacing: -.018em;
+}
+address span { display: block }
+.travel { margin-top: .6em }
+.travel > span { color: var(--muted); font-size: .95em }
+footer { padding-block: .66rem }
+footer nav { column-gap: .5em; font-size: clamp(.87rem, 4.25cqi, 1.14rem) }
+@container (max-width: 19rem) {
+  footer a { flex-basis: 46%; justify-content: start }
+  footer a:nth-child(even) { justify-content: end }
+}
+
+@media (min-width: 52rem) {
+  header { width: 45% }
+  main {
+    grid-template-columns: 45% minmax(0, 1fr);
+    row-gap: clamp(2.5rem, 6svh, 6rem);
+    padding-block: min(5svh, var(--space));
+  }
+  .reach { grid-area: 1 / 1; align-self: end }
+  .visit { grid-area: 2 / 1 }
+  h1 { font-size: min(22cqi, 8rem) }
+  .campus {
+    grid-area: 1 / 2 / 3 / 3;
+    width: min(100%, 72rem);
+    margin-block: 0;
+  }
+  footer { padding-block: 1.7rem }
+  footer nav { justify-content: start; column-gap: clamp(1.5rem, 5vw, 6rem) }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .travel a:hover span, .actions a:hover span { transform: translate(.12em,-.12em) }
+  .actions a[download]:hover span { transform: translateY(.15em) }
+}

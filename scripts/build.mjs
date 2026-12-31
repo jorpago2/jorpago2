@@ -667,6 +667,23 @@ function previewSoftware(software, code) {
   };
 }
 
+async function previewContact(localeRoot, code) {
+  // Keep the address, map destination and proposed projects tied to the UV page.
+  const source = await readFile(path.join(localeRoot, "contact.html"), "utf8");
+  const email = source.match(/data-email-local="([^"]+)" data-email-domain="([^"]+)"/);
+  const fallback = source.match(/<address class="contact-email">([^<]+)<\/address>/);
+  const map = source.match(/class="contact-map" href="([^"]+)"/);
+  const topics = source.match(/<ul class="contact-topics">([\s\S]*?)<\/ul>/);
+  if (!email || !fallback || !map || !topics) throw new Error(`Incomplete contact data for ${code}`);
+  return {
+    emailLocal: escapeHtml(email[1]),
+    emailDomain: escapeHtml(email[2]),
+    emailFallback: escapeHtml(fallback[1]),
+    mapUrl: safeExternalUrl(map[1], "ETSE location"),
+    proposedTopics: topics[1].trim(),
+  };
+}
+
 async function buildSitePreview(bundles, { publications, teaching }) {
   const root = path.join(OUTPUT_ROOT, "maqueta");
   const profile = await readFile(path.resolve("preview/profile.html"), "utf8");
@@ -676,6 +693,7 @@ async function buildSitePreview(bundles, { publications, teaching }) {
   const guide = JSON.parse(await readFile("preview/teaching.json", "utf8"));
   const biography = JSON.parse(await readFile("preview/biography.json", "utf8"));
   const software = JSON.parse(await readFile("preview/software.json", "utf8"));
+  const contact = JSON.parse(await readFile("preview/contact.json", "utf8"));
   const academic = await readFile("preview/academic.html", "utf8");
   await cp(path.resolve("preview/maqueta"), root, { recursive: true });
 
@@ -686,6 +704,7 @@ async function buildSitePreview(bundles, { publications, teaching }) {
   const researchPath = signaturePath + "investigacion/";
   const teachingPath = signaturePath + "docencia/";
   const softwarePath = signaturePath + "software/";
+  const contactPath = signaturePath + "contacto/";
   const layouts = [
     { name: "cover", path: "", template: cover },
     { name: "luz", path: "luz/", template: await readFile("preview/luz.html", "utf8") },
@@ -697,6 +716,7 @@ async function buildSitePreview(bundles, { publications, teaching }) {
     { name: "research", path: researchPath, template: academic },
     { name: "teaching", path: teachingPath, template: academic },
     { name: "software", path: softwarePath, template: academic },
+    { name: "contact", path: contactPath, template: await readFile("preview/contact.html", "utf8") },
     { name: "poster", path: "v6/", template: profile, themeColor: "#faf9f5" },
     { name: "classic", path: "v5/", template: profile, themeColor: "#0c253e" },
   ];
@@ -742,8 +762,10 @@ async function buildSitePreview(bundles, { publications, teaching }) {
       researchUrl: previewUrl(researchPath),
       teachingUrl: previewUrl(teachingPath),
       softwareUrl: previewUrl(softwarePath),
+      contactUrl: previewUrl(contactPath),
     };
     const courses = previewTeaching(teaching, guide, code);
+    const { proposedTopics, ...visit } = await previewContact(localeRoot, code);
     const cv = await previewCV(localeRoot, teaching, publications, code);
     for (const layout of layouts) {
       const home = (language) => previewUrl(layout.path, language);
@@ -753,6 +775,8 @@ async function buildSitePreview(bundles, { publications, teaching }) {
         ...(layout.path.startsWith(signaturePath) ? signatureLinks : {}),
         ...(layout.name === "research" ? previewResearch(research, code, bibliography) : {}),
         ...(layout.name === "software" ? previewSoftware(software, code) : {}),
+        ...(layout.name === "contact" ? { ...contact[code], ...visit, officeHoursUrl: courses.officeHoursUrl } : {}),
+        ...(layout.name === "teaching" ? { proposedTopics } : {}),
         ...(layout.name === "teaching" || layout.name === "cv" ? courses : {}),
         ...(layout.name === "biography" || layout.name === "cv" ? biography[code] : {}),
         ...(layout.name === "cv" ? cv : {}),

@@ -55,7 +55,7 @@
     "allTools": "Todos los simuladores",
     "undergraduate": "TFG codirigidos",
     "postgraduate": "TFM codirigidos",
-    "proposals": "Consultar temas propuestos",
+    "proposals": "Temas propuestos",
     "back": "Volver arriba"
   },
   "ca": {
@@ -71,7 +71,7 @@
     "allTools": "Tots els simuladors",
     "undergraduate": "TFG codirigits",
     "postgraduate": "TFM codirigits",
-    "proposals": "Consulta els temes proposats",
+    "proposals": "Temes proposats",
     "back": "Torna a dalt"
   },
   "en": {
@@ -87,7 +87,7 @@
     "allTools": "All simulators",
     "undergraduate": "BSc projects co-supervised",
     "postgraduate": "MSc projects co-supervised",
-    "proposals": "Explore project topics",
+    "proposals": "Project topics",
     "back": "Back to top"
   }
 }
