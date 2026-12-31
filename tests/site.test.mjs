@@ -707,6 +707,7 @@ test("the homepage mockup is only included in the GitHub Pages preview", async (
     const light = await readFile(path.join(mockup, "luz", folder, "index.html"), "utf8");
     const index = await readFile(path.join(mockup, "indice", folder, "index.html"), "utf8");
     const prism = await readFile(path.join(mockup, "prisma", folder, "index.html"), "utf8");
+    const signature = await readFile(path.join(mockup, "firma", folder, "index.html"), "utf8");
     const poster = await readFile(path.join(mockup, "v6", folder, "index.html"), "utf8");
     const classic = await readFile(path.join(mockup, "v5", folder, "index.html"), "utf8");
     assert.match(cover, /cover\.css/);
@@ -740,7 +741,23 @@ test("the homepage mockup is only included in the GitHub Pages preview", async (
     const prefix = localeConfig.locales.find((option) => option.code === locale).path;
     const archive = [SITE_ORIGIN + SITE_BASE_PATH, prefix, research.slug, "#publications"]
       .filter(Boolean).join("/");
-    for (const page of [cover, light, index, prism, poster, classic]) {
+    const contact = localizedPages.get(locale).find((page) => page.id === "contact");
+    const contactUrl = [SITE_ORIGIN + SITE_BASE_PATH, prefix, contact.slug].filter(Boolean).join("/") + "/";
+    const paths = signature.match(/<nav class="paths"[^>]*>([\s\S]*?)<\/nav>/)[1];
+    assert.deepEqual([...paths.matchAll(/href="([^"]+)"/g)].map((match) => match[1]),
+      [archive, contactUrl + "#student-projects-title", contactUrl]);
+    assert.match(signature, /<script defer src="\/jorpago2\/maqueta\/prisma\.js"/);
+    assert.equal(signature.match(/<p>/g)?.length, 1);
+    const introduction = signature.match(/<p>([\s\S]*?)<\/p>/)[1];
+    for (const id of ["research", "teaching"]) {
+      const { slug } = localizedPages.get(locale).find((page) => page.id === id);
+      const url = [SITE_ORIGIN + SITE_BASE_PATH, prefix, slug].filter(Boolean).join("/") + "/";
+      assert.ok(introduction.includes(`href="${url}"`));
+    }
+    for (const suffix of ["", "en/", "va/"]) {
+      assert.ok(signature.includes(`href="/jorpago2/maqueta/firma/${suffix}"`));
+    }
+    for (const page of [cover, light, index, prism, signature, poster, classic]) {
       assert.ok(page.includes(`<html lang="${locale}">`));
       assert.match(page, /<meta name="robots" content="noindex/);
       assert.doesNotMatch(page, /\{\{\w+\}\}|<template\b|<select\b|interferometer\.svg/);
@@ -757,14 +774,14 @@ test("the homepage mockup is only included in the GitHub Pages preview", async (
   }
 });
 
-test("the comparison opens Prisma and links to all the homepage proposals", async () => {
+test("the comparison opens Firma and links to all the homepage proposals", async () => {
   const dir = path.join(OUTPUT_ROOT, "maqueta", "comparar");
   assert.equal(await exists(dir), IS_PREVIEW);
   if (!IS_PREVIEW) return;
   const comparison = await readFile(path.join(dir, "index.html"), "utf8");
   assert.match(comparison, /<meta name="robots" content="noindex/);
-  assert.match(comparison, /<iframe [^>]*src="\.\.\/prisma\/"/);
-  for (const target of ["../prisma/", "../luz/", "../indice/", "../"]) {
+  assert.match(comparison, /<iframe [^>]*src="\.\.\/firma\/"/);
+  for (const target of ["../firma/", "../prisma/", "../luz/", "../indice/", "../"]) {
     assert.ok(comparison.includes(`<a href="${target}"`));
     assert.ok(await exists(path.join(dir, target, "index.html")));
   }

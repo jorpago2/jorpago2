@@ -99,83 +99,9 @@ p span::before { content: "  ·  "; white-space: pre }
 }
 .sections a:is(:hover, :focus-visible, :active) { background-position-x: 0 }
 
-/* The portrait remains a single readable image without the optical layer. */
-figure {
-  grid-row: 2;
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-  container-type: size;
-  touch-action: pan-y pinch-zoom;
-  user-select: none;
-  --anchor: .42;
-  --top: 7%;
-  --edge-light: .33;
-}
-figure img, .glass {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-}
-figure img {
-  object-fit: cover;
-  object-position: calc(var(--anchor) * 100%) var(--top);
-  filter: grayscale(1) contrast(1.13);
-}
-.glass {
-  --x: var(--edge-light);
-  --start: -.12;
-  --beam: .62;
-  --pitch: calc(100cqw / var(--count));
-  --photo-width: max(100cqw, 100cqh * 890 / 1024);
-  display: grid;
-  grid-template-columns: repeat(var(--count), 1fr);
-}
-.glass i {
-  position: relative;
-  overflow: hidden;
-  --reach: min(var(--x) * var(--count) - var(--i), var(--i) - var(--start) * var(--count));
-  opacity: clamp(0, .35 + var(--reach) / 3, 1);
-}
-.glass i::before, .glass i::after {
-  content: "";
-  position: absolute;
-}
-/* Each flute mirrors a local strip, using the same crop as the underlying image. */
-.glass i::before {
-  inset: 0 -200%;
-  background-image: url("/jorpago2/assets/media/2025/08/Imagen1.jpg");
-  background-size: var(--photo-width) auto;
-  background-position: calc((100cqw - var(--photo-width)) * var(--anchor) + (2 - var(--i)) * var(--pitch)) var(--top);
-  transform: scale(-.30, 1.08);
-  filter: grayscale(1) contrast(1.13) blur(clamp(5px, 1.35cqw, 10px));
-}
-.glass i::after {
-  inset: -50% 0;
-  background:
-    linear-gradient(90deg, #121a2a3d, #ffffffb3 2%, #fff3 7%, #fff0 28%, #1121353d 98%),
-    linear-gradient(calc(164deg - var(--i) * 1.65deg), transparent 43%, #00279a9c 47.5%,
-      #38bbfbed 49%, #fffefb 50%, #ffe478 50.55%, #ff5508cf 51.65%, #a5140000 57%);
-  transform: translateY(calc((var(--beam) - .5 - var(--i) * .0125) * 100cqh));
-}
-
 @media (prefers-reduced-motion: no-preference) {
   .sections a { transition: background-position .52s var(--ease) }
-  .glass i { transition: opacity .85s var(--ease) }
-  .glass i::after { transition: transform 1.1s var(--ease) }
-  .enter i { animation: unfold 1.45s var(--ease) calc((var(--count) - var(--i)) * .032s) backwards }
-  .enter i::after { animation: light 1.9s var(--ease) backwards }
-  .lit .glass {
-    --x: calc(var(--pointer) + .21);
-    --start: calc(var(--pointer) - .21);
-    --beam: calc(var(--light) + var(--pointer) * .25);
-  }
-  .lit i, .lit i::after { transition-duration: .32s }
 }
-@keyframes unfold { from { opacity: 1 } }
-@keyframes light { from { transform: translateY(-28cqh) } }
 
 @media (min-width: 48rem) and (orientation: landscape) {
   :root { --gutter: 4vw; --edge: clamp(1rem, 4svh, 3.8rem) }

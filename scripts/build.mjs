@@ -565,6 +565,7 @@ async function buildHomepagePreview(bundles, { publications, teaching }) {
     { name: "luz", path: "luz/", template: await readFile("preview/luz.html", "utf8") },
     { name: "indice", path: "indice/", template: await readFile("preview/indice.html", "utf8") },
     { name: "prisma", path: "prisma/", template: await readFile("preview/prisma.html", "utf8") },
+    { name: "firma", path: "firma/", template: await readFile("preview/firma.html", "utf8") },
     { name: "poster", path: "v6/", template: profile, themeColor: "#faf9f5" },
     { name: "classic", path: "v5/", template: profile, themeColor: "#0c253e" },
   ];
@@ -616,6 +617,8 @@ async function buildHomepagePreview(bundles, { publications, teaching }) {
       const html = layout.template
         .replace(/<template data-layout="(\w+)">([\s\S]*?)<\/template>/g,
           (_, name, fragment) => name === layout.name ? fragment : "")
+        .replace(/<template data-locale="(\w+)">([\s\S]*?)<\/template>/g,
+          (_, language, fragment) => language === code ? fragment : "")
         .replace(/\{\{(\w+)\}\}/g, (_, key) => {
           if (typeof fields[key] !== "string") throw new Error(`Missing preview string ${code}.${key}`);
           return fields[key];
