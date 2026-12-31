@@ -579,6 +579,7 @@ async function buildHomepagePreview(bundles, { publications, teaching }) {
       ...labels[code],
       lang: code,
       jobTitle: strings.person.jobTitle,
+      researchField: escapeHtml(strings.person.knowsAbout[0]),
       department: strings.footerInstitution.split(",")[0],
       uv: strings.profiles.uv,
       uvUrl: escapeHtml(personSchemaData(strings).sameAs.find((link) => link.startsWith(SITE_ORIGIN))),

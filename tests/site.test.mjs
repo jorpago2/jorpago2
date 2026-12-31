@@ -713,7 +713,9 @@ test("the homepage mockup is only included in the GitHub Pages preview", async (
     assert.doesNotMatch(cover, /<script\b|<details\b|\/maqueta\/v\d+\//);
     assert.match(light, /IMG20250730124304-scaled\.jpg/);
     assert.match(index, /class="chapters"/);
-    assert.doesNotMatch(index, /<img\b/);
+    assert.match(index, /<img [^>]*Imagen1\.jpg[^>]*alt="[^"]+"/);
+    const { person } = JSON.parse(await readFile(`content/i18n/${locale}.json`, "utf8"));
+    assert.ok(index.includes(`${person.jobTitle}<br>${person.knowsAbout[0]}`));
     const sections = (page) => {
       const nav = page.match(/<nav class="(?:index|chapters|sections)"[^>]*>([\s\S]*?)<\/nav>/)[1];
       return [...nav.matchAll(/href="([^"]+)"/g)].map((match) => match[1]).sort();

@@ -4,21 +4,24 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex, nofollow, noarchive">
-    <meta name="theme-color" content="#f5efdc">
+    <meta name="theme-color" content="#f8f3e7">
     <title>Jorge Parra Gómez | Universitat de València</title>
-    <link rel="preload" href="/jorpago2/maqueta/fonts/barlow-condensed/barlow-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/jorpago2/maqueta/indice.css">
+    <link rel="preload" href="/jorpago2/maqueta/fonts/newsreader/newsreader-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/jorpago2/maqueta/indice.css?v=2">
   </head>
   <body>
     <header>
-      <h1>Jorge Parra Gómez</h1>
-    </header>
-    <section class="affiliation" aria-label="{{department}}">
-      <div>
-        <a href="{{uvUrl}}" lang="ca">Universitat de València</a>
-        <p>{{jobTitle}}</p>
-      </div>
+      <a href="{{uvUrl}}" lang="ca">Universitat de València</a>
       <nav class="languages" aria-label="{{languageNavigation}}">{{languages}}</nav>
+    </header>
+    <section class="author" aria-labelledby="name">
+      <div>
+        <h1 id="name">Jorge <span>Parra Gómez</span></h1>
+        <p>{{jobTitle}}<br>{{researchField}}</p>
+      </div>
+      <figure>
+        <img src="/jorpago2/assets/media/2025/08/Imagen1.jpg" width="890" height="1024" alt="{{portraitAlt}}">
+      </figure>
     </section>
     <main>
       <nav class="chapters" aria-label="{{primaryNavigation}}">
