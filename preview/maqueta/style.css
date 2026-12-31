@@ -7,18 +7,18 @@
 
 :root {
   --ink: #102b46;
-  --body: #30455b;
-  --muted: #4b6175;
+  --body: #41566b;
+  --muted: #526779;
   --accent: #006975;
   --tint: #a4e7e6;
   --night: #0c253e;
   --paper: #fff;
-  --panel: #eff5f8;
+  --panel: #f3f7f9;
   --line: #cfdee6;
   --gutter: clamp(1.25rem, 5vw, 5rem);
   --max: 76rem;
-  --radius: 1.15rem;
-  --section: clamp(2rem, 3.6vw, 3.25rem);
+  --radius: 1rem;
+  --section: clamp(2.5rem, 4.65vw, 4.25rem);
   color: var(--ink);
   background: var(--paper);
   font-family: "Public Sans", Arial, sans-serif;
@@ -28,7 +28,7 @@
 
 *, *::before, *::after { box-sizing: border-box }
 body, h1, h2, h3, ul, p { margin: 0 }
-h1, h2, h3 { text-wrap: balance; line-height: 1.17; letter-spacing: -.035em; font-weight: 660 }
+h1, h2, h3 { text-wrap: balance; line-height: 1.17; letter-spacing: -.038em; font-weight: 620 }
 h2 { font-size: clamp(1.625rem, 2.25vw, 2rem) }
 img { display: block; max-width: 100% }
 sub { line-height: 0 }
@@ -47,11 +47,11 @@ svg:not(.brand svg) { stroke-width: 1.8; stroke-linecap: round }
 
 /* University and navigation */
 .bar, .brand, .languages, nav, nav a, .languages a { display: flex; align-items: center }
-.bar { reading-flow: flex-visual; gap: clamp(1.25rem, 3vw, 3rem); min-height: 5.25rem }
+.bar { reading-flow: flex-visual; gap: clamp(1.25rem, 3vw, 3rem); min-height: 4.875rem }
 .brand { gap: 1.05rem; font-size: .99rem; font-weight: 635; line-height: 1.17; letter-spacing: -.025em }
 .brand svg { width: 3rem; height: 2.25rem; overflow: visible }
 .brand span { border-left: 1px solid var(--line); padding: .35rem 0 .35rem 1rem }
-nav { margin-inline-start: auto; gap: clamp(.85rem, 1.9vw, 1.9rem); font-size: .935rem; font-weight: 540 }
+nav { margin-inline-start: auto; gap: clamp(.85rem, 1.9vw, 1.9rem); font-size: .935rem; font-weight: 490 }
 nav a { min-height: 2.75rem; position: relative }
 nav a::after {
   content: ""; position: absolute; inset: auto 0 .2rem; height: 2px; background: var(--accent);
@@ -68,96 +68,111 @@ nav a:is(:hover, :focus-visible)::after { transform: scaleX(1) }
 .bench {
   position: absolute; inset: 0 0 0 auto; z-index: -1;
   width: 62%; height: 100%; object-fit: cover; object-position: 55% 40%;
-  mask-image: linear-gradient(90deg, transparent, #0002 21%, #000c 51%, #000 75%);
+  mask-image: linear-gradient(90deg, transparent, #0001 29%, #000b 57%, #000 80%);
 }
 .identity {
   display: grid; grid-template-columns: clamp(10rem, 15vw, 13rem) 1fr;
   column-gap: clamp(1.75rem, 3vw, 2.75rem); align-items: center;
-  padding-block: clamp(2.75rem, 4vw, 4rem);
+  padding-block: clamp(3.125rem, 4.9vw, 4.75rem);
 }
 .portrait {
   width: 100%; height: auto; grid-row: span 3; border-radius: 50%;
-  border: 3px solid #ffffffbe; box-shadow: 0 .35rem 2rem #03112440;
+  border: 2px solid #fff9; box-shadow: 0 .35rem 2rem #03112440;
 }
-h1 { font-size: clamp(2.65rem, 3.85vw, 3.5rem); font-weight: 625; line-height: 1.09; letter-spacing: -.048em }
-.role { margin-block-start: .45rem; color: var(--tint); font-size: clamp(1.15rem, 1.6vw, 1.4rem); font-weight: 525; letter-spacing: -.018em }
-.department { margin-block: .9rem 1.2rem; font-size: 1.03rem; line-height: 1.55; color: #ebf2fa }
+h1 { font-size: clamp(2.75rem, 4.35vw, 4rem); font-weight: 610; line-height: 1.09; letter-spacing: -.048em }
+.role { margin-block-start: .6rem; color: var(--tint); font-size: clamp(1.15rem, 1.6vw, 1.4rem); font-weight: 475; letter-spacing: -.018em }
+.department { margin-block: .65rem 1.4rem; font-size: .96rem; line-height: 1.55; color: #c3d2e0 }
 .profiles, .research-links { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.6rem }
 .profiles a, .more, .research-links a, .notes h2 a, footer a {
   display: inline-flex; align-items: center; gap: .45em; min-height: 2.25rem;
 }
-.profiles a { font-size: .925rem; font-weight: 545 }
-.profiles a:first-child { padding-inline-end: 1.6rem; border-inline-end: 1px solid #ffffff50 }
-.profiles svg { color: var(--tint); font-size: 1.1rem }
+.profiles a { font-size: .925rem; font-weight: 450; color: #ebf3fa }
+.profiles svg { color: var(--tint); font-size: .96rem }
 .profiles a:first-child svg { font-size: .9rem }
 
 /* Research and teaching */
 .layout {
-  display: grid; grid-template-rows: max-content 1fr; grid-template-columns: minmax(0, 1.62fr) minmax(21rem, 1fr); align-items: start;
-  gap: var(--section) clamp(2.5rem, 5.5vw, 5.75rem);
+  display: grid; grid-template-columns: minmax(0, 1.62fr) minmax(21rem, 1fr); align-items: start;
+  gap: clamp(2rem, 4vw, 4rem) clamp(2.75rem, 6.6vw, 6.5rem);
   margin-block: var(--section) calc(1.5 * var(--section));
 }
-.research p { margin-block: 1.05rem .95rem; font-size: clamp(1.065rem, 1.32vw, 1.18rem); line-height: 1.64; color: var(--body); text-wrap: pretty }
-.research-links a, .more { font-size: .985rem; font-weight: 625; color: var(--accent); letter-spacing: -.01em }
+.research {
+  grid-column: 1 / -1;
+  display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); column-gap: 5%;
+}
+.circuit { grid-area: 1 / 2 / span 3; align-self: center; width: 100%; height: auto }
+.research h2 {
+  font-size: .85rem; font-weight: 660; letter-spacing: .09em; text-transform: uppercase; color: var(--accent);
+}
+.research p {
+  margin-block: 1.25rem 1.1rem; font-size: clamp(1rem, 1.22vw, 1.1rem);
+  line-height: 1.65; color: var(--body); text-wrap: pretty;
+}
+.lead {
+  display: block; margin-bottom: 1.2rem; color: var(--ink);
+  font-size: clamp(1.7rem, 2.38vw, 2.2rem); font-weight: 530; line-height: 1.23;
+  letter-spacing: -.037em; text-wrap: balance;
+}
+.research-links a, .more { font-size: .95rem; font-weight: 550; color: var(--accent); letter-spacing: -.01em }
 :is(.profiles, .research-links, .notes, footer) a:hover, .more:hover, .paper:hover span { text-decoration-line: underline }
 .more:hover svg, .research-links a:hover svg, .notes a:hover svg { transform: translateX(.2em) }
 .section-title { display: flex; gap: .8rem; justify-content: space-between; align-items: center; flex-wrap: wrap }
-.side { grid-area: 1 / 2 / span 2 }
+.teaching h2 { font-size: 1.7rem }
 .teaching { background: var(--panel); padding: clamp(1.5rem, 2.35vw, 2.15rem); border-radius: var(--radius) }
 .teaching .section-title { margin-bottom: 1.2rem }
-.teaching .section-title span { font-size: .9rem; font-weight: 570; color: var(--accent); font-variant-numeric: tabular-nums }
+.teaching .section-title span { font-size: .875rem; font-weight: 415; color: var(--muted); font-variant-numeric: tabular-nums }
 details { border-bottom: 1px solid var(--line) }
 details:first-of-type { border-top: 1px solid var(--line) }
 summary {
   display: flex; justify-content: space-between; align-items: center; gap: 1.25rem; list-style: none;
-  padding-block: 1.05rem; font-weight: 555; letter-spacing: -.01em; line-height: 1.4; text-wrap: pretty;
+  padding-block: 1.1rem; font-size: .985rem; font-weight: 475; letter-spacing: -.01em; line-height: 1.46; text-wrap: pretty;
 }
 summary::-webkit-details-marker { display: none }
-summary svg { color: var(--accent) }
+summary svg { width: 1.05rem; color: var(--muted) }
 summary:hover, details[open] summary { color: var(--accent) }
 details[open] svg { transform: rotate(45deg) }
 details p { color: var(--muted); font-size: .93rem; padding-block-end: 1.15rem; line-height: 1.55 }
-.teaching .more { display: flex; width: fit-content }
+.teaching .more { display: flex; width: fit-content; font-size: .925rem }
 .teaching .more:first-of-type { margin-block-start: 1rem }
 
 /* Publication archive */
-.papers .section-title { padding-block-end: 1.15rem; border-bottom: 1px solid var(--line) }
+.papers .section-title { padding-block-end: .85rem; border-bottom: 1px solid var(--line) }
 .picker { position: relative }
 .picker select {
-  color: var(--ink); appearance: none; font-size: 1rem; font-weight: 570;
-  width: 6rem; padding: .6rem 2.25rem .6rem .9rem; line-height: 1.3;
-  border: 1px solid #aebfcc; border-radius: .55rem;
+  color: var(--ink); appearance: none; font-size: 1rem; font-weight: 460;
+  width: 5.75rem; padding: .7rem 2.25rem .7rem .9rem; line-height: 1.3;
+  background: var(--panel); border-radius: .4rem;
 }
 .picker:has(option[value="all"]:checked) select { width: auto }
-.picker select:hover { border-color: var(--accent) }
+.picker select:hover { background: var(--line) }
 .picker svg { position: absolute; inset: 0 .7rem 0 auto; margin-block: auto; pointer-events: none; color: var(--accent) }
 .issue h3 { margin-top: 2rem; font-size: 1.3rem }
 .issue ul { padding: 0; list-style: none }
-.issue li { padding-block: 1.5rem; border-bottom: 1px solid var(--line); overflow-wrap: anywhere }
-.journal { color: var(--accent); font-size: .9rem; font-weight: 640; line-height: 1.6 }
-.journal span { font-size: .87rem; font-weight: 420; color: var(--muted); margin-inline-start: .45rem }
+.issue li { padding-block: 1.9rem; border-bottom: 1px solid var(--line); overflow-wrap: anywhere }
 .paper {
   display: flex; align-items: baseline; gap: 1rem; justify-content: space-between;
-  margin-block: .38rem .55rem; font-size: clamp(1.12rem, 1.4vw, 1.28rem); font-weight: 630;
-  letter-spacing: -.02em; line-height: 1.35; text-wrap: pretty;
+  margin-bottom: .7rem; font-size: clamp(1.145rem, 1.5vw, 1.375rem); font-weight: 590;
+  letter-spacing: -.02em; line-height: 1.35; text-wrap: balance;
 }
-.paper svg { align-self: flex-start; margin-block-start: .1em; color: var(--accent); width: 1em }
-.authors { color: var(--muted); font-size: .93rem; line-height: 1.6; text-wrap: pretty }
-.authors strong { color: var(--ink) }
+.paper svg { align-self: flex-start; margin-block-start: .1em; color: var(--accent); width: .9em }
+.authors, .journal { color: var(--muted); font-size: .9rem; line-height: 1.6; text-wrap: pretty }
+.authors strong { font-weight: 595; color: var(--body); white-space: nowrap }
+.journal { margin-top: .18rem }
+.journal em { color: var(--accent); font-weight: 520 }
 .papers .more { margin-top: 1rem }
 .notes { margin-top: var(--section); padding-inline: clamp(.2rem, 1.4vw, 1.35rem) }
-.notes h2 { font-size: 1.45rem }
+.notes h2 { font-size: 1.45rem; font-weight: 580 }
 .notes svg { width: 1em; color: var(--accent) }
-.notes > p { margin-block: .75rem 1.4rem; line-height: 1.55; color: var(--muted) }
-.notes article { border-inline-start: 3px solid var(--accent); padding-inline-start: 1.2rem }
-time { color: var(--accent); font-size: .9rem; font-weight: 570 }
-.notes h3 { font-weight: 600; font-size: 1.15rem; letter-spacing: -.02em; line-height: 1.4; margin-top: .35rem }
+.notes > p { margin-block: .8rem 1.6rem; font-size: .96rem; line-height: 1.62; color: var(--muted) }
+.notes article { border-inline-start: 2px solid var(--accent); padding-inline-start: 1.2rem }
+time { color: var(--accent); font-size: .9rem; font-weight: 450 }
+.notes h3 { font-weight: 550; font-size: 1.15rem; letter-spacing: -.02em; line-height: 1.4; margin-top: .35rem }
 
 /* Contact */
-footer { background: var(--night); color: #eff6fd; font-size: .925rem }
+footer { background: var(--night); color: #c2d1df; font-size: .925rem }
 .footer-content { display: flex; justify-content: space-between; gap: 2rem; flex-wrap: wrap; padding-block: 2.5rem }
 .footer-content > div { display: flex; flex-direction: column; align-items: start }
-.office strong { line-height: 2.25rem; font-size: 1.07rem }
+.office strong { color: white; line-height: 2.25rem; font-size: 1.07rem }
 footer svg { color: var(--tint) }
 
 @media (max-width: 67rem) {
@@ -168,10 +183,9 @@ footer svg { color: var(--tint) }
   .menu[aria-expanded="true"] { color: var(--accent); background: var(--panel); border-radius: .5rem }
   .interactive .menu[aria-expanded="false"] + nav { display: none }
   nav { flex-basis: 100%; justify-content: space-between; margin-block-start: .7rem; border-block-start: 1px solid var(--line); padding-block-start: .5rem }
-  .bench { mask-image: linear-gradient(90deg, transparent, #0002 35%, #0009 65%, #000) }
+  .bench { mask-image: linear-gradient(90deg, transparent, #0001 39%, #0007 70%, #000) }
   .identity { column-gap: 1.8rem }
   .profiles { gap: .5rem 1.05rem }
-  .profiles a:first-child { padding-inline-end: 1.1rem }
   .layout { grid-template-columns: minmax(0, 1.45fr) minmax(19rem, 1fr); column-gap: 2rem }
   .research-links { column-gap: 1rem }
   .teaching { padding: 1.4rem }
@@ -180,16 +194,22 @@ footer svg { color: var(--tint) }
 
 @media (max-width: 54rem) {
   .wrap { max-width: 45rem }
-  .layout { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; reading-flow: grid-rows }
-  .side { grid-area: auto; display: contents }
+  .layout { grid-template-columns: minmax(0, 1fr); row-gap: var(--section); reading-flow: grid-rows }
+  .research { grid-template-columns: 1fr min(36%, 10rem); align-items: center }
+  .circuit { grid-area: 1 / 2; justify-self: end }
+  .research p, .research-links { grid-column: 1 / -1 }
+  .research p { margin-block: 1rem .9rem }
+  .lead { font-size: clamp(1.4rem, 6.2vw, 1.85rem); line-height: 1.25; margin-bottom: 1rem }
+  .side { display: contents }
   .teaching { grid-row: 2 }
   .notes { margin-top: 0; padding-inline: 0 }
   .identity { grid-template-columns: 8.5rem 1fr }
   .department { margin-block: .55rem .95rem }
-  h1 { font-size: 2.45rem }
-  .bench { width: 67%; mask-image: linear-gradient(90deg, transparent, #0002 49%, #000b) }
+  h1 { font-size: 2.65rem }
+  .bench { width: 67%; mask-image: linear-gradient(90deg, transparent, #0001 49%, #000a) }
   .profiles a { font-size: .88rem }
   .footer-content { display: grid; grid-template-columns: 1fr 1fr }
+  .footer-content .external { grid-column: 1 / -1; flex-flow: row wrap; gap: .8rem 1.5rem }
 }
 
 @media (max-width: 45rem) {
@@ -204,26 +224,29 @@ footer svg { color: var(--tint) }
     width: 100%; height: 12.5rem; object-position: 65% 35%;
     mask-image: linear-gradient(0deg, transparent 1%, #0006 29%, #000 68%);
   }
-  .identity { display: block; padding: 4.1rem 0 .85rem }
-  .portrait { width: 6.5rem; margin-block-end: 1rem }
-  h1 { font-size: clamp(1.95rem, 8.75vw, 2.45rem) }
-  .role { font-size: 1.085rem; margin-block-start: .35rem }
-  .department { font-size: .935rem; margin-block: .6rem .9rem }
-  .profiles { justify-content: space-between; max-width: 24rem; gap: .25rem .55rem; padding-top: .55rem; border-top: 1px solid #ffffff40 }
-  .profiles a { min-height: 2.6rem; font-size: .875rem }
+  .identity { display: block; padding: 4.7rem 0 .75rem }
+  .portrait { width: 6.25rem; margin-block-end: 1.2rem }
+  h1 { font-size: clamp(2rem, 10vw, 2.95rem) }
+  .role { font-size: 1.11rem; margin-block-start: .45rem }
+  .department { font-size: .9rem; margin-block: .45rem 1rem }
+  .profiles { justify-content: space-between; max-width: 24rem; gap: .25rem .4rem }
+  .profiles a { min-height: 2.6rem; font-size: .86rem; color: #dce7f1 }
   .profiles svg { font-size: 1rem }
-  .profiles a:first-child { border: 0; padding: 0 }
-  .research p { font-size: 1.04rem; line-height: 1.62; margin-block: .85rem }
+  .research h2 { font-size: .78rem }
+  .lead { font-size: clamp(1.4rem, 6.2vw, 1.65rem) }
   .research-links { gap: 0 1.25rem }
   .research-links a, .more { min-height: 2.65rem; font-size: .945rem }
   .section-title { gap: .55rem }
   .teaching { padding: 1.25rem }
-  .teaching .section-title span { font-size: .85rem }
+  .teaching h2 { font-size: 1.5rem }
+  .teaching .section-title span { font-size: .83rem }
+  summary { padding-block: 1rem }
   .teaching .section-title { margin-bottom: .95rem }
-  .journal span { display: block; margin-inline-start: 0 }
-  .paper { gap: .5rem }
+  .issue li { padding-block: 1.55rem }
+  .paper { gap: .5rem; line-height: 1.38 }
+  .authors, .journal { font-size: .875rem }
   .footer-content { grid-template-columns: 1fr; gap: 1.25rem }
-  .footer-content .external { flex-flow: row wrap; gap: .8rem }
+  .footer-content .external { column-gap: .8rem }
 }
 @media (max-width: 23rem) {
   :root { --gutter: 1rem }

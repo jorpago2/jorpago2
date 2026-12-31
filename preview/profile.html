@@ -7,7 +7,7 @@
     <meta name="theme-color" content="#0c253e">
     <title>Jorge Parra Gómez | Universitat de València</title>
     <link rel="preload" href="/jorpago2/maqueta/fonts/public-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/jorpago2/maqueta/style.css?v=3">
+    <link rel="stylesheet" href="/jorpago2/maqueta/style.css?v=4">
     <script src="/jorpago2/maqueta/profile.js?v=3" defer></script>
   </head>
   <body>
@@ -65,7 +65,8 @@
       <div class="wrap layout">
         <section class="research" aria-labelledby="research-title">
           <h2 id="research-title">{{research}}</h2>
-          <p>{{summary}}</p>
+          <p><span class="lead">{{lead}}</span> {{summary}}</p>
+          <img class="circuit" src="/jorpago2/maqueta/interferometer.svg" width="560" height="200" alt="{{circuit}}">
           <div class="research-links">
             <a href="{{researchUrl}}">{{areas}}<svg aria-hidden="true"><use href="#arrow"/></svg></a>
             <a href="https://jorpago2.github.io/" target="_blank" rel="noopener noreferrer">{{software}}<svg aria-hidden="true"><use href="#out"/></svg></a>

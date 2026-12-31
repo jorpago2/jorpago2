@@ -539,11 +539,11 @@ function previewPublication(entry) {
   if (!citation) return `<li>${entry}</li>`;
   const [, authors, title, journal, details, doi] = citation;
   return `<li>
-    <p class="journal">${journal} <span>${details}</span></p>
     <a class="paper" href="${doi}" target="_blank" rel="noopener noreferrer">
       <span>${title}</span><svg aria-hidden="true"><use href="#out"/></svg>
     </a>
     <p class="authors">${authors}</p>
+    <p class="journal"><em>${journal}</em> ${details}</p>
   </li>`;
 }
 

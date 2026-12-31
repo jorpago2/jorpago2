@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 200" fill="none">
+  <defs>
+    <path id="arm" d="M32 52h24c38 0 45 45 85 45h28c40 0 47-45 87-45h48c40 0 47 45 87 45h28c40 0 47-45 85-45h24"/>
+    <g id="guides">
+      <use href="#arm"/>
+      <use href="#arm" transform="translate(0 200) scale(1 -1)"/>
+    </g>
+  </defs>
+  <g stroke="#c5d6dd">
+    <path d="M20 52h520M20 148h520M155 30v140M405 30v140" stroke-dasharray="3 5"/>
+    <path d="M12 52h12m-6-6v12M12 148h12m-6-6v12M536 52h12m-6-6v12M536 148h12m-6-6v12"/>
+  </g>
+  <use href="#guides" stroke="#e0eef0" stroke-width="14"/>
+  <use href="#guides" stroke="#7193a3" stroke-width="3.6"/>
+  <g stroke="#006975" stroke-width="3.6">
+    <path d="M32 52h24c38 0 45 45 85 45h28c40 0 47-45 87-45h48c40 0 47 45 87 45h28"/>
+    <path d="M141 103h28c40 0 47 45 87 45h48c40 0 47-45 87-45h28c40 0 47 45 85 45h24"/>
+  </g>
+  <g stroke="#a57f4b" stroke-width="1.25" fill="#ecddc4">
+    <path d="M257 46h46v12h-46z"/>
+    <path d="M260 46V27h-25V9h33v37M292 46V9h33v18h-25v19"/>
+  </g>
+  <path d="m43 45 8 7-8 7m466 82 8 7-8 7" stroke="#006975" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
