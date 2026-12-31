@@ -29,7 +29,7 @@ header, .intro { padding-inline: var(--gutter); container-type: inline-size }
   font-size: clamp(.85rem, 4.28cqi, 1.1rem);
 }
 .home span { font-size: 1.18em }
-figure {
+:where(.opening) > figure {
   --edge-light: .29;
   height: clamp(12rem, 58vw, 23rem);
 }
@@ -74,6 +74,20 @@ details[open] summary::after { content: "−" }
 footer { padding-block: 1.65rem; container-type: inline-size }
 footer nav { font-size: clamp(.9rem, 1.25vw, 1.13rem); justify-content: space-between }
 footer .home { margin-right: auto }
+.siblings {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  flex-basis: 100%;
+  column-gap: .6rem;
+  margin-bottom: 1.65rem;
+  padding-bottom: 1.65rem;
+  border-bottom: 1px solid var(--line);
+  font: 375 clamp(1.23rem, 6.6cqi, 3.25rem)/1.1 var(--serif);
+  letter-spacing: -.04em;
+}
+.siblings a { font-weight: inherit }
+.siblings span { font-size: .7em }
 
 @media (min-width: 52rem) {
   :root { --gutter: 5vw }
@@ -85,7 +99,7 @@ footer .home { margin-right: auto }
     margin-bottom: var(--space);
   }
   header { grid-area: 1 / 1; padding-block: clamp(1.15rem, 2.4vw, 3rem) 0 }
-  figure {
+  :where(.opening) > figure {
     grid-area: 1 / 2 / -1 / -1;
     height: auto;
     --edge-light: .36;
@@ -108,6 +122,7 @@ footer .home { margin-right: auto }
 @media (prefers-reduced-motion: no-preference) {
   a, summary { transition: color .25s }
   a span { display: inline-block; transition: transform .3s var(--ease) }
-  .home:hover span { transform: translateX(-.2em) }
+  .home:hover span, .siblings a:first-child:hover span { transform: translateX(-.2em) }
+  .siblings a:last-child:hover span { transform: translateX(.2em) }
   .sections a:hover span { transform: translateY(.18em) }
 }

@@ -1,0 +1,95 @@
+:root { --line: #c5c6c7; --muted: #51555a; --gap: clamp(2rem, 5vw, 4rem) }
+body {
+  width: min(100% - var(--gutter) * 2, 55rem);
+  margin: 0 auto;
+  font-size: clamp(1rem, 1.32vw, 1.15rem);
+  letter-spacing: -.014em;
+  line-height: 1.47;
+  overflow-wrap: anywhere;
+}
+header, footer { font-size: 1rem; font-weight: 525 }
+header > a { display: flex; gap: .45em; align-items: center; min-height: 2.75rem }
+nav, .actions { column-gap: 1.4em }
+h1, h2 {
+  font: 380 1em/1.05 Newsreader, "Times New Roman", serif;
+  letter-spacing: -.04em;
+  text-wrap: balance;
+  margin: 0;
+}
+h1 { font-size: clamp(2.15rem, 10.1vw, 5.4rem); margin-block: .22em }
+h2 { font-size: clamp(2rem, 6vw, 3.25rem); margin-bottom: .65em }
+h3 { font-weight: 590; font-size: 1.16em; margin: 1.6em 0 .85em; letter-spacing: -.026em }
+strong { font-weight: 550 }
+.identity { margin-top: var(--gap) }
+.identity > p:first-child { color: var(--muted) }
+.actions { display: flex; align-items: center; flex-wrap: wrap; margin-top: .9em; font-size: .94em }
+.actions > * { padding-block: .65em }
+button {
+  background: none;
+  border: none;
+  padding-inline: 0;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  font-weight: 560;
+  cursor: pointer;
+}
+main a:not(nav a), button, nav:not(.languages) a:hover, header > a:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: .21em;
+}
+a:hover, button:hover { color: #174483 }
+button:focus-visible { outline: 2px solid currentColor; outline-offset: 3px }
+.contents { padding-block: .45em; margin-top: 1.2em; font-weight: 530; border-block: 1px solid var(--line) }
+main > section, footer { margin-block: var(--gap) }
+[id] { scroll-margin-block-start: 1.3rem }
+ul { padding: 0; margin: 0; list-style: none }
+li + li { margin-top: 1.08em }
+.trajectory-list li, .dated li { display: grid; gap: .24em 1em }
+li > span, li p { display: block; color: var(--muted); font-size: .93em }
+#publications li { font-size: .95em }
+footer { border-top: 1px solid var(--line); padding-top: 1.4em }
+footer nav { justify-content: space-between }
+
+@media (max-width: 39.99rem) {
+  .contents { display: grid; grid-template-columns: repeat(2, 1fr); column-gap: .5em }
+  .contents a { justify-content: start }
+}
+@media (min-width: 40rem) {
+  .trajectory-list li { grid-template-columns: 9em 1fr }
+  .dated li { grid-template-columns: 3em 1fr }
+}
+
+@page {
+  size: A4;
+  margin: 16mm 18mm;
+  @bottom-right {
+    content: "Jorge Parra Gómez    ·    " counter(page) " / " counter(pages);
+    font: 9pt "Public Sans", Arial, sans-serif;
+    color: #51555a;
+  }
+}
+@media print {
+  :root { background: white; color: black; --gap: 1.6em }
+  body { width: auto; font-size: 10pt; line-height: 1.32 }
+  header, footer, .contents, .actions > :not(:first-child) { display: none }
+  .identity, .actions { margin: 0 }
+  .actions a { padding-block: .22em }
+  h1 { font-size: 30pt }
+  h2 { font-size: 19pt }
+  h3 { margin: 1.15em 0 .65em }
+  h2, h3 { break-after: avoid }
+  li { break-inside: avoid }
+  li + li { margin-top: .64em }
+  .trajectory-list li { grid-template-columns: 9em 1fr }
+  .dated li { grid-template-columns: 3em 1fr }
+  #courses, #publications { break-before: page }
+  #courses { font-size: 9.25pt; line-height: 1.25 }
+  #courses li + li { margin-top: .38em }
+  #courses h3 { margin: .95em 0 .45em }
+  #courses li > span:not(.supervision-year) { display: inline }
+  #courses li > strong::after { content: " · " }
+  main a:not(nav a) { text-decoration: none }
+  #publications a { white-space: nowrap }
+}

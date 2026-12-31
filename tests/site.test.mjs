@@ -746,7 +746,8 @@ test("the homepage mockup is only included in the GitHub Pages preview", async (
     const paths = signature.match(/<nav class="paths"[^>]*>([\s\S]*?)<\/nav>/)[1];
     assert.deepEqual([...paths.matchAll(/href="([^"]+)"/g)].map((match) => match[1]),
       [researchUrl + "#publications", pageUrl("research-notes"), pageUrl("contact")]);
-    assert.ok(signature.includes(`<h1><a href="${pageUrl("about-me")}"`));
+    const biographyUrl = `/jorpago2/maqueta/firma/trayectoria/${folder ? folder + "/" : ""}`;
+    assert.ok(signature.includes(`<h1><a href="${biographyUrl}"`));
     assert.match(signature, />Jorge Parra Gómez<\/a><\/h1>/);
     assert.match(signature, /<script defer src="\/jorpago2\/maqueta\/prisma\.js"/);
     assert.equal(signature.match(/<p>/g)?.length, 1);
@@ -781,6 +782,13 @@ async function readAcademicPreview(section, locale, folder) {
   assert.match(html, /<meta name="robots" content="noindex/);
   assert.doesNotMatch(html, /\{\{\w+\}\}|<template\b|<select\b/);
   assert.ok(html.includes(`href="/jorpago2/maqueta/firma/${folder}"`));
+  const sections = ["trayectoria", "investigacion", "docencia"];
+  if (sections.includes(section)) {
+    const links = html.match(/<div class="siblings">([\s\S]*?)<\/div>/)[1];
+    const targets = sections.filter((name) => name !== section);
+    assert.deepEqual([...links.matchAll(/href="([^"]+)"/g)].map(([, url]) => url).sort(),
+      targets.map((name) => `/jorpago2/maqueta/firma/${name}/${folder}`).sort());
+  }
   for (const suffix of ["", "en/", "va/"]) {
     assert.ok(html.includes(`href="/jorpago2/maqueta/firma/${section}/${suffix}"`));
   }
@@ -792,6 +800,38 @@ async function readAcademicPreview(section, locale, folder) {
   }
   return html;
 }
+
+test("Firma links the biography to its sources and a printable CV in the same language", async () => {
+  const dir = path.join(OUTPUT_ROOT, "maqueta", "firma", "trayectoria");
+  assert.equal(await exists(dir), IS_PREVIEW);
+  if (!IS_PREVIEW) return;
+
+  const biography = JSON.parse(await readFile("preview/biography.json", "utf8"));
+  const teaching = JSON.parse(await readFile("content/data/teaching.json", "utf8"));
+  const journals = JSON.parse(await readFile("content/data/publications.json", "utf8"));
+  for (const [locale, folder] of [["es", ""], ["ca", "va/"], ["en", "en/"]]) {
+    const page = await readAcademicPreview("trayectoria", locale, folder);
+    assert.ok(page.includes(biography[locale].memory));
+    assert.ok(page.includes(`href="/jorpago2/maqueta/firma/trayectoria/cv/${folder}"`));
+    assert.ok(page.includes('href="https://doi.org/10.1364/OL.44.003932"'));
+    assert.equal(page.match(/<img [^>]+alt="[^"]+"/g)?.length, 3);
+    const cv = await readAcademicPreview("trayectoria/cv", locale, folder);
+    for (const html of [page, cv]) assert.ok(html.includes('href="https://doi.org/10.4995/thesis/10251/190883"'));
+    assert.ok(cv.includes(`href="/jorpago2/maqueta/firma/trayectoria/${folder}"`));
+    assert.ok(cv.includes(biography[locale].print));
+    const about = await readFile(`content/pages/${locale}/about-me.html`, "utf8");
+    const records = [...about.matchAll(/<li><span class="trajectory-date">.*?<\/li>/g)];
+    assert.ok(records.length > 0);
+    for (const [record] of records) assert.ok(cv.includes(record));
+    for (const { title } of teaching.currentCourses) assert.ok(cv.includes(title[locale]));
+    for (const { entries } of teaching.thesisGroups) {
+      for (const { url } of entries) assert.ok(cv.includes(`href="${url}"`));
+    }
+    for (const { entries } of journals) {
+      for (const entry of entries) assert.ok(cv.includes(entry));
+    }
+  }
+});
 
 test("Firma links each research topic to a paper and retains the complete journal archive", async () => {
   const dir = path.join(OUTPUT_ROOT, "maqueta", "firma", "investigacion");

@@ -633,6 +633,21 @@ function previewTeaching(teaching, guide, code) {
   };
 }
 
+async function previewCV(localeRoot, teaching, publications, code) {
+  // Keep the positions and qualifications in sync with the translated UV page.
+  const about = await readFile(path.join(localeRoot, "about-me.html"), "utf8");
+  const start = about.indexOf('<section class="about-trajectory"');
+  if (start === -1) throw new Error(`Missing academic history in ${localeRoot}/about-me.html`);
+  const journals = publications.map(({ year, entries }) =>
+    `<section lang="en"><h3>${year}</h3><ul>${entries.map((entry) => `<li>${entry}</li>`).join("\n")}</ul></section>`
+  );
+  return {
+    academicHistory: about.slice(start).trim(),
+    current: renderCourses(teaching.currentCourses, code),
+    journals: journals.join("\n"),
+  };
+}
+
 async function buildSitePreview(bundles, { publications, teaching }) {
   const root = path.join(OUTPUT_ROOT, "maqueta");
   const profile = await readFile(path.resolve("preview/profile.html"), "utf8");
@@ -640,11 +655,14 @@ async function buildSitePreview(bundles, { publications, teaching }) {
   const labels = JSON.parse(await readFile(path.resolve("preview/profile.json"), "utf8"));
   const research = JSON.parse(await readFile("preview/research.json", "utf8"));
   const guide = JSON.parse(await readFile("preview/teaching.json", "utf8"));
+  const biography = JSON.parse(await readFile("preview/biography.json", "utf8"));
   const academic = await readFile("preview/academic.html", "utf8");
   await cp(path.resolve("preview/maqueta"), root, { recursive: true });
 
   const folders = { es: "", en: "en/", ca: "va/" };
   const signaturePath = "firma/";
+  const biographyPath = signaturePath + "trayectoria/";
+  const cvPath = biographyPath + "cv/";
   const researchPath = signaturePath + "investigacion/";
   const teachingPath = signaturePath + "docencia/";
   const layouts = [
@@ -653,6 +671,8 @@ async function buildSitePreview(bundles, { publications, teaching }) {
     { name: "indice", path: "indice/", template: await readFile("preview/indice.html", "utf8") },
     { name: "prisma", path: "prisma/", template: await readFile("preview/prisma.html", "utf8") },
     { name: "firma", path: signaturePath, template: await readFile("preview/firma.html", "utf8") },
+    { name: "biography", path: biographyPath, template: academic },
+    { name: "cv", path: cvPath, template: await readFile("preview/cv.html", "utf8") },
     { name: "research", path: researchPath, template: academic },
     { name: "teaching", path: teachingPath, template: academic },
     { name: "poster", path: "v6/", template: profile, themeColor: "#faf9f5" },
@@ -660,7 +680,7 @@ async function buildSitePreview(bundles, { publications, teaching }) {
   ];
   const bibliography = previewBibliography(publications);
   const selectedPapers = labels.selectedDois.map(bibliography.paper).map(previewPublication).join("\n");
-  for (const { locale, strings, pages, pagesById } of bundles) {
+  for (const { locale, localeRoot, strings, pages, pagesById } of bundles) {
     const { code } = locale;
     const url = (id) => canonicalUrl(pagesById.get(id).slug, locale);
     const latest = weeklyPosts(pages)[0];
@@ -694,17 +714,27 @@ async function buildSitePreview(bundles, { publications, teaching }) {
       </article>` : "",
     };
     const previewUrl = (directory, language = code) => `${SITE_BASE_PATH}/maqueta/${directory}${folders[language]}`;
+    const signatureLinks = {
+      aboutUrl: previewUrl(biographyPath),
+      cvUrl: previewUrl(cvPath),
+      researchUrl: previewUrl(researchPath),
+      teachingUrl: previewUrl(teachingPath),
+    };
+    const courses = previewTeaching(teaching, guide, code);
+    const cv = await previewCV(localeRoot, teaching, publications, code);
     for (const layout of layouts) {
       const home = (language) => previewUrl(layout.path, language);
       const fields = {
         ...values,
+        back: guide[code].back,
+        ...(layout.path.startsWith(signaturePath) ? signatureLinks : {}),
         ...(layout.name === "research" ? previewResearch(research, code, bibliography) : {}),
-        ...(layout.name === "teaching" ? previewTeaching(teaching, guide, code) : {}),
-        pageTitle: strings.navigation[layout.name],
+        ...(layout.name === "teaching" || layout.name === "cv" ? courses : {}),
+        ...(layout.name === "biography" || layout.name === "cv" ? biography[code] : {}),
+        ...(layout.name === "cv" ? cv : {}),
+        pageTitle: layout.name === "biography" ? values.bio : strings.navigation[layout.name],
         layout: layout.name,
         signatureUrl: previewUrl(signaturePath),
-        researchUrl: layout.name === "firma" ? previewUrl(researchPath) : values.researchUrl,
-        teachingUrl: layout.name === "firma" ? previewUrl(teachingPath) : values.teachingUrl,
         themeColor: layout.themeColor,
         home: home(code),
         languages: bundles.map(({ locale: option }) =>
