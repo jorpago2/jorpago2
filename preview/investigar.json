@@ -1,0 +1,155 @@
+{
+  "es": {
+    "title": "Investigar",
+    "sitePhoto": "Parc Científic de la Universitat de València, en Paterna",
+    "intro": "Ayer llegaba el doble de luz al detector. ¿Qué ha cambiado desde entonces?",
+    "first": "Empezar",
+    "phd": "Doctorado",
+    "career": "Carrera",
+    "startTitle": "La primera medida",
+    "startA": "Antes de mover la fibra para recuperar la señal, repetiría la medida varias veces sin tocar el montaje. Si cada vez obtengo un valor distinto, la pregunta cambia.",
+    "startB": "¿Cuánto varía la señal por sí sola?",
+    "startC": "Ya tienes un primer experimento. Puedes registrar la potencia durante una hora y compararla con la que sale del láser. Al separar el problema en dos, empiezas a distinguir qué depende de la fuente y qué ocurre en el chip o en el acoplamiento.",
+    "invitation": "Si te apetece seguir tirando de ese hilo, un TFG o un TFM es una buena ocasión para probar cómo se trabaja en un laboratorio.",
+    "projectsLink": "Ver temas de TFG y TFM",
+    "reading": "Una lectura",
+    "phdTitle": "Hacer la tesis",
+    "phdIntro": "Antes de elegir grupo, hablaría con alguien que esté haciendo la tesis allí. Le preguntaría qué ocurrió la última vez que un experimento salió mal y con quién pudo comentarlo.",
+    "phdNote": "Estas respuestas recogen mi experiencia en España. Para las condiciones de una plaza, consulta la convocatoria, el contrato y el convenio aplicable.",
+    "answers": [
+      "Mira las ofertas de trabajo que te interesan y fíjate en qué tareas describen. Diseñar experimentos, interpretar resultados ambiguos o desarrollar un método de medida son parte del trabajo diario en muchos equipos de I+D. Durante la tesis puedes aprender a hacerlo y guardar ejemplos concretos para una entrevista.",
+      "Pide que te describan los primeros meses. Qué intentarías medir, qué equipos están disponibles y con quién revisarías los resultados. Pregunta también cómo se acuerdan las autorías, con qué frecuencia os reuniréis y qué han hecho después quienes ya terminaron.",
+      "Hay contratos asociados a proyectos y convocatorias estatales, autonómicas y de las propias universidades. Si estás en el máster, empieza a hablar con los grupos con tiempo. Averigua qué financiación tienen concedida, cuándo podrías incorporarte y qué ocurriría si la ayuda que solicitas tarda en resolverse. La convocatoria FPU de 2025 se incluye como ejemplo.",
+      "En un contrato predoctoral, revisa la jornada, los permisos y las vacaciones en el convenio aplicable. Pregunta al grupo cómo se organizan los turnos de laboratorio, las estancias y la docencia. Es más fácil aclararlo antes de aceptar la plaza.",
+      "Explicar a otra persona qué has hecho y qué te falta por entender. Un buen cuaderno de laboratorio permite repetir una medida meses después, incluso si quien la hizo ya se ha ido del grupo. Ese mismo hábito ayuda a escribir y a trabajar en equipo."
+    ],
+    "careerTitle": "La carrera investigadora",
+    "careerIntro": "Al elegir el siguiente proyecto, suelo volver a estas cinco preguntas.",
+    "decisions": [
+      [
+        "¿Qué resultado me haría cambiar de idea?",
+        "Antes de dedicar meses a fabricar un dispositivo, intento identificar la medida más sencilla que pondría a prueba la idea."
+      ],
+      [
+        "¿Qué tienen en común mis proyectos?",
+        "Puedo cambiar de material y seguir estudiando la misma pregunta. Por ejemplo, cómo conseguir que un circuito fotónico conserve su estado al retirar la alimentación."
+      ],
+      [
+        "¿Quién necesita leer este artículo?",
+        "Pienso en quién podría repetir el experimento o aprovechar el resultado. Eso me ayuda a elegir dónde publicarlo y qué detalles del método conviene explicar."
+      ],
+      [
+        "¿Qué aporta cada grupo?",
+        "Antes de empezar una colaboración, conviene acordar quién fabrica, quién mide, cómo compartiremos los datos y qué quiere aprender cada parte."
+      ],
+      [
+        "¿Qué me falta para dar el siguiente paso?",
+        "A veces es un contrato. Otras, unas horas de sala blanca o acceso a un equipo. Intento concretarlo antes de decidir a qué convocatoria presentarme."
+      ]
+    ],
+    "examples": "Ejemplos de criterios y convocatorias",
+    "moreResearch": "Mis líneas de investigación"
+  },
+  "ca": {
+    "title": "Investigar",
+    "sitePhoto": "Parc Científic de la Universitat de València, a Paterna",
+    "intro": "Ahir arribava el doble de llum al detector. Què ha canviat des d’aleshores?",
+    "first": "Començar",
+    "phd": "Doctorat",
+    "career": "Carrera",
+    "startTitle": "La primera mesura",
+    "startA": "Abans de moure la fibra per a recuperar el senyal, repetiria la mesura unes quantes vegades sense tocar el muntatge. Si cada vegada obtinc un valor diferent, la pregunta canvia.",
+    "startB": "Quant varia el senyal per si sol?",
+    "startC": "Ja tens un primer experiment. Pots registrar la potència durant una hora i comparar-la amb la que ix del làser. En dividir el problema en dos, comences a distingir què depén de la font i què passa al xip o a l’acoblament.",
+    "invitation": "Si et ve de gust continuar estirant el fil, un TFG o un TFM és una bona ocasió per a provar com es treballa en un laboratori.",
+    "projectsLink": "Veure temes de TFG i TFM",
+    "reading": "Una lectura",
+    "phdTitle": "Fer la tesi",
+    "phdIntro": "Abans de triar grup, parlaria amb algú que hi estiga fent la tesi. Li preguntaria què va passar l’última vegada que un experiment va eixir malament i amb qui ho va poder comentar.",
+    "phdNote": "Aquestes respostes recullen la meua experiència a Espanya. Per a conéixer les condicions d’una plaça, consulta la convocatòria, el contracte i el conveni aplicable.",
+    "answers": [
+      "Mira les ofertes de treball que t’interessen i fixa’t en les tasques que descriuen. Dissenyar experiments, interpretar resultats ambigus o desenvolupar un mètode de mesura són tasques habituals en molts equips d’R+D. Durant la tesi pots aprendre a fer-les i guardar exemples concrets per a una entrevista.",
+      "Demana que et descriguen els primers mesos. Què intentaries mesurar, de quins equips disposaries i amb qui revisaries els resultats. Pregunta també com s’acorden les autories, amb quina freqüència vos reunireu i què han fet després els qui ja han acabat.",
+      "Hi ha contractes associats a projectes i convocatòries estatals, autonòmiques i de les universitats. Si estàs fent el màster, comença a parlar amb els grups amb temps. Informa’t del finançament que ja tenen concedit, de quan t’hi podries incorporar i de què passaria si l’ajuda que demanes tardara a resoldre’s. La convocatòria FPU de 2025 s’inclou com a exemple.",
+      "Si tens un contracte predoctoral, revisa la jornada, els permisos i les vacances en el conveni aplicable. Pregunta al grup com s’organitzen els torns de laboratori, les estades i la docència. És més fàcil aclarir-ho abans d’acceptar la plaça.",
+      "Explicar a una altra persona què has fet i què et falta per entendre. Un bon quadern de laboratori permet repetir una mesura mesos després, fins i tot si qui la va fer ja se n’ha anat del grup. El mateix hàbit ajuda a escriure i a treballar en equip."
+    ],
+    "careerTitle": "La carrera investigadora",
+    "careerIntro": "Quan trie el projecte següent, solc tornar a aquestes cinc preguntes.",
+    "decisions": [
+      [
+        "Quin resultat em faria canviar d’idea?",
+        "Abans de dedicar mesos a fabricar un dispositiu, intente identificar la mesura més senzilla que posaria a prova la idea."
+      ],
+      [
+        "Què tenen en comú els meus projectes?",
+        "Puc canviar de material i continuar estudiant la mateixa qüestió. Per exemple, com aconseguir que un circuit fotònic conserve l’estat en retirar l’alimentació."
+      ],
+      [
+        "Qui necessita llegir aquest article?",
+        "Pense en qui podria repetir l’experiment o aprofitar el resultat. Això m’ajuda a triar on publicar-lo i quins detalls del mètode convé explicar."
+      ],
+      [
+        "Què aporta cada grup?",
+        "Abans de començar una col·laboració, convé acordar qui fabrica, qui mesura, com compartirem les dades i què vol aprendre cada part."
+      ],
+      [
+        "Què em falta per a fer el pas següent?",
+        "A vegades és un contracte. Altres, unes hores de sala blanca o accés a un equip. Intente concretar-ho abans de decidir a quina convocatòria presentar-me."
+      ]
+    ],
+    "examples": "Exemples de criteris i convocatòries",
+    "moreResearch": "Les meues línies d’investigació"
+  },
+  "en": {
+    "title": "Doing research",
+    "sitePhoto": "The Universitat de València Science Park in Paterna",
+    "intro": "Twice as much light reached the detector yesterday. What changed overnight?",
+    "first": "Getting started",
+    "phd": "PhD",
+    "career": "Career",
+    "startTitle": "The first measurement",
+    "startA": "Before moving the fibre to recover the signal, I’d repeat the measurement a few times without touching the setup. If I get a different reading each time, the question changes.",
+    "startB": "How much does the signal vary on its own?",
+    "startC": "There’s your first experiment. You could record the power for an hour and compare it with the laser output. Splitting the problem in two helps you tell which changes come from the source and which might come from the chip or the coupling.",
+    "invitation": "If you’d like to follow that thread, a bachelor’s or master’s project gives you a chance to try working in a lab.",
+    "projectsLink": "Browse student projects",
+    "reading": "Further reading",
+    "phdTitle": "Starting a PhD",
+    "phdIntro": "Before choosing a group, I’d talk to someone who’s doing a PhD there. I’d ask what happened the last time an experiment went wrong and who they could turn to for advice.",
+    "phdNote": "These answers reflect my experience in Spain. Check the call, the contract and the applicable collective agreement for the terms of a specific position.",
+    "answers": [
+      "Look at some job descriptions that interest you. Designing experiments, making sense of ambiguous results and developing measurement techniques are everyday tasks in many R&D teams. A PhD can give you a chance to learn these skills and collect specific examples to discuss in an interview.",
+      "Ask what your first few months would look like. What would you try to measure, what equipment is available and who would go over your results with you? Ask how the group decides authorship, how often you’ll meet and where former PhD students went next.",
+      "Funding comes from research projects, national and regional calls and the universities themselves. Start talking to groups during your master’s degree. Find out what funding they’ve already secured, when you could start and what would happen if a funding decision were delayed. The 2025 FPU call below is a past example.",
+      "For a predoctoral contract, check working hours, leave and holidays in the applicable collective agreement. Ask how the group organises lab shifts, research visits and teaching. It’s easier to settle these questions before accepting a position.",
+      "Being able to tell someone else what you did and what you still don’t understand. A good lab notebook lets a colleague repeat a measurement months later, even after you’ve left the group. The same habit helps with writing and teamwork."
+    ],
+    "careerTitle": "A research career",
+    "careerIntro": "When I’m choosing my next project, I tend to come back to five questions.",
+    "decisions": [
+      [
+        "What result would change my mind?",
+        "Before spending months fabricating a device, I try to identify the simplest measurement that would put the idea to the test."
+      ],
+      [
+        "What connects my projects?",
+        "I can switch materials and still work on the same question. How can a photonic circuit retain its state when the power is off?"
+      ],
+      [
+        "Who needs to read this paper?",
+        "I think about who might repeat the experiment or use the result. That helps me decide where to publish and which details of the method to explain."
+      ],
+      [
+        "What does each group bring?",
+        "Before starting a collaboration, it helps to agree on who will fabricate the devices, who will take measurements, how we’ll share data and what each group wants to learn."
+      ],
+      [
+        "What do I need for the next step?",
+        "Sometimes it’s a contract. Other times it’s a few hours in a cleanroom or access to a particular instrument. I try to work that out before deciding which grant to apply for."
+      ]
+    ],
+    "examples": "Examples of assessment criteria and funding calls",
+    "moreResearch": "My research"
+  }
+}

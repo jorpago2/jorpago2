@@ -1,0 +1,97 @@
+main {
+  width: min(100% - var(--gutter) * 2, 85rem);
+  margin: var(--space) auto;
+}
+.edition {
+  display: grid;
+  align-items: center;
+  gap: var(--space);
+}
+.copy { container-type: inline-size; max-width: 43rem }
+h1 {
+  margin-block: .27em .21em;
+  font-size: min(13.45cqi, 5.85rem);
+  line-height: .99;
+  letter-spacing: -.05em;
+  text-wrap: balance;
+}
+p { font-size: clamp(1.04rem, 1.31vw, 1.28rem); text-wrap: pretty }
+.subtitle {
+  max-width: 36ch;
+  font-size: clamp(1.2rem, 5.7cqi, 1.74rem);
+  letter-spacing: -.036em;
+  line-height: 1.27;
+  color: var(--muted);
+  margin-bottom: 1.25em;
+  text-wrap: balance;
+}
+p + p:not(.subtitle) { margin-top: 1em }
+.back, .shop, figcaption a {
+  display: inline-flex;
+  align-items: center;
+  gap: .35em;
+  min-height: 2.75rem;
+}
+.back, .data, figcaption { color: var(--muted); font-size: clamp(.93rem, 1.12vw, 1.08rem) }
+.data { line-height: 1.6; letter-spacing: -.012em; font-variant-numeric: tabular-nums }
+.shop {
+  margin-top: .8rem;
+  font-weight: 550;
+  font-size: clamp(1.06rem, 1.36vw, 1.32rem);
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: .3em;
+}
+/* Isolate the cover from the photograph in the original homepage carousel. */
+.volume {
+  justify-self: center;
+  width: min(58vw, 19rem);
+  perspective: 80rem;
+}
+.binding {
+  position: relative;
+  aspect-ratio: 644 / 888;
+  overflow: hidden;
+  border-radius: 1% .6% .6% 1%;
+  transform: rotateY(-12deg) rotateZ(-3deg);
+  box-shadow: 1px 2px 3px #261c1240, 6px 6px 0 -2px #e6ded1, 7px 7px 0 -2px #584433,
+    12px 17px 18px -8px #27180438, 22px 32px 54px -12px #3a281623;
+}
+.binding img {
+  display: block;
+  width: calc(1484 / 644 * 100%);
+  height: auto;
+  transform: translate(-27%, -7.5%);
+}
+.binding::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #39271326, #fff4 2%, #33140d1f 3.9%, #fff0 6%),
+    linear-gradient(115deg, transparent 30%, #fff6 50%, transparent 62%) 100% 0 / 300% 100%;
+}
+.extract {
+  border-top: 1px solid var(--line);
+  margin-top: var(--space);
+  padding-top: var(--space);
+}
+blockquote {
+  font: 365 clamp(2.04rem, 4.65vw, 4.8rem)/1.07 var(--serif);
+  letter-spacing: -.04em;
+  text-wrap: balance;
+  margin: 0 0 .28em;
+  max-width: 26ch;
+}
+footer nav { column-gap: .85rem }
+@media (min-width: 52rem) {
+  .edition { grid-template-columns: 1fr 1.16fr; column-gap: 8% }
+  .volume { width: min(82%, 29rem) }
+  .extract { padding-inline: 8% }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .binding { transition: transform 1s var(--ease) }
+  .binding::after { transition: background-position 1.3s var(--ease) }
+  .volume:is(:hover, :active) .binding { transform: rotateY(0) rotateZ(0) }
+  .volume:is(:hover, :active) .binding::after { background-position: 0 0 }
+  .shop:hover span { transform: translate(.16em,-.16em) }
+}

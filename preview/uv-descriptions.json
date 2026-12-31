@@ -1,0 +1,26 @@
+{
+  "es": {
+    "cv": "Formación, puestos, docencia y publicaciones de Jorge Parra Gómez, profesor de la Universitat de València.",
+    "essay": "Un ensayo de Jorge Parra Gómez sobre la docencia, la investigación y el reconocimiento del trabajo del profesorado en la universidad española.",
+    "software": "Simuladores de fotónica y electrónica, herramientas de laboratorio, explorador de OpenAlex y guía de administración de la Universitat de València.",
+    "contact": "Correo, tutorías y ubicación del despacho de Jorge Parra Gómez en la ETSE de la Universitat de València.",
+    "resources": "Datos, simuladores, herramientas de diseño, técnicas de fabricación y lecturas para estudiar electrónica y fotónica.",
+    "new-students": "Primeros proyectos de investigación en electrónica y fotónica, preguntas sobre el doctorado en España y decisiones de carrera investigadora."
+  },
+  "ca": {
+    "cv": "Formació, llocs de treball, docència i publicacions de Jorge Parra Gómez, professor de la Universitat de València.",
+    "essay": "Un assaig de Jorge Parra Gómez sobre la docència, la investigació i el reconeixement de la faena del professorat a la universitat espanyola.",
+    "software": "Simuladors de fotònica i electrònica, eines de laboratori, explorador d’OpenAlex i guia d’administració de la Universitat de València.",
+    "contact": "Correu, tutories i ubicació del despatx de Jorge Parra Gómez a l’ETSE de la Universitat de València.",
+    "resources": "Dades, simuladors, eines de disseny, tècniques de fabricació i lectures per a estudiar electrònica i fotònica.",
+    "new-students": "Primers projectes d’investigació en electrònica i fotònica, preguntes sobre el doctorat a Espanya i decisions de carrera investigadora."
+  },
+  "en": {
+    "cv": "Academic appointments, education, teaching and publications of Jorge Parra Gómez at the Universitat de València.",
+    "essay": "An essay by Jorge Parra Gómez on teaching, research and the recognition of academic work in Spanish universities.",
+    "software": "Photonics and electronics simulators, laboratory tools, an OpenAlex topic explorer and a university administration guide.",
+    "contact": "Email, office hours and directions to Jorge Parra Gómez’s office at the Universitat de València School of Engineering.",
+    "resources": "Data, design tools, simulations, fabrication techniques and reading for students of electronics and photonics.",
+    "new-students": "First projects in electronics and photonics, practical questions about PhDs in Spain and decisions about a career in research."
+  }
+}

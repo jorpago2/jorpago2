@@ -805,6 +805,68 @@ async function readAcademicPreview(section, locale, folder) {
   return html;
 }
 
+const firmaLocales = [["es", ""], ["ca", "va/"], ["en", "en/"]];
+
+test("Firma links both academic sections to the three student guides with their original references", async () => {
+  if (!IS_PREVIEW) return;
+  for (const [locale, folder] of firmaLocales) {
+    const guide = await readAcademicPreview("investigar", locale, folder);
+    for (const section of ["docencia", "investigacion"]) {
+      const page = await readAcademicPreview(section, locale, folder);
+      assert.ok(page.includes(`href="/jorpago2/maqueta/firma/investigar/${folder}"`));
+    }
+    for (const id of ["empezar", "doctorado", "carrera"]) assert.ok(guide.includes(`id="${id}"`));
+    for (const name of ["new-students", "faq", "career-strategy"]) {
+      const original = await readFile(path.join("content/pages", locale, name + ".html"), "utf8");
+      for (const [, href] of original.matchAll(/href="(https:[^"]+)"/g)) assert.ok(guide.includes(href), href);
+      for (const [summary] of original.matchAll(/<summary>[^<]+<\/summary>/g)) assert.ok(guide.includes(summary));
+    }
+    assert.equal(guide.match(/<h3>/g)?.length, 5);
+    assert.ok(guide.includes(`href="/jorpago2/maqueta/firma/docencia/${folder}#student-projects-title"`));
+  }
+});
+
+test("Firma retains every tool and resource in the right language, including secondary links", async () => {
+  if (!IS_PREVIEW) return;
+  const { groups, tools } = JSON.parse(await readFile("content/data/resources.json", "utf8"));
+  for (const [locale, folder] of firmaLocales) {
+    const software = await readAcademicPreview("software", locale, folder);
+    const library = await readAcademicPreview("recursos", locale, folder);
+    assert.ok(software.includes(`href="/jorpago2/maqueta/firma/recursos/${folder}"`));
+    assert.ok(library.includes(`href="/jorpago2/maqueta/firma/software/${folder}"`));
+    for (const tool of tools) assert.ok(software.includes(`href="${tool.url}"`));
+    assert.equal(library.match(/class="collection"/g)?.length, groups.length);
+    assert.match(library, /<search hidden>/);
+    assert.match(library, /<input type="search" aria-label="[^"]+"/);
+    for (const group of groups) {
+      assert.ok(library.includes(group.title[locale]));
+      for (const item of group.items) {
+        assert.ok(library.includes(`href="${item.url.replaceAll("&", "&amp;")}"`), item.url);
+        assert.ok(library.includes(item.labelHtml[locale]));
+        assert.ok(library.includes(item.descriptionHtml[locale]));
+      }
+    }
+  }
+});
+
+test("Firma distinguishes the personal essay from the textbook and restores professional profiles", async () => {
+  if (!IS_PREVIEW) return;
+  const book = JSON.parse(await readFile("preview/libro.json", "utf8"));
+  for (const [locale, folder] of firmaLocales) {
+    const bio = await readAcademicPreview("trayectoria", locale, folder);
+    const essay = await readAcademicPreview("trayectoria/libro", locale, folder);
+    const contact = await readAcademicPreview("contacto", locale, folder);
+    const textbook = await readAcademicPreview("docencia", locale, folder);
+    assert.ok(bio.includes(`href="/jorpago2/maqueta/firma/trayectoria/libro/${folder}"`));
+    assert.ok(essay.includes(book.title) && essay.includes(book.isbn) && essay.includes(book[locale].quoteSource));
+    assert.match(essay, /href="https:\/\/www\.amazon\.es\/dp\/B0HPH112KS"/);
+    assert.doesNotMatch(textbook, /B0HPH112KS/);
+    const profiles = contact.match(/<nav class="profiles"[^>]*>([\s\S]*?)<\/nav>/)[1];
+    const expected = ["www.uv.es", "www.linkedin.com", "www.researchgate.net", "x.com"];
+    assert.deepEqual([...profiles.matchAll(/href="([^"]+)"/g)].map(([, u]) => new URL(u).hostname), expected);
+  }
+});
+
 test("Firma mirrors the weekly editions without changing their text, references or figures", async () => {
   const dir = path.join(OUTPUT_ROOT, "maqueta", "firma", "blog");
   assert.equal(await exists(dir), IS_PREVIEW);

@@ -1,0 +1,111 @@
+body { display: flex; flex-direction: column; min-height: 100svh }
+main {
+  flex: 1;
+  display: grid;
+  align-items: start;
+  row-gap: var(--space);
+  width: min(100% - var(--gutter) * 2, 94rem);
+  margin: var(--space) auto;
+}
+.index { container-type: inline-size }
+.top {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  gap: .38em;
+  color: var(--muted);
+  font-size: clamp(.95rem, 1.2vw, 1.12rem);
+}
+h1 {
+  margin-bottom: .28em;
+  font-size: min(20.8cqi, 6.8rem);
+  letter-spacing: -.055em;
+}
+.query {
+  display: flex;
+  gap: .6rem;
+  align-items: center;
+  border-bottom: 1px solid var(--ink);
+  color: var(--muted);
+}
+.query:focus-within {
+  color: #174483;
+  border-image: linear-gradient(95deg, #1d2b58, #225fd1 38%, #32b6f0 60%, #ffcc66 71%, #c33b18 84%, #1c1829) 1;
+}
+input, button {
+  background: transparent;
+  border: none;
+  padding: 0;
+  min-height: 2.85rem;
+  font: inherit;
+  color: var(--ink);
+}
+input { flex: 1; min-width: 0; font-size: clamp(1rem, 1.26vw, 1.2rem); letter-spacing: -.01em }
+input::placeholder { color: var(--muted); opacity: 1 }
+input:focus { outline: none }
+input::-webkit-search-cancel-button { display: none }
+button {
+  font-size: 1.55rem;
+  min-width: 2.75rem;
+  cursor: pointer;
+}
+button:focus-visible { outline: 2px solid currentColor; outline-offset: -2px }
+output:not(:empty) { display: block; margin-top: 1em; color: var(--muted) }
+.contents {
+  display: grid;
+  margin-top: 1.2rem;
+  font-size: clamp(.96rem, 1.28vw, 1.18rem);
+}
+.contents a { justify-content: space-between; font-weight: 425; min-height: 2.55rem; gap: .8rem }
+.contents a::after { content: "↓"; font-family: Arial, sans-serif; color: var(--muted) }
+.contents a[hidden] { display: none }
+.contents:not(:has(a:not([hidden]))), .catalogue:not(:has(.collection:not([hidden]))) { display: none }
+
+.collection { scroll-margin-block: 1.5rem }
+.collection:not([hidden]) ~ .collection { margin-top: var(--space) }
+h2 {
+  font-size: clamp(2.12rem, 3.55vw, 3.45rem);
+  padding-block: .52em .25em;
+  border-top: 1px solid var(--line);
+  text-wrap: balance;
+}
+ul { list-style: none; padding: 0 }
+li { padding-block: .95rem }
+li > a {
+  font-size: clamp(1.11rem, 1.48vw, 1.46rem);
+  line-height: 1.25;
+  font-weight: 560;
+}
+li span { font-size: .77em; white-space: nowrap }
+li p {
+  max-width: 62ch;
+  margin-top: .24rem;
+  color: var(--muted);
+  font-size: clamp(1rem, 1.19vw, 1.18rem);
+  text-wrap: pretty;
+}
+li p a { text-decoration: underline; text-underline-offset: .18em }
+.top { margin-top: 1.5rem }
+footer nav { column-gap: .8rem }
+
+@media (min-width: 52rem) {
+  main { grid-template-columns: 32% minmax(0, 1fr); column-gap: 11% }
+  .catalogue { padding-top: .5rem }
+  .contents a { min-height: 3rem }
+  .contents a::after { content: "↘" }
+  .contents a:not(:hover, :focus-visible)::after { opacity: 0 }
+}
+@media (width < 52rem) {
+  .index:has(output:not(:empty)) .contents { display: none }
+  main:has(output:not(:empty)) { row-gap: 1.15rem }
+}
+@media (min-width: 52rem) and (min-height: 42rem) {
+  .index { position: sticky; top: 2rem }
+}
+@media (prefers-reduced-motion: no-preference) {
+  li a:hover span { transform: translate(.15em,-.15em) }
+  .top:hover span { transform: translateY(-.16em) }
+}
+@media (forced-colors: active) {
+  input:focus { outline: 2px solid Highlight }
+}

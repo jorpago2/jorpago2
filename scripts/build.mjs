@@ -1,11 +1,16 @@
-import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import { cp, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
 import path from "node:path";
 import { renderBlogFrontPage, renderHomeBlogCard, weeklyPosts } from "./blog-archive.mjs";
 
 const SITE_BASE_PATH = "/jorpago2";
 const SITE_ORIGIN = "https://www.uv.es";
-const IS_PREVIEW = process.env.SITE_PREVIEW === "true";
-const OUTPUT_ROOT = path.resolve("publish", "jorpago2");
+// An explicit rehearsal always goes to a new temporary directory, never publish/.
+const FIRMA_UV = process.argv.includes("--firma-uv");
+const IS_PREVIEW = !FIRMA_UV && process.env.SITE_PREVIEW === "true";
+const OUTPUT_ROOT = FIRMA_UV
+  ? path.join(await mkdtemp(path.join(tmpdir(), "firma-uv-")), "jorpago2")
+  : path.resolve("publish", "jorpago2");
 const CONTENT_ROOT = path.resolve("content");
 const LOGO_PATH = `${SITE_BASE_PATH}/assets/media/2025/07/cropped-ChatGPT-Image-13-jul-2025-19_12_48-1.png`;
 const PROFILE_IMAGE_PATH = `${SITE_BASE_PATH}/assets/github-profile.jpg`;
@@ -18,6 +23,10 @@ const mergedRoutes = {
   books: { target: "teaching", anchor: "books" },
   theses: { target: "teaching", anchor: "theses" },
   "post-light-memory": { target: "research-notes" },
+  ...(FIRMA_UV ? {
+    faq: { target: "new-students", anchor: "doctorado" },
+    "career-strategy": { target: "new-students", anchor: "carrera" },
+  } : {}),
 };
 
 function escapeHtml(value) {
@@ -359,7 +368,9 @@ ${content}
         </div>
       </article>`;
 
-  return externalLinksInNewTab(`<!doctype html>
+  const appearance = page.firma?.assets ?? `<link rel="stylesheet" href="${SITE_BASE_PATH}/assets/style.css?v=91">
+  <meta name="theme-color" content="#f6f7f3">`;
+  const head = `<!doctype html>
 <html lang="${locale.code}">
 <head>
   <meta charset="utf-8">
@@ -372,8 +383,7 @@ ${content}
   <link rel="canonical" href="${canonicalUrl(page.slug, locale)}">
 ${alternateLinks(page.id, localeBundles)}
   <link rel="icon" href="${LOGO_PATH}">
-  <link rel="stylesheet" href="${SITE_BASE_PATH}/assets/style.css?v=91">
-  <meta name="theme-color" content="#f6f7f3">
+  ${appearance}
   <meta property="og:type" content="${page.weekStart ? "article" : "website"}">
   <meta property="og:site_name" content="${escapeHtml(strings.siteName)}">
   <meta property="og:title" content="${escapeHtml(pageTitle)}">
@@ -390,7 +400,9 @@ ${alternateLinks(page.id, localeBundles)}
   <meta name="twitter:image" content="${escapeHtml(socialImage.url)}">
   <meta name="twitter:image:alt" content="${escapeHtml(imageAlt)}">
   ${structuredData(page, pageTitle, description, locale, strings)}
-</head>
+</head>`;
+  if (page.firma) return head + "\n" + page.firma.body;
+  return externalLinksInNewTab(`${head}
 <body data-carousel-previous="${escapeHtml(strings.carousel.previous)}" data-carousel-next="${escapeHtml(strings.carousel.next)}" data-carousel-slide="${escapeHtml(strings.carousel.slide)}" data-carousel-show="${escapeHtml(strings.carousel.show)}" data-carousel-status="${escapeHtml(strings.carousel.status)}">
   <a class="skip-link" href="#main-content">${escapeHtml(strings.skipLink)}</a>
   <header class="site-header">
@@ -693,16 +705,17 @@ function previewArchive(posts, code, editionUrl) {
   for (const post of posts) {
     // Match the blog archive, including weeks that cross a month or year boundary.
     const end = new Date(Date.parse(post.weekEnd) - 86_400_000);
-    const label = month.format(end);
-    if (!months.has(label)) months.set(label, []);
+    const key = end.toISOString().slice(0, 7);
+    if (!months.has(key)) months.set(key, { label: month.format(end), links: [] });
     const range = date.formatRange(new Date(post.weekStart), end);
-    months.get(label).push(`<li><a href="${editionUrl(post)}">
+    months.get(key).links.push(`<li><a href="${editionUrl(post)}">
       <time datetime="${post.weekStart}">${range}</time>${escapeHtml(post.title)}
     </a></li>`);
   }
-  return [...months].map(([label, links], index) =>
-    `<details${index === 0 ? " open" : ""}><summary><span>${label}</span></summary><ul>${links.join("")}</ul></details>`,
-  ).join("\n");
+  return [...months].map(([key, { label, links }], index) => {
+    const anchor = FIRMA_UV ? ` id="archive-${key}"` : "";
+    return `<details${anchor}${index === 0 ? " open" : ""}><summary><span>${label}</span></summary><ul>${links.join("")}</ul></details>`;
+  }).join("\n");
 }
 
 function previewLatest(featured, label) {
@@ -746,7 +759,58 @@ function previewLeaves(count) {
   }).join("");
 }
 
-async function buildSitePreview(bundles, { publications, teaching, weeklyResearch }) {
+async function previewAdvice(localeRoot, copy) {
+  // Keep the five questions and their original references tied to the UV guides.
+  const [start, faq, career] = await Promise.all(["new-students", "faq", "career-strategy"].map(
+    (id) => readFile(path.join(localeRoot, id + ".html"), "utf8"),
+  ));
+  const references = (source) => source.match(/<a href="https:\/\/[^"]+"[^>]*>[^<]+<\/a>/g) ?? [];
+  const notes = (source) => {
+    const links = references(source);
+    return links.length ? `<ul class="references">${links.map((a) => `<li>${a}</li>`).join("")}</ul>` : "";
+  };
+  const prompts = [...faq.matchAll(/<summary>([^<]+)<\/summary>([\s\S]*?)<\/details>/g)];
+  if (prompts.length !== copy.answers.length) throw new Error(`Check the PhD questions for ${localeRoot}`);
+  return {
+    ...copy,
+    startingPoint: references(start)[0],
+    questions: prompts.map(([, question, answer], i) =>
+      `<details><summary>${question}</summary><p>${escapeHtml(copy.answers[i])}</p>${notes(answer)}</details>`,
+    ).join("\n"),
+    choices: copy.decisions.map(([question, answer]) =>
+      `<li><h3>${escapeHtml(question)}</h3><p>${escapeHtml(answer)}</p></li>`,
+    ).join("\n"),
+    furtherReading: notes(career),
+  };
+}
+
+function previewResources({ tools, groups }, code, labels) {
+  const links = [];
+  const collections = groups.map(({ id, title, items }) => {
+    const name = escapeHtml(localized(title, code, id));
+    links.push(`<a href="#${id}">${name}</a>`);
+    const entries = items.map((item) => `<li>
+        <a href="${safeExternalUrl(item.url, "resource")}">${localized(item.labelHtml, code, "label")}<span aria-hidden="true"> ↗</span></a>
+        <p>${localized(item.descriptionHtml, code, "description")}</p>
+      </li>`);
+    return `<section class="collection" id="${id}" aria-labelledby="resources-${id}">
+      <h2 id="resources-${id}">${name}</h2>
+      <ul>${entries.join("\n")}</ul>
+    </section>`;
+  });
+  const applications = tools.filter(({ url }) => url !== "https://jorpago2.github.io/").map(({ url, title }) =>
+    `<li><a href="${safeExternalUrl(url, "application")}">${escapeHtml(title[code])}<span aria-hidden="true"> ↗</span></a></li>`,
+  );
+  return {
+    ...labels,
+    findResource: labels.findResource.replace("{count}", groups.reduce((total, { items }) => total + items.length, 0)),
+    index: links.join("\n"),
+    collections: externalLinksInNewTab(collections.join("\n")),
+    applications: applications.join("\n"),
+  };
+}
+
+async function buildSitePreview(bundles, { publications, teaching, weeklyResearch, resources }, draft) {
   const root = path.join(OUTPUT_ROOT, "maqueta");
   const profile = await readFile(path.resolve("preview/profile.html"), "utf8");
   const cover = await readFile(path.resolve("preview/cover.html"), "utf8");
@@ -756,10 +820,13 @@ async function buildSitePreview(bundles, { publications, teaching, weeklyResearc
   const biography = JSON.parse(await readFile("preview/biography.json", "utf8"));
   const software = JSON.parse(await readFile("preview/software.json", "utf8"));
   const contact = JSON.parse(await readFile("preview/contact.json", "utf8"));
+  const advice = JSON.parse(await readFile("preview/investigar.json", "utf8"));
+  const library = JSON.parse(await readFile("preview/recursos.json", "utf8"));
+  const essay = JSON.parse(await readFile("preview/libro.json", "utf8"));
   const blog = JSON.parse(await readFile("preview/blog.json", "utf8"));
   const blogTemplate = await readFile("preview/blog.html", "utf8");
   const academic = await readFile("preview/academic.html", "utf8");
-  await cp(path.resolve("preview/maqueta"), root, { recursive: true });
+  if (!draft) await cp(path.resolve("preview/maqueta"), root, { recursive: true });
 
   const folders = { es: "", en: "en/", ca: "va/" };
   const signaturePath = "firma/";
@@ -770,6 +837,9 @@ async function buildSitePreview(bundles, { publications, teaching, weeklyResearc
   const softwarePath = signaturePath + "software/";
   const contactPath = signaturePath + "contacto/";
   const blogPath = signaturePath + "blog/";
+  const advicePath = signaturePath + "investigar/";
+  const libraryPath = signaturePath + "recursos/";
+  const essayPath = biographyPath + "libro/";
   const layouts = [
     { name: "cover", path: "", template: cover },
     { name: "luz", path: "luz/", template: await readFile("preview/luz.html", "utf8") },
@@ -782,6 +852,9 @@ async function buildSitePreview(bundles, { publications, teaching, weeklyResearc
     { name: "teaching", path: teachingPath, template: academic },
     { name: "software", path: softwarePath, template: academic },
     { name: "contact", path: contactPath, template: await readFile("preview/contact.html", "utf8") },
+    { name: "investigar", path: advicePath, template: academic },
+    { name: "resources", path: libraryPath, template: await readFile("preview/recursos.html", "utf8") },
+    { name: "essay", path: essayPath, template: await readFile("preview/libro.html", "utf8") },
     { name: "poster", path: "v6/", template: profile, themeColor: "#faf9f5" },
     { name: "classic", path: "v5/", template: profile, themeColor: "#0c253e" },
   ];
@@ -790,6 +863,8 @@ async function buildSitePreview(bundles, { publications, teaching, weeklyResearc
   for (const { locale, localeRoot, strings, pages, pagesById } of bundles) {
     const { code } = locale;
     const url = (id) => canonicalUrl(pagesById.get(id).slug, locale);
+    const profiles = personSchemaData(strings).sameAs;
+    const profileUrl = (domain) => safeExternalUrl(profiles.find((link) => new URL(link).hostname === domain), "profile");
     const posts = weeklyPosts(pages);
     const [latest, ...older] = posts;
     const dates = new Intl.DateTimeFormat(code, { dateStyle: "long", timeZone: "UTC" });
@@ -802,7 +877,7 @@ async function buildSitePreview(bundles, { publications, teaching, weeklyResearc
       researchField: escapeHtml(strings.person.knowsAbout[0]),
       department: strings.footerInstitution.split(",")[0],
       uv: strings.profiles.uv,
-      uvUrl: escapeHtml(personSchemaData(strings).sameAs.find((link) => link.startsWith(SITE_ORIGIN))),
+      uvUrl: profileUrl("www.uv.es"),
       aboutUrl: url("about-me"),
       researchUrl: url("research"),
       teachingUrl: url("teaching"),
@@ -830,7 +905,17 @@ async function buildSitePreview(bundles, { publications, teaching, weeklyResearc
       softwareUrl: previewUrl(softwarePath),
       contactUrl: previewUrl(contactPath),
       blogUrl: previewUrl(blogPath),
+      adviceUrl: previewUrl(advicePath),
+      resourcesUrl: previewUrl(libraryPath),
+      essayUrl: previewUrl(essayPath),
+      investigar: advice[code].title,
+      linkedinUrl: profileUrl("www.linkedin.com"),
+      researchGateUrl: profileUrl("www.researchgate.net"),
+      xUrl: profileUrl("x.com"),
     };
+    const studentGuide = await previewAdvice(localeRoot, advice[code]);
+    const titles = { biography: values.bio, cv: biography[code].cv, investigar: advice[code].title, essay: essay.title };
+    const catalogue = previewResources(resources, code, library[code]);
     const courses = previewTeaching(teaching, guide, code);
     const { proposedTopics, ...visit } = await previewContact(localeRoot, code);
     const cv = await previewCV(localeRoot, teaching, publications, code);
@@ -851,7 +936,7 @@ async function buildSitePreview(bundles, { publications, teaching, weeklyResearc
       } },
       ...await Promise.all(posts.map(async (post, i) => {
         const fragment = await readFile(path.join(localeRoot, post.id + ".html"), "utf8");
-        return { name: "edition", path: editionPath(post), template: blogTemplate, fields: {
+        return { name: "edition", postId: post.id, path: editionPath(post), template: blogTemplate, fields: {
           ...blog[code],
           pageTitle: escapeHtml(post.title),
           edition: previewEdition(fragment, signatureLinks.blogUrl, values.blog, post.title),
@@ -861,19 +946,24 @@ async function buildSitePreview(bundles, { publications, teaching, weeklyResearc
       })),
     ];
     for (const layout of [...layouts, ...blogLayouts]) {
+      if (draft && !layout.path.startsWith(signaturePath)) continue;
       const home = (language) => previewUrl(layout.path, language);
       const fields = {
         ...values,
         back: guide[code].back,
         ...(layout.path.startsWith(signaturePath) ? signatureLinks : {}),
         ...(layout.name === "research" ? previewResearch(research, code, bibliography) : {}),
+        ...(layout.name === "teaching" || layout.name === "research" ? { adviceIntro: library[code].adviceIntro } : {}),
+        ...(layout.name === "investigar" ? studentGuide : {}),
+        ...(layout.name === "resources" || layout.name === "software" ? catalogue : {}),
+        ...(layout.name === "essay" || layout.name === "biography" ? { ...essay, ...essay[code] } : {}),
         ...(layout.name === "software" ? previewSoftware(software, code) : {}),
         ...(layout.name === "contact" ? { ...contact[code], ...visit, officeHoursUrl: courses.officeHoursUrl } : {}),
         ...(layout.name === "teaching" ? { proposedTopics } : {}),
         ...(layout.name === "teaching" || layout.name === "cv" ? courses : {}),
         ...(layout.name === "biography" || layout.name === "cv" ? biography[code] : {}),
         ...(layout.name === "cv" ? cv : {}),
-        pageTitle: layout.name === "biography" ? values.bio : values[layout.name],
+        pageTitle: titles[layout.name] ?? values[layout.name],
         ...layout.fields,
         visualAssets: layout.name === "software"
           ? '<script type="module" src="/jorpago2/maqueta/software.js"></script>'
@@ -896,6 +986,10 @@ async function buildSitePreview(bundles, { publications, teaching, weeklyResearc
           if (typeof fields[key] !== "string") throw new Error(`Missing preview string ${code}.${key}`);
           return fields[key];
         });
+      if (draft) {
+        draft.push({ name: layout.name, postId: layout.postId, code, url: home(code), title: fields.pageTitle, html });
+        continue;
+      }
       const folder = path.join(root, layout.path, folders[code]);
       await mkdir(folder, { recursive: true });
       await writeFile(path.join(folder, "index.html"), html);
@@ -907,7 +1001,7 @@ async function main() {
   const [localeBundles, sharedData] = await Promise.all([loadLocaleBundles(), loadSharedData()]);
   const socialImagePath = path.join(CONTENT_ROOT, "og.png");
 
-  await rm(OUTPUT_ROOT, { recursive: true, force: true });
+  if (!FIRMA_UV) await rm(OUTPUT_ROOT, { recursive: true, force: true });
   await mkdir(path.join(OUTPUT_ROOT, "assets"), { recursive: true });
   await cp(path.join(CONTENT_ROOT, "media"), path.join(OUTPUT_ROOT, "assets", "media"), {
     recursive: true,
@@ -918,6 +1012,12 @@ async function main() {
   await cp(socialImagePath, path.join(OUTPUT_ROOT, "assets", "og.png"));
 
   if (IS_PREVIEW) await buildSitePreview(localeBundles, sharedData);
+  if (FIRMA_UV) {
+    const { prepareFirma } = await import("../preview/uv.mjs");
+    const draft = [];
+    await buildSitePreview(localeBundles, sharedData, draft);
+    await prepareFirma(draft, localeBundles, OUTPUT_ROOT, route, SITE_BASE_PATH);
+  }
 
   for (const bundle of localeBundles) {
     const blogMasthead = await readFile(path.join(bundle.localeRoot, "blog-masthead.html"), "utf8");
@@ -930,27 +1030,28 @@ async function main() {
         : localeOutputRoot;
       await mkdir(outputDirectory, { recursive: true });
       const redirect = mergedRoutes[page.id];
+      if (FIRMA_UV && !redirect && !page.firma) throw new Error(`Missing Firma page for ${page.id}`);
       const fragmentName = page.id;
-      const fragment = redirect
+      const fragment = redirect || page.firma
         ? ""
         : await readFile(path.join(bundle.localeRoot, `${fragmentName}.html`), "utf8");
-      let content = redirect
+      let content = redirect || page.firma
         ? ""
         : renderSharedContent(page.id, fragment, bundle.locale.code, bundle.strings, sharedData);
-      if (page.id === "home") {
+      if (!page.firma && page.id === "home") {
         const card = renderHomeBlogCard(
           bundle.pages, bundle.locale, bundle.strings.blogArchive, route,
         );
         content = content.replace("<!-- HOME_BLOG_FEATURED -->", card);
       }
-      if (page.id === "research-notes") {
+      if (!page.firma && page.id === "research-notes") {
         const { featured, archive } = renderBlogFrontPage(
           bundle.pages, bundle.locale, bundle.strings.blogArchive, route, sharedData.weeklyResearch.articles,
         );
         content = content.replace("<!-- BLOG_FEATURED -->", featured)
           .replace("<!-- BLOG_ARCHIVE -->", archive);
       }
-      if (page.id === "research-notes" || page.weekStart) {
+      if (!page.firma && (page.id === "research-notes" || page.weekStart)) {
         content = blogMasthead + "\n" + content;
       }
       await writeFile(

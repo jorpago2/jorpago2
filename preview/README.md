@@ -1,0 +1,23 @@
+# Firma
+
+La maqueta se genera con `SITE_PREVIEW=true` en GitHub Pages. La portada en castellano está en [maqueta/firma/](https://jorpago2.github.io/jorpago2/maqueta/firma/). Las versiones en inglés y valenciano terminan en `en/` y `va/`.
+
+## Dónde se edita cada sección
+
+- `investigar.json` contiene el ejemplo, las respuestas abreviadas sobre el doctorado y las cinco preguntas sobre la carrera investigadora. Los enunciados de las preguntas frecuentes y los enlaces proceden de las guías en `content/pages`.
+- `libro.json` contiene la ficha del ensayo y la cita de su presentación pública en LinkedIn. El manual de circuitos continúa en `content/data/teaching.json`.
+- `recursos.json` contiene los textos de la interfaz. Las aplicaciones y las referencias se leen de `content/data/resources.json`.
+- La portada del blog, el archivo y las ediciones utilizan las mismas semanas y figuras que la web de la UV. Cada edición se escribe una sola vez por idioma en el flujo semanal habitual.
+
+## Ensayo local de las direcciones de la UV
+
+```sh
+node scripts/build.mjs --firma-uv
+node --test tests/firma-uv.test.mjs
+```
+
+El primer comando genera una copia en una carpeta temporal nueva e imprime su ruta. El segundo crea su propia copia de prueba y comprueba los enlaces internos, las traducciones, las redirecciones y las imágenes para redes sociales. Ambos dejan intactos `publish/`, el despliegue de GitHub Pages y el servidor de la UV.
+
+La copia usa el inglés en la raíz y conserva los prefijos `es/` y `va/`. El CV y el ensayo cuelgan de la página de trayectoria. El directorio de software está en `software/` en los tres idiomas. Las antiguas páginas de doctorado y carrera conducen a sus apartados en la guía para estudiantes. El blog conserva las direcciones de las ediciones y sus alias por fecha.
+
+Para verla en local, sirve la carpeta que contiene el directorio `jorpago2` generado y abre `/jorpago2/es/`. Esta copia incorpora las URL canónicas y los metadatos de la UV. La maqueta de GitHub sigue excluida de la indexación.

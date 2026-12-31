@@ -82,6 +82,14 @@ address {
 address span { display: block }
 .travel { margin-top: .6em }
 .travel > span { color: var(--muted); font-size: .95em }
+.profiles {
+  color: var(--muted);
+  font-size: clamp(.9rem, 4.15cqi, 1.08rem);
+  column-gap: clamp(.8rem, 4.25cqi, 2rem);
+  margin-top: .5rem;
+}
+.profiles a { min-width: 1.9rem; font-weight: 430 }
+.profiles a:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: .22em }
 footer { padding-block: .66rem }
 footer nav { column-gap: .5em; font-size: clamp(.87rem, 4.25cqi, 1.14rem) }
 @container (max-width: 19rem) {

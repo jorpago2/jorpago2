@@ -89,6 +89,7 @@ details ul { padding-bottom: 1.5rem }
 }
 .tools > a { color: var(--muted); font-size: clamp(1rem, 1.15vw, 1.15rem) }
 .proposals li span { display: block }
+.proposals summary { scroll-margin-top: 1.4rem }
 .proposals > a { margin-bottom: 1.25rem }
 #theses details:not(.proposals) li { display: grid; grid-template-columns: auto minmax(0,1fr); column-gap: var(--gap) }
 .supervision-year { margin-top: .08rem; font-variant-numeric: tabular-nums }

@@ -140,6 +140,8 @@ ul {
 }
 li a { display: inline-block; padding-block: .58em }
 li span { font-size: .78em; white-space: nowrap }
+.library p { max-width: 34ch; font-size: clamp(1.06rem, 1.5vw, 1.38rem); text-wrap: pretty }
+.library h2 span { font-size: .72em }
 #simulators nav {
   grid-column: 1 / -1;
   font-size: clamp(1rem, 1.28vw, 1.25rem);
@@ -160,10 +162,12 @@ li span { font-size: .78em; white-space: nowrap }
   }
   h1 { font-size: 22.8cqi }
   h2 { font-size: clamp(2.4rem, 6.2vw, 4.8rem) }
+  .applications h2, .library h2 { font-size: min(4.17vw, 4.35rem) }
   #simulators { grid-template-columns: repeat(2, minmax(0, 1fr)) }
 }
 @media (prefers-reduced-motion: no-preference) {
   li a:hover span, .launch:hover span { transform: translate(.12em,-.12em) }
+  .library a:hover span { transform: translateX(.18em) }
 }
 @media (forced-colors: active) {
   input[type="range"] { appearance: auto }

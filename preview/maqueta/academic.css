@@ -49,6 +49,22 @@ h1 { font-size: min(17cqi, 6rem); margin-bottom: .28em }
   font-size: clamp(.92rem, 4.7cqi, 1.2rem);
 }
 .sections span { font-size: 1.12em }
+.advice-link {
+  display: grid;
+  align-items: baseline;
+  gap: .25rem var(--gap);
+  width: min(100% - var(--gutter) * 2, 94rem);
+  border-top: 1px solid var(--line);
+  margin: 0 auto;
+  padding-block: 1.65rem;
+}
+.advice-link a {
+  justify-self: start;
+  font: 375 clamp(2rem, 3.28vw, 3.1rem)/1.1 var(--serif);
+  letter-spacing: -.043em;
+}
+.advice-link span { font-size: .73em }
+.advice-link p { font-size: clamp(1rem, 1.34vw, 1.32rem); color: var(--muted); text-wrap: pretty }
 
 main > section, footer {
   margin-inline: auto;
@@ -91,6 +107,7 @@ footer .home { margin-right: auto }
 
 @media (min-width: 52rem) {
   :root { --gutter: 5vw }
+  .advice-link { grid-template-columns: var(--column) minmax(0, 1fr) }
   .opening {
     display: grid;
     grid-template-columns: 45% minmax(0, 1fr);
@@ -125,4 +142,5 @@ footer .home { margin-right: auto }
   .home:hover span, .siblings a:first-child:hover span { transform: translateX(-.2em) }
   .siblings a:last-child:hover span { transform: translateX(.2em) }
   .sections a:hover span { transform: translateY(.18em) }
+  .advice-link a:hover span { transform: translateX(.2em) }
 }

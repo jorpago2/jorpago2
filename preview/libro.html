@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="{{lang}}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow, noarchive">
+    <meta name="theme-color" content="#fbfbfa">
+    <title>{{pageTitle}} | Jorge Parra Gómez | Universitat de València</title>
+    <link rel="preload" href="/jorpago2/maqueta/fonts/newsreader/newsreader-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/jorpago2/maqueta/fonts/public-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/jorpago2/maqueta/firma-base.css">
+    <link rel="stylesheet" href="/jorpago2/maqueta/academic.css?v=3">
+    <link rel="stylesheet" href="/jorpago2/maqueta/libro.css">
+  </head>
+  <body id="top">
+    <header>
+      <a class="home" href="{{signatureUrl}}"><span aria-hidden="true">←</span> Jorge Parra Gómez</a>
+      <nav class="languages" aria-label="{{languageNavigation}}">{{languages}}</nav>
+    </header>
+    <main>
+      <div class="edition">
+        <div class="volume">
+          <div class="binding">
+            <img src="/jorpago2/assets/media/generated/paradoja-profesor-universitario.jpg" width="1484" height="1060" alt="{{essayImage}}" fetchpriority="high">
+          </div>
+        </div>
+        <div class="copy">
+          <a class="back" href="{{aboutUrl}}"><span aria-hidden="true">←</span> {{bio}}</a>
+          <h1 lang="es">{{title}}</h1>
+          <p class="subtitle" lang="es">{{subtitle}}</p>
+          <p>{{essayBlurb}}</p>
+          <p>{{essayBlurb2}}</p>
+          <p class="data">{{essay}} · {{year}} · {{pages}} {{pageUnit}} · {{edition}}<br>ISBN {{isbn}}</p>
+          <a class="shop" href="https://www.amazon.es/dp/B0HPH112KS" target="_blank" rel="noopener noreferrer">{{shop}} <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <figure class="extract">
+        <blockquote lang="es">«{{quote}}»</blockquote>
+        <figcaption><a href="{{linkedinUrl}}">{{quoteSource}} <span aria-hidden="true">↗</span></a></figcaption>
+      </figure>
+    </main>
+    <footer>
+      <nav aria-label="{{primaryNavigation}}">
+        <a href="{{researchUrl}}">{{research}}</a>
+        <a href="{{teachingUrl}}">{{teaching}}</a>
+        <a href="{{blogUrl}}">{{weeklyBlog}}</a>
+        <a href="{{contactUrl}}">{{contact}}</a>
+      </nav>
+    </footer>
+  </body>
+</html>

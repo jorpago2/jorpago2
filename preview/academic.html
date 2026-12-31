@@ -9,9 +9,10 @@
     <link rel="preload" href="/jorpago2/maqueta/fonts/newsreader/newsreader-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/jorpago2/maqueta/fonts/public-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
     {{visualAssets}}
+    <script defer src="/jorpago2/maqueta/sections.js"></script>
     <link rel="stylesheet" href="/jorpago2/maqueta/firma-base.css">
-    <link rel="stylesheet" href="/jorpago2/maqueta/academic.css?v=2">
-    <link rel="stylesheet" href="/jorpago2/maqueta/{{layout}}.css?v=3">
+    <link rel="stylesheet" href="/jorpago2/maqueta/academic.css?v=3">
+    <link rel="stylesheet" href="/jorpago2/maqueta/{{layout}}.css?v=4">
   </head>
   <body id="top">
     <main>
@@ -58,7 +59,8 @@
             <h1>{{bio}}</h1>
             <p>{{position}}</p>
             <nav class="sections" aria-label="{{bio}}">
-              <a href="{{cvUrl}}">{{cv}} <span aria-hidden="true">→</span></a>
+              <a data-cv href="{{cvUrl}}">{{cv}} <span aria-hidden="true">→</span></a>
+              <a href="{{essayUrl}}">{{essayLink}} <span aria-hidden="true">→</span></a>
             </nav>
           </div>
         </template>
@@ -73,6 +75,21 @@
             <nav class="sections" aria-label="{{research}}">
               <a href="#topics">{{areas}} <span aria-hidden="true">↓</span></a>
               <a href="#publications">{{publications}} <span aria-hidden="true">↓</span></a>
+            </nav>
+          </div>
+        </template>
+        <template data-layout="investigar">
+          <figure>
+            <img src="/jorpago2/assets/media/2025/08/1750954398478.jpg" width="725" height="508" alt="{{sitePhoto}}" fetchpriority="high" draggable="false">
+            <div class="glass" aria-hidden="true"></div>
+          </figure>
+          <div class="intro">
+            <h1>{{investigar}}</h1>
+            <p>{{intro}}</p>
+            <nav class="sections" aria-label="{{investigar}}">
+              <a href="#empezar">{{first}} <span aria-hidden="true">↓</span></a>
+              <a href="#doctorado">{{phd}} <span aria-hidden="true">↓</span></a>
+              <a href="#carrera">{{career}} <span aria-hidden="true">↓</span></a>
             </nav>
           </div>
         </template>
@@ -101,6 +118,14 @@
           <div>
             <h2>{{lab}}</h2>
             <ul>{{labLinks}}</ul>
+          </div>
+          <div class="applications">
+            <h2>{{extraTools}}</h2>
+            <ul>{{applications}}</ul>
+          </div>
+          <div class="library">
+            <h2><a href="{{resourcesUrl}}">{{resources}} <span aria-hidden="true">→</span></a></h2>
+            <p>{{libraryIntro}}</p>
           </div>
           <nav aria-label="{{projectsLabel}}">
             <a href="https://jorpago2.github.io/">{{portal}} <span aria-hidden="true">↗</span></a>
@@ -132,11 +157,24 @@
             <figcaption>{{prize}}</figcaption>
           </figure>
         </div>
+        <section class="book-note">
+          <a href="{{essayUrl}}">
+            <div>
+              <p>{{essay}} · {{year}}</p>
+              <h2 lang="es">{{title}} <span aria-hidden="true">→</span></h2>
+            </div>
+            <img src="/jorpago2/assets/media/generated/paradoja-profesor-universitario.jpg" width="1484" height="1060" loading="lazy" decoding="async" alt="">
+          </a>
+        </section>
       </template>
       <template data-layout="research">
         <section id="topics" aria-label="{{areas}}">
           {{topics}}
         </section>
+        <div class="advice-link">
+          <a href="{{adviceUrl}}">{{investigar}} <span aria-hidden="true">→</span></a>
+          <p>{{adviceIntro}}</p>
+        </div>
         <section id="publications" aria-labelledby="publications-title">
           <div class="heading">
             <h2 id="publications-title">{{publications}}</h2>
@@ -192,11 +230,56 @@
             <ul>{{masters}}</ul>
           </details>
         </section>
+        <div class="advice-link">
+          <a href="{{adviceUrl}}">{{investigar}} <span aria-hidden="true">→</span></a>
+          <p>{{adviceIntro}}</p>
+        </div>
+      </template>
+      <template data-layout="investigar">
+        <section id="empezar">
+          <h2>{{startTitle}}</h2>
+          <div class="reading">
+            <p>{{startA}}</p>
+            <p class="question">{{startB}}</p>
+            <p>{{startC}}</p>
+            <p>{{invitation}}</p>
+            <p class="source">{{reading}} · Claude Shannon, {{startingPoint}}</p>
+            <nav aria-label="{{first}}">
+              <a href="{{teachingUrl}}#student-projects-title">{{projectsLink}} <span aria-hidden="true">→</span></a>
+              <a href="{{contactUrl}}">{{contact}} <span aria-hidden="true">→</span></a>
+            </nav>
+          </div>
+        </section>
+        <section id="doctorado">
+          <h2>{{phdTitle}}</h2>
+          <div class="reading">
+            <p>{{phdIntro}}</p>
+            {{questions}}
+            <p class="source">{{phdNote}}</p>
+          </div>
+        </section>
+        <section id="carrera">
+          <h2>{{careerTitle}}</h2>
+          <div class="reading">
+            <p>{{careerIntro}}</p>
+            <ol>{{choices}}</ol>
+            <p class="source">{{examples}}</p>
+            {{furtherReading}}
+            <nav aria-label="{{career}}">
+              <a href="{{researchUrl}}">{{moreResearch}} <span aria-hidden="true">→</span></a>
+              <a href="{{contactUrl}}">{{contact}} <span aria-hidden="true">→</span></a>
+            </nav>
+          </div>
+        </section>
       </template>
     </main>
     <footer>
       <nav aria-label="{{primaryNavigation}}">
         <div class="siblings">
+          <template data-layout="investigar">
+            <a href="{{teachingUrl}}"><span aria-hidden="true">←</span> {{teaching}}</a>
+            <a href="{{researchUrl}}">{{research}} <span aria-hidden="true">→</span></a>
+          </template>
           <template data-layout="software">
             <a href="{{teachingUrl}}"><span aria-hidden="true">←</span> {{teaching}}</a>
             <a href="{{researchUrl}}">{{research}} <span aria-hidden="true">→</span></a>
