@@ -53,6 +53,10 @@ test("the optional UV rehearsal preserves permalinks, translations, section targ
     const pages = await json(`content/pages/${locale.code}/pages.json`);
     const url = (slug) => prefix + [locale.path, slug].filter(Boolean).map((part) => part + "/").join("");
     const byId = (id) => url(pages.find((page) => page.id === id).slug);
+    // The UV head is rebuilt from the preview. Keep the inline rules and listener intact.
+    const head = documents.get(byId("home")).split("</head>")[0];
+    assert.match(head, /<style[^>]*>\s*@view-transition\b[^<]*<\/style>/);
+    assert.match(head, /<script>[^<]*pagereveal[^<]*skipTransition\(\)[^<]*<\/script>/);
     for (const page of pages) {
       const address = url(page.slug);
       const html = documents.get(address);

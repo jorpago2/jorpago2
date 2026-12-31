@@ -1,0 +1,21 @@
+<style media="screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) and (scripting: enabled)">
+      @view-transition { navigation: auto }
+    </style>
+    <script>
+      // Suppress long entrance animations before the illustrations first render.
+      if (window.navigation?.activation?.from || document.referrer.startsWith(location.origin + "/")) {
+        document.documentElement.classList.add("internal");
+      }
+      window.addEventListener("pagereveal", ({ viewTransition }) => {
+        if (!viewTransition) return;
+        // Let the browser restore the reading position or jump directly to a section.
+        if (location.hash || scrollY || window.navigation?.activation?.navigationType === "traverse") {
+          // A deliberate skip rejects ready, even though navigation succeeds.
+          viewTransition.ready.catch(error => {
+            if (error.name !== "AbortError") throw error;
+          });
+          viewTransition.skipTransition();
+        }
+      });
+    </script>
+    <link rel="stylesheet" href="/jorpago2/maqueta/firma-base.css?v=3">

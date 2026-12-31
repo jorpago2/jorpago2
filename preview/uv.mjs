@@ -56,7 +56,7 @@ export async function prepareFirma(entries, bundles, root, route, basePath) {
       return `${attr}="${target}${suffix}"`;
     });
     const body = resolved.indexOf("<body");
-    const styles = resolved.slice(0, body).match(/<(?:link|script|meta name="theme-color")[^>]*>(?:<\/script>)?/g);
+    const styles = resolved.slice(0, body).match(/<(?:link|meta name="theme-color")[^>]*>|<(script|style)\b[^>]*>[\s\S]*?<\/\1>/g);
     if (body < 0 || !styles?.length || page.firma) throw new Error(`Invalid Firma layout for ${url}`);
     if (page.id === "research-notes") {
       styles.push(`<script defer src="${prefix}assets/firma/sections.js"></script>`);

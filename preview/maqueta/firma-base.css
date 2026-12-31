@@ -70,8 +70,34 @@ header {
 }
 .languages a:not([aria-current]):hover { text-decoration: underline; text-underline-offset: .22em }
 
-/* Trace the destination once, without moving the text or changing keyboard focus. */
+.internal .enter i, .internal .enter i::after, .internal .leaves g { animation: none }
+
+/* Let the old ink fade into the paper just ahead of the new page. */
 @media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  ::view-transition-group(root) {
+    background: var(--paper);
+    animation-duration: .26s;
+  }
+  ::view-transition-old(root), ::view-transition-new(root) {
+    mask-size: 300% 100%;
+    mask-repeat: no-repeat;
+    mix-blend-mode: normal;
+    animation-name: expose;
+    animation-timing-function: cubic-bezier(.36, 0, .35, 1);
+    animation-fill-mode: both;
+  }
+  ::view-transition-old(root) { mask-image: linear-gradient(90deg, transparent 50%, black 65%) }
+  ::view-transition-new(root) { mask-image: linear-gradient(90deg, black 35%, transparent 50%) }
+  @keyframes expose { from { mask-position: 100% 0 } to { mask-position: 0 0 } }
+
+  /* Only the narrow layouts share the same position for the language switcher. */
+  @media (width < 48rem) {
+    .languages { view-transition-name: languages }
+    ::view-transition-group(languages), ::view-transition-old(languages) { animation: none }
+    ::view-transition-new(languages) { animation: none; opacity: 0 }
+  }
+
+  /* Trace the destination once, without moving the text or changing keyboard focus. */
   :is(section, h2):target { position: relative }
   :is(section, h2):target::before,
   .weekly-review:target > .weekly-review-category::before {

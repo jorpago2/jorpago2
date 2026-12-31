@@ -847,6 +847,7 @@ async function buildSitePreview(bundles, { publications, teaching, weeklyResearc
   const sizeFigures = previewFigureLayout(weeklyResearch.articles,
     JSON.parse(await readFile("preview/blog-figure-sizes.json", "utf8")));
   const blogTemplate = await readFile("preview/blog.html", "utf8");
+  const pageMotion = (await readFile("preview/navigation.html", "utf8")).trim();
   const academic = await readFile("preview/academic.html", "utf8");
   if (!draft) await cp(path.resolve("preview/maqueta"), root, { recursive: true });
 
@@ -972,6 +973,7 @@ async function buildSitePreview(bundles, { publications, teaching, weeklyResearc
       const home = (language) => previewUrl(layout.path, language);
       const fields = {
         ...values,
+        pageMotion,
         back: guide[code].back,
         ...(layout.path.startsWith(signaturePath) ? signatureLinks : {}),
         ...(layout.name === "research" ? previewResearch(research, code, bibliography) : {}),
