@@ -2,7 +2,8 @@
   font-family: Newsreader;
   font-weight: 200 800;
   font-display: swap;
-  src: url("fonts/newsreader/newsreader-latin-wght-normal.woff2") format("woff2");
+  font-variation-settings: "opsz" 16;
+  src: url("fonts/newsreader/newsreader-latin-standard-normal.woff2") format("woff2");
 }
 @font-face {
   font-family: "Public Sans";
@@ -14,6 +15,8 @@
 :root {
   --ink: #131415;
   --paper: #fbfbfa;
+  --serif: Newsreader, "Times New Roman", serif;
+  --spectrum: linear-gradient(90deg, #363074, #2565b7 35%, #79d5ee 55%, #ffe8ad 72%, #ee542d);
   --gutter: 5.4vw;
   --edge: clamp(.65rem, 2svh, 1.5rem);
   --ease: cubic-bezier(.22, .7, .25, 1);
@@ -26,6 +29,12 @@
 
 * { box-sizing: border-box }
 body, figure, h1, p { margin: 0 }
+/* Use the same optical cut for the name and the section titles on every screen. */
+h1 {
+  font: 375 1em/1.04 var(--serif);
+  font-variation-settings: "opsz" 60;
+  letter-spacing: -.016em;
+}
 a { color: inherit; text-decoration: none }
 a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px }
 nav { display: flex; flex-wrap: wrap; align-items: center }
@@ -60,3 +69,25 @@ header {
   background: currentColor;
 }
 .languages a:not([aria-current]):hover { text-decoration: underline; text-underline-offset: .22em }
+
+/* Trace the destination once, without moving the text or changing keyboard focus. */
+@media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  :is(section, h2):target { position: relative }
+  :is(section, h2):target::before,
+  .weekly-review:target > .weekly-review-category::before {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    inset-inline: 0;
+    top: -1px;
+    height: 2px;
+    background: var(--spectrum);
+    animation: trace 1.15s var(--ease) both;
+  }
+  :is(#publications, #books, #theses, h2):target::before { top: -.6rem }
+  @keyframes trace {
+    from { clip-path: inset(0 100% 0 0) }
+    50% { clip-path: inset(0); opacity: 1 }
+    to { clip-path: inset(0 0 0 100%); opacity: 0 }
+  }
+}

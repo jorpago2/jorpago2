@@ -12,8 +12,7 @@ header span { font-size: clamp(.82rem, 4.25cqi, 1.08rem); letter-spacing: -.02em
 
 .profile { padding-block: 4.5svh 3svh }
 h1 {
-  font: 375 12.65cqi/1.04 Newsreader, "Times New Roman", serif;
-  letter-spacing: -.043em;
+  font-size: 11.5cqi;
   margin-bottom: .3em;
 }
 h1 a { display: flex; align-items: center; justify-content: space-between }

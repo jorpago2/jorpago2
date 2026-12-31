@@ -11,8 +11,7 @@ main {
 h1 {
   margin-block: .27em .21em;
   font-size: min(13.45cqi, 5.85rem);
-  line-height: .99;
-  letter-spacing: -.05em;
+  line-height: 1.02;
   text-wrap: balance;
 }
 p { font-size: clamp(1.04rem, 1.31vw, 1.28rem); text-wrap: pretty }

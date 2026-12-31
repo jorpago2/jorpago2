@@ -10,14 +10,14 @@ body {
 header, footer { font-size: 1rem; font-weight: 525 }
 header > a { display: flex; gap: .45em; align-items: center; min-height: 2.75rem }
 nav, .actions { column-gap: 1.4em }
-h1, h2 {
-  font: 380 1em/1.05 Newsreader, "Times New Roman", serif;
-  letter-spacing: -.04em;
-  text-wrap: balance;
-  margin: 0;
-}
+h1, h2 { text-wrap: balance; margin: 0 }
 h1 { font-size: clamp(2.15rem, 10.1vw, 5.4rem); margin-block: .22em }
-h2 { font-size: clamp(2rem, 6vw, 3.25rem); margin-bottom: .65em }
+h2 {
+  font: 380 clamp(2rem, 6vw, 3.25rem)/1.05 var(--serif);
+  font-variation-settings: "opsz" 32;
+  letter-spacing: -.028em;
+  margin-bottom: .65em;
+}
 h3 { font-weight: 590; font-size: 1.16em; margin: 1.6em 0 .85em; letter-spacing: -.026em }
 strong { font-weight: 550 }
 .identity { margin-top: var(--gap) }

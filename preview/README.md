@@ -2,6 +2,8 @@
 
 La maqueta se genera con `SITE_PREVIEW=true` en GitHub Pages. La portada en castellano está en [maqueta/firma/](https://jorpago2.github.io/jorpago2/maqueta/firma/). Las versiones en inglés y valenciano terminan en `en/` y `va/`.
 
+Firma usa [Newsreader de Production Type](https://productiontype.com/font/newsreader) con los ejes de peso y tamaño óptico. El archivo local `newsreader-latin-standard-normal.woff2` procede de [Fontsource 6.0.3](https://www.npmjs.com/package/@fontsource-variable/newsreader/v/6.0.3) y conserva la [licencia OFL](maqueta/fonts/newsreader/LICENSE). Las propuestas anteriores usan la variante de solo peso.
+
 ## Dónde se edita cada sección
 
 - `investigar.json` contiene el ejemplo, las respuestas abreviadas sobre el doctorado y las cinco preguntas sobre la carrera investigadora. Los enunciados de las preguntas frecuentes y los enlaces proceden de las guías en `content/pages`.

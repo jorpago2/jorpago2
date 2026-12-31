@@ -2,7 +2,6 @@
   --side: 30%;
   --small: clamp(.88rem, 1.06vw, 1.04rem);
   --heading: clamp(2.1rem, 3.65vw, 3.95rem);
-  --spectrum: linear-gradient(90deg, #363074, #2565b7 35%, #79d5ee 55%, #ffe8ad 72%, #ee542d);
 }
 h1, h2, h3 { text-wrap: balance }
 h2, h3 { font-size: var(--heading) }
@@ -46,8 +45,7 @@ a:hover { text-decoration-color: currentColor }
 .nameplate { container-type: inline-size }
 .nameplate h1 {
   font-size: min(13.9cqi, 7.6rem);
-  line-height: .96;
-  letter-spacing: -.059em;
+  line-height: 1.02;
 }
 .nameplate p {
   max-width: 43ch;
@@ -125,8 +123,8 @@ a:hover { text-decoration-color: currentColor }
 .weekly-issue-title {
   margin-block: .55em .42em;
   font-size: clamp(2.35rem, 6.2vw, 5.85rem);
-  line-height: 1;
-  letter-spacing: -.053em;
+  font-variation-settings: "opsz" 42;
+  line-height: 1.02;
 }
 .weekly-copy > p:has(em) { font-size: var(--small); color: var(--muted); margin-bottom: .8rem }
 .weekly-lead {
@@ -146,10 +144,21 @@ a:hover { text-decoration-color: currentColor }
   padding-block: var(--space);
 }
 .weekly-review-category {
+  position: relative;
+  width: fit-content;
   color: var(--ink);
   font-size: clamp(.96rem, 1.35vw, 1.18rem);
   font-weight: 550;
   margin-bottom: .9rem;
+}
+.weekly-review:target > .weekly-review-category::before { top: calc(100% + .14em) }
+/* Keep the focus indicator at the start of a multi-screen review. */
+.weekly-review:focus-visible { outline: none }
+.weekly-review:focus-visible > .weekly-review-category::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 -.65rem;
+  border-left: 3px solid currentColor;
 }
 .weekly-review-title, .notes-mention h2 { margin-bottom: .5em }
 .review-copy > p, .notes-mention li {

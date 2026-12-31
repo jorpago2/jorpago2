@@ -2,16 +2,16 @@
   --line: #c5c6c7;
   --muted: #51555a;
   --link-ink: #183558;
-  --serif: Newsreader, "Times New Roman", serif;
   --space: clamp(2.2rem, 4.65vw, 4.7rem);
   --column: 39%;
   --gap: clamp(1.25rem, 4vw, 5rem);
 }
 body { overflow-wrap: anywhere }
 h2, h3, ul { margin: 0 }
-h1, h2, h3 {
+h2, h3 {
   font: 375 1em/1.04 var(--serif);
-  letter-spacing: -.043em;
+  font-variation-settings: "opsz" 32;
+  letter-spacing: -.028em;
 }
 p { line-height: 1.48; letter-spacing: -.022em }
 nav { column-gap: clamp(1rem, 6vw, 3rem) }
