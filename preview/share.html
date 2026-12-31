@@ -1,0 +1,69 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Firma</title>
+<link rel="stylesheet" href="maqueta/firma-base.css">
+<link rel="stylesheet" href="maqueta/optics.css">
+<style>
+  /* A fixed-size version of Firma. Only the build opens this document. */
+  main { height: 630px; overflow: hidden }
+  main.frosted::after { background-size: auto, 135% auto; background-position: left 42% }
+  main > figure {
+    position: absolute;
+    inset: 0 0 0 51%;
+    mask-image: linear-gradient(90deg, transparent, black 35%);
+  }
+  .research figure { --anchor: .56; --top: 30% }
+  .resources figure { --anchor: 1 }
+  .cv figure { left: 57%; --anchor: 0 }
+  .teaching figure { --anchor: 1; --top: 44% }
+  .teaching figure img { width: 162%; height: 162%; left: -62%; top: -27% }
+  .teaching .glass { --photo-width: calc(1.62 * max(100cqw, 100cqh * var(--photo-ratio))) }
+  .contact figure { left: 52%; mask-image: none }
+  .contact figure img { object-fit: contain }
+  :is(.contact, .essay, .software) figure img { object-position: center; filter: none }
+  :is(.contact, .essay, .software) .glass { display: none }
+  .essay figure { inset: 0 -10% 0 48%; mask-image: linear-gradient(90deg, transparent 7%, black 30%) }
+  .copy {
+    position: absolute;
+    inset: 54px 0 54px 64px;
+    width: 620px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+    grid-template-rows: 80px 1fr 80px;
+    font-size: 34px;
+    line-height: 1.16;
+  }
+  .mark { width: 350px; mix-blend-mode: multiply }
+  h1 { font-size: 124px; line-height: 1; text-wrap: balance; letter-spacing: -.035em }
+  .firma .copy { width: 690px }
+  .firma h1 { font-size: 88px }
+  .firma p { max-width: 535px; text-wrap: balance }
+  .essay .copy { width: 556px }
+  .essay h1 { font-size: 96px }
+  .blog .copy, .edition .copy { width: 755px }
+  .edition .copy { font-size: 31px }
+  :is(.edition, .blog) h1 { font-size: 92px }
+  :is(.edition, .blog, .contact, .software) main.frosted::after { opacity: .46 }
+  .leaves {
+    width: 546px;
+    position: absolute;
+    left: 746px;
+    bottom: 56px;
+    transform-origin: left bottom;
+    transform: rotate(-33deg);
+  }
+</style>
+<main class="frosted">
+  <figure>
+    <img alt="">
+    <div class="glass"></div>
+  </figure>
+  <div id="fan"></div>
+  <div class="copy">
+    <div><img class="mark" src="maqueta/uv-1-linia.jpg" alt="Universitat de València"><span></span></div>
+    <h1></h1>
+    <p></p>
+  </div>
+</main>
+<script src="maqueta/prisma.js"></script>

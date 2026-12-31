@@ -15,6 +15,14 @@ La cabecera de la portada usa el [logotipo en una línea sin xano](https://www.u
 - [Pagefind](https://pagefind.app/docs/node-api/) genera el índice al compilar la maqueta. Cada resultado enlaza a una reseña de su idioma, incluida la última semana. El buscador descarga el índice al escribir y las consultas se resuelven en el navegador. El archivo por meses sigue disponible sin JavaScript.
 - La maqueta reserva el espacio de las figuras con las dimensiones de la imagen que se muestra. `blog-figure-sizes.json` recoge las medidas que faltaban en el archivo histórico. Las nuevas figuras sin medidas se muestran completas en un espacio de proporción 4:3. La publicación semanal no requiere actualizar este archivo ni consultar las editoriales durante la compilación.
 
+## Iconos e imágenes al compartir
+
+Cada página de Firma en GitHub Pages incluye la dirección pública de su propia imagen `social.jpg` de 1200 × 630 píxeles. La compilación con `SITE_PREVIEW=true` usa Playwright y la plantilla `share.html` para generarlas con las fuentes y los recursos locales. El icono vectorial `maqueta/firma.svg` también se exporta en PNG a 32 y 180 píxeles.
+
+Las imágenes de las ediciones del blog toman el título y la fecha de cada traducción. No hay que preparar archivos adicionales al publicar una semana. Las imágenes se generan en `publish/` y no se guardan en Git.
+
+Para compilar la maqueta en un equipo sin un navegador compatible, se puede instalar Chromium con `pnpm exec playwright install chromium`. La compilación habitual de la UV y el ensayo local de sus direcciones siguen funcionando sin navegador.
+
 ## Ensayo local de las direcciones de la UV
 
 ```sh

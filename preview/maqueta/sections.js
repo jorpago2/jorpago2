@@ -1,3 +1,7 @@
+function languageTarget(id) {
+  for (const link of document.querySelectorAll(".languages a")) link.hash = id;
+}
+
 // Follow a deep link into a closed section, including when switching languages.
 function followFragment() {
   const section = document.getElementById(location.hash.slice(1));
@@ -18,13 +22,26 @@ function followFragment() {
   }
   const panel = section?.closest("details");
   if (panel) panel.open = true;
-  for (const link of document.querySelectorAll(".languages a")) {
-    link.hash = section?.id ?? "";
-  }
+  languageTarget(section?.id ?? "");
 }
 
 followFragment();
 window.addEventListener("hashchange", followFragment);
+
+// A reader can also reach the review by scrolling. Remember it on the language
+// links when they return to the header, without adding entries to their history.
+const reviews = Array.from(document.querySelectorAll(".weekly-review[id]"));
+if (reviews.length) {
+  document.addEventListener("scrollend", () => {
+    if (!scrollY) return;
+    const line = innerHeight / 3;
+    const current = reviews.find((review) => {
+      const { top, bottom } = review.getBoundingClientRect();
+      return top <= line && bottom > line;
+    });
+    if (current) languageTarget(current.id);
+  });
+}
 
 // Two links can point to the book. Only the full title should travel, including
 // when the reader taps the cover or activates the link with the keyboard.

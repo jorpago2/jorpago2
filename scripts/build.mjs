@@ -545,6 +545,15 @@ async function loadLocaleBundles() {
   );
 }
 
+// Keep dimensions, chemical formulas and names together without changing the source citation.
+function paperTitle(title) {
+  return title.replace(/\d+(?: × \d+)+|\S*<sub>\d+<\/sub>\S*|\p{L}+‐\p{L}+/gu, '<span>$&</span>');
+}
+
+function paperAuthors(authors) {
+  return authors.split(", ").map((name) => name.replace(/^(and )?(.+)$/, "$1<span>$2</span>")).join(", ");
+}
+
 // Read the same citations as the UV site, retaining author emphasis and chemical subscripts.
 function previewBibliography(publications) {
   const papers = new Map();
@@ -556,8 +565,8 @@ function previewBibliography(publications) {
       const url = `https://doi.org/${doi}`;
       papers.set(doi, { url, title, journal, year });
       return `<li lang="en">
-        <a class="paper" href="${url}">${title}</a>
-        <p class="authors">${authors}</p>
+        <a class="paper" href="${url}">${paperTitle(title)}</a>
+        <p class="authors">${paperAuthors(authors)}</p>
         <p><cite>${journal}</cite>${details}.</p>
       </li>`;
     });
@@ -830,6 +839,33 @@ function previewResources({ tools, groups }, code, labels) {
   };
 }
 
+function previewMetadata({ url, code, name, title, description }) {
+  const image = url + "social.jpg";
+  const label = escapeHtml(title + (name === "firma" ? " | Universitat de València" : " | Jorge Parra Gómez"));
+  const summary = escapeHtml(conciseDescription(description));
+  const locale = { es: "es_ES", en: "en_GB", ca: "ca_ES" }[code];
+  return `<link rel="icon" href="${SITE_BASE_PATH}/maqueta/firma-32.png" sizes="32x32" type="image/png">
+    <link rel="icon" href="${SITE_BASE_PATH}/maqueta/firma.svg" sizes="any" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="${SITE_BASE_PATH}/maqueta/firma-180.png" sizes="180x180">
+    <meta name="description" content="${summary}">
+    <meta property="og:type" content="${name === "edition" ? "article" : "website"}">
+    <meta property="og:locale" content="${locale}">
+    <meta property="og:site_name" content="Jorge Parra Gómez">
+    <meta property="og:title" content="${label}">
+    <meta property="og:description" content="${summary}">
+    <meta property="og:url" content="${url}">
+    <meta property="og:image" content="${image}">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="${label}">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="${label}">
+    <meta name="twitter:description" content="${summary}">
+    <meta name="twitter:image" content="${image}">
+    <meta name="twitter:image:alt" content="${label}">`;
+}
+
 async function buildSitePreview(bundles, { publications, teaching, weeklyResearch, resources }, draft) {
   const root = path.join(OUTPUT_ROOT, "maqueta");
   const profile = await readFile(path.resolve("preview/profile.html"), "utf8");
@@ -849,6 +885,8 @@ async function buildSitePreview(bundles, { publications, teaching, weeklyResearc
   const blogTemplate = await readFile("preview/blog.html", "utf8");
   const { blogReviews, buildBlogIndex } = await import("../preview/blog-search.mjs");
   const searchReviews = [];
+  const cards = [];
+  const descriptions = JSON.parse(await readFile("preview/uv-descriptions.json", "utf8"));
   const pageMotion = (await readFile("preview/navigation.html", "utf8")).trim();
   const academic = await readFile("preview/academic.html", "utf8");
   if (!draft) await cp(path.resolve("preview/maqueta"), root, { recursive: true });
@@ -1027,10 +1065,29 @@ async function buildSitePreview(bundles, { publications, teaching, weeklyResearc
       }
       const folder = path.join(root, layout.path, folders[code]);
       await mkdir(folder, { recursive: true });
-      await writeFile(path.join(folder, "index.html"), html);
+      let output = html;
+      if (layout.path.startsWith(signaturePath)) {
+        const name = layout.name;
+        const id = layout.postId ?? ({ firma: "home", biography: "about-me", investigar: "new-students" }[name] ?? name);
+        const source = pagesById.get(id);
+        const card = {
+          folder, code, name, url: "https://jorpago2.github.io" + home(code),
+          title: name === "firma" ? "Jorge Parra Gómez" : layout.postId ? source.title : fields.pageTitle,
+          description: name === "blog" ? values.credit : descriptions[code][id] ?? source.description,
+          blog: values.blog,
+          date: layout.postId ? dates.format(new Date(source.weekStart)) : "",
+        };
+        cards.push(card);
+        output = html.replace("</title>", () => "</title>\n    " + previewMetadata(card));
+      }
+      await writeFile(path.join(folder, "index.html"), output);
     }
   }
   await buildBlogIndex(searchReviews, draft ? path.join(OUTPUT_ROOT, "assets", "firma") : root);
+  if (!draft) {
+    const { renderShareImages } = await import("../preview/share.mjs");
+    await renderShareImages(root, cards);
+  }
 }
 
 async function main() {

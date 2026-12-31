@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <defs>
+    <linearGradient id="glass">
+      <stop stop-color="#777e86"/>
+      <stop offset=".18" stop-color="#3b4149"/>
+      <stop offset="1" stop-color="#131415"/>
+    </linearGradient>
+    <linearGradient id="light" x1="0" x2="0" y1="0" y2="1">
+      <stop stop-color="#2565b7"/>
+      <stop offset=".3" stop-color="#79d5ee"/>
+      <stop offset=".5" stop-color="#fbfbfa"/>
+      <stop offset=".72" stop-color="#ffbf52"/>
+      <stop offset="1" stop-color="#ee542d"/>
+    </linearGradient>
+    <clipPath id="frame"><rect width="32" height="32" rx="4"/></clipPath>
+  </defs>
+  <g clip-path="url(#frame)">
+    <path fill="#131415" d="M0 0h32v32H0z"/>
+    <path fill="url(#glass)" d="M6 0h7v32H6z"/>
+    <path fill="url(#glass)" d="M13 0h7v32h-7z"/>
+    <path fill="url(#glass)" d="M20 0h7v32h-7z"/>
+    <path stroke="#fbfbfa" stroke-width="2.5" d="M-1 22 7 19"/>
+    <path fill="url(#light)" transform="rotate(-20 6 19)" d="M6 17 36 13v12L6 21z"/>
+  </g>
+</svg>

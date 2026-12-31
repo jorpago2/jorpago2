@@ -814,6 +814,33 @@ async function readAcademicPreview(section, locale, folder) {
 
 const firmaLocales = [["es", ""], ["ca", "va/"], ["en", "en/"]];
 
+test("Firma gives every localized page and weekly edition its own share image and prism icons", async () => {
+  if (!IS_PREVIEW) return;
+  const root = path.join(OUTPUT_ROOT, "maqueta");
+  for (const size of [32, 180]) {
+    const png = await readFile(path.join(root, `firma-${size}.png`));
+    assert.equal(png.toString("ascii", 1, 4), "PNG");
+    assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [size, size]);
+  }
+  const files = await readdir(path.join(root, "firma"), { recursive: true });
+  for (const file of files.filter((entry) => path.basename(entry) === "index.html")) {
+    const html = await readFile(path.join(root, "firma", file), "utf8");
+    const suffix = file.split(path.sep).join("/").slice(0, -"index.html".length);
+    const url = "https://jorpago2.github.io/jorpago2/maqueta/firma/" + suffix;
+    assert.match(html, /rel="icon" href="\/jorpago2\/maqueta\/firma\.svg"/);
+    assert.match(html, /rel="apple-touch-icon" href="\/jorpago2\/maqueta\/firma-180.png"/);
+    assert.ok(html.includes(`property="og:url" content="${url}"`), file);
+    assert.ok(html.includes(`property="og:image" content="${url}social.jpg"`), file);
+    assert.ok(html.includes(`name="twitter:image" content="${url}social.jpg"`), file);
+    assert.match(html, /property="og:description" content="[^"]+"/);
+    assert.doesNotMatch(html, /content="undefined/);
+    const jpeg = await readFile(path.join(root, "firma", path.dirname(file), "social.jpg"));
+    const frame = jpeg.indexOf(Buffer.from([0xff, 0xc0]));
+    assert.ok(frame > 0, file);
+    assert.deepEqual([jpeg.readUInt16BE(frame + 7), jpeg.readUInt16BE(frame + 5)], [1200, 630], file);
+  }
+});
+
 test("Firma only carries a section headline to a matching title in the same language", async () => {
   if (!IS_PREVIEW) return;
   for (const [locale, folder] of firmaLocales) {
@@ -980,6 +1007,8 @@ test("Firma mirrors the weekly editions without changing their text, references 
       assert.equal(edition.match(/<h1\b/g)?.length, 1);
       assert.equal(edition.match(/class="review-copy"/g)?.length, 3);
       assert.equal(edition.match(/href="#review-/g)?.length, 3);
+      assert.match(edition, /<script defer src="\/jorpago2\/maqueta\/sections\.js/);
+      assert.match(edition, /property="og:type" content="article"/);
       assert.equal(edition.match(/class="note-meta mention-reference"/g)?.length, 2);
       assert.deepEqual(links(edition), links(source));
       checkFigureSpace(edition, 3);
@@ -1042,6 +1071,9 @@ test("Firma links each research topic to a paper and retains the complete journa
     assert.deepEqual(dois(archive), expected);
     assert.deepEqual(dois(archive.split("<details>")[0]), bibliography[0].entries.flatMap(dois));
     assert.match(archive, /<strong>J\. Parra<\/strong>/);
+    assert.match(archive, /<span>4 × 4<\/span>/);
+    assert.match(archive, /<span>Sb<sub>2<\/sub>Se<sub>3<\/sub><\/span>/);
+    assert.match(archive, /<span>P\. Sanchis<\/span>/);
     assert.match(archive, /VO<sub>2<\/sub>/);
   }
 });

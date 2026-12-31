@@ -33,7 +33,14 @@ cite { font-style: normal; font-weight: 550 }
 .year h3 { font-size: clamp(2.1rem, 4vw, 3.8rem); margin-bottom: .58em }
 .year ul { list-style: none; padding: 0; max-width: 57rem }
 .year li + li { margin-top: clamp(1.8rem, 3.6vw, 3.6rem) }
-.paper { font-size: clamp(1.18rem, 1.65vw, 1.6rem); font-weight: 520; line-height: 1.26 }
+.paper {
+  display: block;
+  font-size: clamp(1.18rem, 1.65vw, 1.6rem);
+  font-weight: 520;
+  line-height: 1.26;
+  text-wrap: balance;
+}
+.paper span, .authors span { font: inherit; white-space: nowrap }
 .year p {
   color: var(--muted);
   font-size: clamp(.94rem, 1.1vw, 1.08rem);
@@ -41,8 +48,8 @@ cite { font-style: normal; font-weight: 550 }
   letter-spacing: -.014em;
   margin-top: .32rem;
 }
-.year .authors { margin-top: .6rem }
-.authors strong { color: var(--ink); font-weight: 620; white-space: nowrap }
+.year .authors { margin-top: .6rem; text-wrap: pretty }
+.authors strong { color: var(--ink); font-weight: 620 }
 
 @media (min-width: 52rem) {
   article, .year {
