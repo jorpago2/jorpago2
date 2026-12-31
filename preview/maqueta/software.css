@@ -1,3 +1,4 @@
+.opening::after { opacity: .3 }
 .field {
   width: 100%;
   height: clamp(13rem, 67vw, 25rem);

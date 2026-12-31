@@ -1,5 +1,5 @@
+.opening { --photo: url("/jorpago2/assets/media/2025/08/1750954398478.jpg") }
 .opening figure {
-  --photo: url("/jorpago2/assets/media/2025/08/1750954398478.jpg");
   --photo-ratio: 725 / 508;
   --anchor: .45;
   --top: 48%;

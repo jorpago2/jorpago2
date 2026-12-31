@@ -70,6 +70,35 @@ header {
 }
 .languages a:not([aria-current]):hover { text-decoration: underline; text-underline-offset: .22em }
 
+/* Reuse the opening image. Text-only pages borrow the colours of the spectrum
+   without downloading a photograph. The other pseudo-element tracks reading progress. */
+@media screen and (forced-colors: none) {
+  .frosted { isolation: isolate }
+  .frosted:not(body) { position: relative }
+  .frosted::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      linear-gradient(120deg, #ffffffad, #f3f9ffcc 28%, #ffffffea 38%, #f0f9ff9e 48%, #ffffffde 78%, #f3f9ffa8),
+      var(--photo, var(--spectrum)) 42% center / cover no-repeat;
+    filter: blur(clamp(12px, 3.25vw, 42px)) saturate(150%);
+    clip-path: inset(0);
+  }
+  /* The wash ends near the title, even on a very long article or CV. */
+  body.frosted::after {
+    bottom: auto;
+    height: clamp(18rem, 36vw, 30rem);
+    opacity: .32;
+    mask-image: linear-gradient(black 12%, transparent);
+  }
+}
+@media (forced-colors: active) {
+  .glass { display: none }
+}
+
 .internal .enter i, .internal .enter i::after, .internal .leaves g { animation: none }
 
 /* Leave the surrounding text visible when opening a link to a headline. */

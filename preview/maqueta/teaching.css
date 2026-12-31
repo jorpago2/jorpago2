@@ -1,5 +1,5 @@
+.opening { --photo: url("/jorpago2/assets/media/2025/08/PhD-Defense.jpg") }
 figure {
-  --photo: url("/jorpago2/assets/media/2025/08/PhD-Defense.jpg");
   --photo-ratio: 2048 / 1151;
   --anchor: 1;
   --top: 44%;

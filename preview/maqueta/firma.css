@@ -1,31 +1,11 @@
 main {
   --photo: url("/jorpago2/assets/media/2025/08/Imagen1.jpg");
-  position: relative;
-  isolation: isolate;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto minmax(13rem, 1fr) auto auto;
   min-height: 100svh;
 }
-/* Frost a second crop of the lab behind the type. The sharp portrait keeps
-   its own framing and is the only area that responds to the pointer. */
-main::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    linear-gradient(120deg, #ffffffad, #f3f9ffcc 28%, #ffffffea 38%, #f0f9ff9e 48%, #ffffffde 78%, #f3f9ffa8),
-    var(--photo) 42% center / cover no-repeat;
-  filter: blur(clamp(12px, 3.25vw, 42px)) saturate(150%);
-  clip-path: inset(0);
-}
 figure { box-shadow: 0 -1px #fffe, 0 1px #fffe, 0 4px 12px -10px #1120344a }
-@media (forced-colors: active) {
-  main::before { content: none }
-  .glass { display: none }
-}
 
 header, .profile, .paths {
   container-type: inline-size;
@@ -88,7 +68,7 @@ p a:is(:hover, :focus-visible) { text-decoration-color: currentColor }
   :root { --gutter: 4vw; --edge: clamp(1rem, 4svh, 3.8rem) }
   main { grid-template-columns: 43.5% minmax(0, 1fr); grid-template-rows: auto 1fr auto }
   /* On wide screens only the instruments should show behind the name. */
-  main::before { background-size: auto, 138% auto; background-position: left 41% }
+  main.frosted::after { background-size: auto, 138% auto; background-position: left 41% }
   header { padding-block: var(--edge) 0 }
   figure {
     box-shadow: none;

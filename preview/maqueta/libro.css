@@ -1,3 +1,8 @@
+body.frosted::after {
+  --photo: url("/jorpago2/assets/media/generated/paradoja-profesor-universitario.jpg");
+  height: clamp(28rem, 50vw, 40rem);
+  opacity: .78;
+}
 main {
   width: min(100% - var(--gutter) * 2, 85rem);
   margin: var(--space) auto;

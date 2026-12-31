@@ -36,6 +36,7 @@ figcaption { margin-top: .8rem }
 a:hover { text-decoration-color: currentColor }
 
 /* Front page */
+.blog.frosted::after { height: clamp(21rem, 33vw, 30rem) }
 .masthead {
   width: min(100% - var(--gutter) * 2, 94rem);
   margin: var(--space) auto 0;
