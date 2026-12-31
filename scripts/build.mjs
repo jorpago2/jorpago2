@@ -547,6 +547,12 @@ async function main() {
   await cp(path.join(CONTENT_ROOT, "github-profile.jpg"), path.join(OUTPUT_ROOT, "assets", "github-profile.jpg"));
   await cp(socialImagePath, path.join(OUTPUT_ROOT, "assets", "og.png"));
 
+  if (IS_PREVIEW) {
+    await cp(path.resolve("preview", "maqueta"), path.join(OUTPUT_ROOT, "maqueta"), {
+      recursive: true,
+    });
+  }
+
   for (const bundle of localeBundles) {
     const blogMasthead = await readFile(path.join(bundle.localeRoot, "blog-masthead.html"), "utf8");
     const localeOutputRoot = bundle.locale.path

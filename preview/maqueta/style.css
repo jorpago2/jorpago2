@@ -1,0 +1,414 @@
+:root {
+  --paper: #fdfdfa;
+  --ink: #1d2522;
+  --accent: #225941;
+  --dim: #505e57;
+  --rule: #c5cec6;
+  --type: Cambria, "Charter", Georgia, serif;
+  --ui: "Segoe UI", "Helvetica Neue", sans-serif;
+  --pad: clamp(1.05rem, 5vw, 4rem);
+  --block: clamp(2rem, 4vw, 3.3rem);
+}
+* {
+  box-sizing: border-box;
+}
+body,
+h1,
+h2,
+figure,
+p {
+  margin: 0;
+}
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font: 1.13rem/1.53 var(--ui);
+}
+a {
+  color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-decoration-color: #81a28e;
+  text-underline-offset: 0.2em;
+}
+a:hover {
+  text-decoration-color: currentColor;
+  color: #102619;
+}
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid #1662ce;
+  outline-offset: 4px;
+}
+button {
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  font: inherit;
+}
+img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.skip {
+  position: absolute;
+  top: -8rem;
+  left: 1rem;
+}
+.skip:focus {
+  top: 1rem;
+  padding: 0.8rem;
+  background: white;
+}
+.page {
+  max-width: calc(65rem + 2 * var(--pad));
+  margin: auto;
+  padding-inline: var(--pad);
+}
+header,
+nav,
+.lang,
+.links,
+footer {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+header {
+  justify-content: space-between;
+  border-bottom: 1px solid var(--ink);
+  gap: 0.45rem 1.8rem;
+  padding: 1.1rem 0;
+  font-size: 1rem;
+}
+header a {
+  color: var(--ink);
+  text-decoration: none;
+  padding: 0.35rem 0;
+}
+header a:hover {
+  text-decoration: underline;
+}
+.brand {
+  font: 600 1.26rem/1.2 var(--type);
+  letter-spacing: -0.03em;
+}
+nav {
+  gap: 0.15rem clamp(1rem, 2.1vw, 1.8rem);
+}
+.lang {
+  gap: 1rem;
+  font: 600 0.88rem/1.5 var(--ui);
+}
+.lang [aria-current] {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+.intro,
+.lesson,
+.writing {
+  display: grid;
+  align-items: center;
+  gap: clamp(2rem, 5.5vw, 5rem);
+  padding-block: var(--block);
+  border-bottom: 1px solid var(--rule);
+}
+.intro {
+  grid-template-columns: minmax(0, 29%) minmax(0, 1fr);
+}
+.portrait {
+  grid-area: 1/1;
+}
+.bio {
+  grid-area: 1/2;
+}
+h1,
+h2 {
+  font-family: var(--type);
+  font-weight: normal;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+h1 {
+  font-size: clamp(3.2rem, 6.1vw, 5rem);
+  letter-spacing: -0.046em;
+}
+h2 {
+  font-size: clamp(2rem, 3.25vw, 2.7rem);
+  letter-spacing: -0.033em;
+}
+.role {
+  font-size: 1rem;
+  color: var(--dim);
+  margin: 0.53rem 0 1.45rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+.bio p:not(.role) {
+  font: clamp(1.26rem, 1.83vw, 1.47rem) / 1.42 var(--type);
+  max-width: 58ch;
+}
+.bio p + p:not(.role) {
+  margin-top: 0.7rem;
+}
+.links {
+  gap: 0.25rem 1.5rem;
+  font: 600 1.04rem/1.6 var(--ui);
+  margin-top: 1.22rem;
+}
+.links a {
+  padding: 0.32rem 0;
+}
+.lesson {
+  grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
+  gap: 0 clamp(1.6rem, 4vw, 3.65rem);
+}
+.lesson p,
+.writing p {
+  margin-top: 1rem;
+}
+.plates {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.88rem;
+  grid-area: 1/2/3/3;
+  align-self: start;
+}
+.plates button {
+  display: block;
+  width: 100%;
+  cursor: zoom-in;
+}
+.plates img {
+  aspect-ratio: 1.18;
+  object-fit: contain;
+  background: #121715;
+}
+.plates button:hover img {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+figcaption {
+  font-size: 0.92rem;
+  color: var(--dim);
+  line-height: 1.36;
+  margin-top: 0.62rem;
+}
+figcaption b {
+  font-weight: 600;
+  color: var(--ink);
+}
+.writing {
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  align-items: start;
+}
+.writing h2 {
+  font-size: clamp(1.78rem, 2.8vw, 2.1rem);
+}
+.date {
+  display: block;
+  font: normal 0.94rem var(--ui);
+  color: var(--dim);
+  margin-bottom: 0.4rem;
+}
+.writing p {
+  font-size: 1.04rem;
+}
+.writing .issue {
+  font: 1.38rem/1.35 var(--type);
+  margin-top: 1.5rem;
+}
+.reading p {
+  margin: 0.8rem 0 0;
+}
+footer {
+  justify-content: space-between;
+  gap: 1.2rem;
+  padding: 1.55rem 0 2.4rem;
+  font-size: 0.95rem;
+  color: var(--dim);
+}
+footer div {
+  display: flex;
+  gap: 0.65rem 1rem;
+  flex-wrap: wrap;
+}
+footer div span {
+  flex-basis: 100%;
+}
+footer > span {
+  max-width: 24rem;
+}
+dialog {
+  border: none;
+  padding: 1rem;
+  background: var(--paper);
+  width: fit-content;
+  max-width: 96vw;
+  color: var(--ink);
+}
+dialog::backdrop {
+  background: #0b100de6;
+}
+dialog img {
+  max-height: 72vh;
+  width: auto;
+  max-width: 100%;
+  margin: auto;
+}
+dialog form {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 0.8rem;
+  font-size: 1rem;
+  max-width: 50rem;
+}
+dialog button {
+  padding: 0.6rem 0.8rem;
+  font-weight: 600;
+  text-decoration: underline;
+  color: var(--accent);
+}
+@media (max-width: 63rem) {
+  header {
+    padding: 0.75rem 0;
+  }
+  nav {
+    order: 3;
+    flex: 1 0 100%;
+    justify-content: start;
+    column-gap: clamp(0.8rem, 4vw, 2.25rem);
+  }
+  .lesson {
+    grid-template-columns: 1fr 1fr;
+  }
+  .plates {
+    align-self: center;
+  }
+}
+@media (max-width: 48rem) {
+  .intro {
+    grid-template-columns: 1fr auto;
+    gap: 1.35rem 1rem;
+  }
+  .bio {
+    display: contents;
+  }
+  .portrait {
+    grid-area: 1/2;
+    width: clamp(5.5rem, 22vw, 9rem);
+  }
+  .who {
+    grid-area: 1/1;
+  }
+  .role {
+    margin-bottom: 0;
+    font-size: 0.95rem;
+  }
+  .intro .bio > div + div {
+    grid-column: 1/-1;
+  }
+  h1 {
+    font-size: clamp(2.45rem, 8vw, 3.35rem);
+  }
+  .lesson,
+  .writing {
+    grid-template-columns: 1fr;
+  }
+  .lesson {
+    gap: 1.4rem;
+  }
+  .writing {
+    gap: 2rem;
+  }
+  .links {
+    column-gap: 1rem;
+  }
+  .plates {
+    width: 100%;
+    max-width: 36rem;
+    grid-area: auto;
+  }
+  .task p {
+    margin: 0;
+  }
+  footer > span {
+    max-width: none;
+  }
+}
+@media (max-width: 34rem) {
+  header {
+    gap: 0.2rem 0.55rem;
+  }
+  .brand {
+    font-size: 1.08rem;
+  }
+  .lang {
+    gap: 0.7rem;
+  }
+  nav {
+    justify-content: space-between;
+    font-size: 0.88rem;
+    column-gap: 0.46rem;
+  }
+  body {
+    font-size: 1.06rem;
+  }
+  .links {
+    font-size: 0.96rem;
+    column-gap: 0.94rem;
+  }
+  .role {
+    font-size: 0.91rem;
+  }
+  .portrait {
+    width: clamp(5.25rem, 24vw, 7.5rem);
+  }
+  .plates {
+    gap: 0.6rem;
+  }
+  figcaption {
+    font-size: 0.89rem;
+  }
+}
+@media (max-width: 23.9rem) {
+  nav {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    justify-content: space-between;
+    column-gap: 0.55rem;
+  }
+  h1 {
+    font-size: 2.1rem;
+  }
+  .links {
+    column-gap: 1rem;
+  }
+}
+@media print {
+  .lang,
+  nav,
+  .skip,
+  dialog {
+    display: none;
+  }
+  .lesson,
+  .writing,
+  .intro {
+    break-inside: avoid;
+  }
+  body {
+    font-size: 11pt;
+  }
+  .page {
+    padding: 0;
+  }
+  a {
+    color: inherit;
+  }
+}

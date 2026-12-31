@@ -692,6 +692,22 @@ test("legacy route redirects and sitemap lists every page", async () => {
   assert.equal(mediaFiles.filter((file) => /\.(?:png|jpe?g|webp)$/i.test(file)).length, 19);
 });
 
+test("the homepage mockup is only included in the GitHub Pages preview", async () => {
+  const mockup = path.join(OUTPUT_ROOT, "maqueta");
+  assert.equal(await exists(mockup), IS_PREVIEW);
+  assert.doesNotMatch(await readFile(path.join(OUTPUT_ROOT, "sitemap.xml"), "utf8"), /\/maqueta\//);
+  if (!IS_PREVIEW) return;
+
+  for (const [locale, folder] of [["es", ""], ["ca", "va"], ["en", "en"]]) {
+    const html = await readFile(path.join(mockup, folder, "index.html"), "utf8");
+    assert.ok(html.includes(`<html lang="${locale}">`));
+    assert.match(html, /<meta name="robots" content="noindex/);
+    for (const [, url] of html.matchAll(/(?:href|src)="(\/jorpago2\/[^"]+)"/g)) {
+      assert.ok(await exists(outputFileForUrl(url)), `Missing mockup target for ${url}`);
+    }
+  }
+});
+
 test("UV deployment keeps backups beside the workspace", async () => {
   const deployScript = await readFile(path.resolve("scripts", "deploy_uv.py"), "utf8");
 
