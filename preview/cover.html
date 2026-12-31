@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="{{lang}}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow, noarchive">
+    <meta name="theme-color" content="#faf9f5">
+    <title>Jorge Parra Gómez | Universitat de València</title>
+    <link rel="preload" href="/jorpago2/maqueta/fonts/public-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/jorpago2/maqueta/cover.css?v=7">
+  </head>
+  <body>
+    <header>
+      <a class="university" href="{{uvUrl}}" lang="ca">Universitat de València</a>
+      <nav class="languages" aria-label="{{languageNavigation}}">{{languages}}</nav>
+    </header>
+    <main>
+      <h1><span>Jorge</span> <span>Parra Gómez</span></h1>
+      <p class="role">{{jobTitle}}<span>{{department}}</span></p>
+      <p class="work">{{lead}}</p>
+      <figure>
+        <img src="/jorpago2/assets/media/2025/08/Imagen1.jpg" width="890" height="1024" alt="{{portraitAlt}}" fetchpriority="high">
+      </figure>
+      <nav class="index" aria-label="{{primaryNavigation}}">
+        <a href="{{aboutUrl}}">{{bio}}</a>
+        <a href="{{researchUrl}}">{{research}}</a>
+        <a id="publications" href="{{researchUrl}}#publications">{{publications}}</a>
+        <a id="teaching" href="{{teachingUrl}}">{{teaching}}</a>
+        <a href="{{resourcesUrl}}">{{resources}}</a>
+        <a href="https://jorpago2.github.io/">{{software}}</a>
+        <a href="{{blogUrl}}">Blog</a>
+        <a href="{{contactUrl}}">{{contact}}</a>
+      </nav>
+      <aside aria-label="{{professionalProfiles}}">
+        <a href="{{contactUrl}}#office-title">{{location}} · ETSE</a>
+        <a href="https://scholar.google.es/citations?user=5kYBpXIAAAAJ&amp;hl={{lang}}">Google Scholar</a>
+        <a href="https://orcid.org/0000-0003-4610-3411">ORCID</a>
+      </aside>
+    </main>
+  </body>
+</html>

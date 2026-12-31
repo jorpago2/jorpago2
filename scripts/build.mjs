@@ -554,14 +554,16 @@ function previewPublication(publications, doi) {
 
 async function buildHomepagePreview(bundles, { publications, teaching }) {
   const root = path.join(OUTPUT_ROOT, "maqueta");
-  const template = await readFile(path.resolve("preview/profile.html"), "utf8");
+  const profile = await readFile(path.resolve("preview/profile.html"), "utf8");
+  const cover = await readFile(path.resolve("preview/cover.html"), "utf8");
   const labels = JSON.parse(await readFile(path.resolve("preview/profile.json"), "utf8"));
   await cp(path.resolve("preview/maqueta"), root, { recursive: true });
 
   const folders = { es: "", en: "en/", ca: "va/" };
   const layouts = [
-    { name: "poster", path: "", themeColor: "#faf9f5" },
-    { name: "classic", path: "v5/", themeColor: "#0c253e" },
+    { name: "cover", path: "", template: cover },
+    { name: "poster", path: "v6/", template: profile, themeColor: "#faf9f5" },
+    { name: "classic", path: "v5/", template: profile, themeColor: "#0c253e" },
   ];
   const selectedPapers = labels.selectedDois.map((doi) => previewPublication(publications, doi)).join("\n");
   for (const { locale, strings, pages, pagesById } of bundles) {
@@ -607,7 +609,7 @@ async function buildHomepagePreview(bundles, { publications, teaching }) {
         ).join(""),
       };
       // Resolve the layouts at build time so only the chosen photographs are loaded.
-      const html = template
+      const html = layout.template
         .replace(/<template data-layout="(\w+)">([\s\S]*?)<\/template>/g,
           (_, name, fragment) => name === layout.name ? fragment : "")
         .replace(/\{\{(\w+)\}\}/g, (_, key) => {
