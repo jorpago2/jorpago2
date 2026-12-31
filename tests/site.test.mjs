@@ -751,6 +751,7 @@ test("the homepage mockup is only included in the GitHub Pages preview", async (
     assert.deepEqual([...paths.matchAll(/href="([^"]+)"/g)].map((match) => match[1]),
       [researchUrl + "#publications", softwareUrl, blogUrl, contactUrl]);
     const biographyUrl = `/jorpago2/maqueta/firma/trayectoria/${folder ? folder + "/" : ""}`;
+    assert.match(signature, /<a [^>]*href="https:\/\/www\.uv\.es\/"[^>]*>Universitat de València<\/a>/);
     assert.ok(signature.includes(`<h1><a href="${biographyUrl}" data-headline="biography"`));
     assert.match(signature, /<bdi class="profile-name">Jorge Parra Gómez<\/bdi><\/a><\/h1>/);
     assert.match(signature, /<script defer src="\/jorpago2\/maqueta\/sections\.js/);
