@@ -37,9 +37,9 @@ button, select { font: inherit; color: inherit; background: none; border: 0; pad
 button, select, summary { cursor: pointer }
 svg { flex: none; width: 1.2em; height: 1.2em; fill: none; stroke: currentColor; stroke-linejoin: round }
 svg:not(.brand svg) { stroke-width: 1.8; stroke-linecap: round }
-.icons, .menu, .photo, [hidden] { display: none }
+.icons, .menu, [hidden] { display: none }
 :focus-visible { outline: 3px solid #087c91; outline-offset: 4px; border-radius: .2rem }
-:is(.profile, dialog, footer) :focus-visible { outline-color: var(--tint) }
+:is(.profile, footer) :focus-visible { outline-color: var(--tint) }
 :target { scroll-margin-block-start: 1.5rem }
 .wrap { width: min(var(--max), 100% - var(--gutter) * 2); margin-inline: auto }
 .skip { position: fixed; top: 1rem; left: 1rem; padding: .8rem 1rem; background: white; z-index: 1 }
@@ -72,8 +72,8 @@ nav a:is(:hover, :focus-visible)::after { transform: scaleX(1) }
 }
 .identity {
   display: grid; grid-template-columns: clamp(10rem, 15vw, 13rem) 1fr;
-  column-gap: clamp(1.75rem, 3vw, 2.75rem); align-items: center; position: relative;
-  padding-block: clamp(2.75rem, 4vw, 4rem); padding-inline-end: 3.25rem;
+  column-gap: clamp(1.75rem, 3vw, 2.75rem); align-items: center;
+  padding-block: clamp(2.75rem, 4vw, 4rem);
 }
 .portrait {
   width: 100%; height: auto; grid-row: span 3; border-radius: 50%;
@@ -90,12 +90,6 @@ h1 { font-size: clamp(2.65rem, 3.85vw, 3.5rem); font-weight: 625; line-height: 1
 .profiles a:first-child { padding-inline-end: 1.6rem; border-inline-end: 1px solid #ffffff50 }
 .profiles svg { color: var(--tint); font-size: 1.1rem }
 .profiles a:first-child svg { font-size: .9rem }
-.interactive .photo {
-  position: absolute; display: grid; place-items: center; right: 0; bottom: 1.5rem;
-  width: 2.8rem; height: 2.8rem; font-size: 1.15rem; border-radius: 50%;
-  border: 1px solid #ffffff75; background: #051933a8; backdrop-filter: blur(.5rem);
-}
-.photo:hover { background: var(--night) }
 
 /* Research and teaching */
 .layout {
@@ -121,7 +115,7 @@ summary {
 summary::-webkit-details-marker { display: none }
 summary svg { color: var(--accent) }
 summary:hover, details[open] summary { color: var(--accent) }
-details[open] svg, dialog button svg { transform: rotate(45deg) }
+details[open] svg { transform: rotate(45deg) }
 details p { color: var(--muted); font-size: .93rem; padding-block-end: 1.15rem; line-height: 1.55 }
 .teaching .more { display: flex; width: fit-content }
 .teaching .more:first-of-type { margin-block-start: 1rem }
@@ -159,22 +153,12 @@ details p { color: var(--muted); font-size: .93rem; padding-block-end: 1.15rem; 
 time { color: var(--accent); font-size: .9rem; font-weight: 570 }
 .notes h3 { font-weight: 600; font-size: 1.15rem; letter-spacing: -.02em; line-height: 1.4; margin-top: .35rem }
 
-/* Contact and photograph */
+/* Contact */
 footer { background: var(--night); color: #eff6fd; font-size: .925rem }
 .footer-content { display: flex; justify-content: space-between; gap: 2rem; flex-wrap: wrap; padding-block: 2.5rem }
 .footer-content > div { display: flex; flex-direction: column; align-items: start }
 .office strong { line-height: 2.25rem; font-size: 1.07rem }
 footer svg { color: var(--tint) }
-dialog {
-  color: white; background: var(--night); padding: 0; border: none; border-radius: var(--radius);
-  width: fit-content; max-width: 95vw; max-height: 95dvh;
-}
-dialog::backdrop { background: #03101fd9; backdrop-filter: blur(5px) }
-dialog img { object-fit: contain; width: auto; max-height: 80dvh }
-dialog form, dialog button { display: flex; align-items: center; gap: .5rem; font-weight: 550 }
-dialog form { justify-content: space-between; padding: .5rem 1rem }
-dialog button { min-height: 2.75rem }
-body:has(dialog[open]) { overflow: hidden }
 
 @media (max-width: 67rem) {
   .bar { flex-wrap: wrap; gap: 0 1.3rem; min-height: 4.5rem; padding-block: .75rem }
@@ -229,7 +213,6 @@ body:has(dialog[open]) { overflow: hidden }
   .profiles a { min-height: 2.6rem; font-size: .875rem }
   .profiles svg { font-size: 1rem }
   .profiles a:first-child { border: 0; padding: 0 }
-  .interactive .photo { top: 1rem; bottom: auto }
   .research p { font-size: 1.04rem; line-height: 1.62; margin-block: .85rem }
   .research-links { gap: 0 1.25rem }
   .research-links a, .more { min-height: 2.65rem; font-size: .945rem }
@@ -259,6 +242,6 @@ body:has(dialog[open]) { overflow: hidden }
 @media (prefers-reduced-motion: no-preference) {
   a, button, summary, select { transition: color .18s, background-color .18s, border-color .18s }
   a svg, summary svg, nav a::after { transition: transform .2s ease-out }
-  details[open] p, dialog[open] { animation: reveal .2s ease-out }
+  details[open] p { animation: reveal .2s ease-out }
   @keyframes reveal { from { opacity: 0; transform: translateY(.3rem) } }
 }

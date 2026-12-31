@@ -1,7 +1,5 @@
 const menu = document.querySelector(".menu");
 const navigation = document.querySelector("#sections");
-const photo = document.querySelector(".photo");
-const dialog = document.querySelector("dialog");
 const picker = document.querySelector(".picker");
 const year = document.querySelector("#year");
 const issues = document.querySelectorAll(".issue");
@@ -30,8 +28,4 @@ window.addEventListener("pageshow", filterPublications);
 filterPublications();
 picker.hidden = false;
 
-photo.addEventListener("click", () => dialog.showModal());
-dialog.addEventListener("click", (event) => {
-  if (event.target === dialog) dialog.close();
-});
 document.documentElement.classList.add("interactive");
