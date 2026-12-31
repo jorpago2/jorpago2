@@ -125,7 +125,6 @@ a:hover { text-decoration-color: currentColor }
   font-size: clamp(.9rem, 3.9vw, 1.1rem);
 }
 .reviews { max-width: 27rem; margin-block: 1rem calc(var(--space) * .75) }
-.reviews span { color: #174483 }
 .weekly-review, .notes-mention {
   scroll-margin-top: 1.5rem;
   border-top: 1px solid var(--line);

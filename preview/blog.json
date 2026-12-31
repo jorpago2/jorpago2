@@ -2,16 +2,16 @@
   "es": {
     "previous": "← Anterior",
     "next": "Siguiente →",
-    "source": "Ver figura en la editorial ↗"
+    "source": "Ver figura en la editorial"
   },
   "ca": {
     "previous": "← Anterior",
     "next": "Següent →",
-    "source": "Veure la figura en l’editorial ↗"
+    "source": "Veure la figura en l’editorial"
   },
   "en": {
     "previous": "← Previous",
     "next": "Next →",
-    "source": "View figure at the publisher ↗"
+    "source": "View figure at the publisher"
   }
 }

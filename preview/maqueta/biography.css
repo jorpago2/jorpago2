@@ -23,7 +23,6 @@
   font-size: .94em;
   font-weight: 530;
 }
-.story a span { white-space: nowrap }
 .memory p {
   font: 370 clamp(2.05rem, 6.7vw, 3.4rem)/1.07 var(--serif);
   letter-spacing: -.042em;
@@ -84,5 +83,5 @@ figcaption {
 }
 @media (prefers-reduced-motion: no-preference) {
   .story img { transition: filter .65s var(--ease) }
-  .sections a:hover span, .book-note a:hover span { transform: translateX(.2em) }
+  .book-note a:hover span { transform: translateX(.2em) }
 }

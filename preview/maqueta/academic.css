@@ -1,6 +1,7 @@
 :root {
   --line: #c5c6c7;
   --muted: #51555a;
+  --link-ink: #183558;
   --serif: Newsreader, "Times New Roman", serif;
   --space: clamp(2.2rem, 4.65vw, 4.7rem);
   --column: 39%;
@@ -14,16 +15,28 @@ h1, h2, h3 {
 }
 p { line-height: 1.48; letter-spacing: -.022em }
 nav { column-gap: clamp(1rem, 6vw, 3rem) }
-nav a, .home { gap: .34em; font-weight: 535 }
+nav a, .home { font-weight: 535 }
 .languages a { font-weight: 415 }
-a:not([hreflang]):is(:hover, :focus-visible), summary:is(:hover, :focus-visible) { color: #174483 }
+a:not([hreflang]):is(:hover, :focus-visible, :active), summary:is(:hover, :focus-visible) { color: #174483 }
 summary:focus-visible { outline: 2px solid currentColor; outline-offset: 3px }
 sub { line-height: 0 }
 a span { font-family: Arial, sans-serif; font-weight: 400 }
+:where(main nav:not(.languages, .profiles, .neighbours), .story, .actions, .travel, figcaption) a,
+a:where(.reference, .launch, .back, .top) {
+  text-decoration: underline var(--line) 1px;
+  text-underline-offset: .24em;
+}
+/* Keep long titles readable across several lines. */
+:where(.tools, #simulators, .year, .collection) li a { color: var(--link-ink) }
+main li a:is(:hover, :focus-visible, :active) {
+  text-decoration: underline 1px;
+  text-underline-offset: .19em;
+}
 
 header, .intro { padding-inline: var(--gutter); container-type: inline-size }
 .home {
   display: inline-flex;
+  gap: .34em;
   align-items: center;
   min-height: 2.75rem;
   font-size: clamp(.85rem, 4.28cqi, 1.1rem);
@@ -48,7 +61,6 @@ h1 { font-size: min(17cqi, 6rem); margin-bottom: .28em }
   max-width: 25rem;
   font-size: clamp(.92rem, 4.7cqi, 1.2rem);
 }
-.sections span { font-size: 1.12em }
 .advice-link {
   display: grid;
   align-items: baseline;
@@ -103,7 +115,6 @@ footer .home { margin-right: auto }
   letter-spacing: -.04em;
 }
 .siblings a { font-weight: inherit }
-.siblings span { font-size: .7em }
 
 @media (min-width: 52rem) {
   :root { --gutter: 5vw }
@@ -139,8 +150,6 @@ footer .home { margin-right: auto }
 @media (prefers-reduced-motion: no-preference) {
   a, summary { transition: color .25s }
   a span { display: inline-block; transition: transform .3s var(--ease) }
-  .home:hover span, .siblings a:first-child:hover span { transform: translateX(-.2em) }
-  .siblings a:last-child:hover span { transform: translateX(.2em) }
-  .sections a:hover span { transform: translateY(.18em) }
+  .home:hover span { transform: translateX(-.2em) }
   .advice-link a:hover span { transform: translateX(.2em) }
 }

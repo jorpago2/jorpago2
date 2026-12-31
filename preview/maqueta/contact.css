@@ -58,7 +58,6 @@ button:not(.copied) .check, .copied .sheets { display: none }
 .actions a:not([hidden]), .travel a {
   display: inline-flex;
   align-items: center;
-  gap: .32em;
   font-weight: 535;
   min-height: 2.75rem;
 }
@@ -71,7 +70,7 @@ button:not(.copied) .check, .copied .sheets { display: none }
 }
 .campus img { display: block; width: 100%; height: auto }
 .campus:focus-visible { outline-offset: -3px }
-.campus:is(:hover, :focus-visible) + .visit .travel a { color: #174483; text-decoration: underline; text-underline-offset: .22em }
+.campus:is(:hover, :focus-visible) + .visit .travel a { color: #174483; text-decoration-color: currentColor }
 h2 { font-size: clamp(2rem, 9.3cqi, 3.3rem); margin-bottom: .46em }
 address {
   font: inherit;
@@ -114,8 +113,4 @@ footer nav { column-gap: .5em; font-size: clamp(.87rem, 4.25cqi, 1.14rem) }
   }
   footer { padding-block: 1.7rem }
   footer nav { justify-content: start; column-gap: clamp(1.5rem, 5vw, 6rem) }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .travel a:hover span, .actions a:hover span { transform: translate(.12em,-.12em) }
-  .actions a[download]:hover span { transform: translateY(.15em) }
 }

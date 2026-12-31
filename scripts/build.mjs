@@ -556,7 +556,7 @@ function previewBibliography(publications) {
       const url = `https://doi.org/${doi}`;
       papers.set(doi, { url, title, journal, year });
       return `<li lang="en">
-        <a class="paper" href="${url}">${title}<span aria-hidden="true"> ↗</span></a>
+        <a class="paper" href="${url}">${title}</a>
         <p class="authors">${authors}</p>
         <p><cite>${journal}</cite>${details}.</p>
       </li>`;
@@ -583,7 +583,7 @@ function previewPublication({ url, title, journal, year }) {
 }
 
 function previewPaperReference({ url, journal, year }) {
-  return `<a class="reference" href="${url}"><cite lang="en">${journal}</cite> (${year})<span aria-hidden="true"> ↗</span></a>`;
+  return `<a class="reference" href="${url}"><cite lang="en">${journal}</cite> (${year})</a>`;
 }
 
 function previewResearch(research, code, { paper, years }) {
@@ -616,7 +616,7 @@ function previewTeaching(teaching, guide, code) {
     let heading = name;
     if (subject) {
       const url = `${labels.catalogue}?idA=${subject.code}&idT=${subject.degree};${guide.academicYear}`;
-      heading = `<a href="${safeExternalUrl(url, "UV course")}">${name}<span aria-hidden="true"> ↗</span></a>`;
+      heading = `<a href="${safeExternalUrl(url, "UV course")}">${name}</a>`;
     }
     programmes.get(programme).push(`<li>
       ${heading}
@@ -641,7 +641,7 @@ function previewTeaching(teaching, guide, code) {
     bookTitle: escapeHtml(book.title),
     bookAuthors: escapeHtml(book.authors[code]),
     simulators: guide.simulators.map((item) =>
-      `<li><a href="${safeExternalUrl(item.url, "simulator")}">${escapeHtml(item[code])}<span aria-hidden="true"> ↗</span></a></li>`
+      `<li><a href="${safeExternalUrl(item.url, "simulator")}">${escapeHtml(item[code])}</a></li>`
     ).join("\n"),
     masters: theses.masters,
     bachelors: theses.bachelors,
@@ -666,7 +666,7 @@ async function previewCV(localeRoot, teaching, publications, code) {
 function previewSoftware(software, code) {
   const appUrl = ({ app }) => safeExternalUrl(`https://jorpago2.github.io/${app}/`, "software");
   const links = (items) => items.map((item) =>
-    `<li><a href="${appUrl(item)}">${escapeHtml(item[code])}<span aria-hidden="true"> ↗</span></a></li>`
+    `<li><a href="${appUrl(item)}">${escapeHtml(item[code])}</a></li>`
   ).join("\n");
   const choices = software.simulators.filter((item) => item.demo).map((item, index) => {
     const { name, label, description } = software.demos[item.demo][code];
@@ -740,7 +740,7 @@ function previewEdition(fragment, blogUrl, blogTitle, title) {
     .replace(/<article class="weekly-review">\s*<p class="eyebrow weekly-review-category">([^<]+)<\/p>/g,
       (_, category) => {
         const id = `review-${jumps.length + 1}`;
-        jumps.push(`<a href="#${id}">${category} <span aria-hidden="true">↓</span></a>`);
+        jumps.push(`<a href="#${id}">${category}</a>`);
         return `<article class="weekly-review" id="${id}" tabindex="-1"><p class="eyebrow weekly-review-category">${category}</p>`;
       })
     // Keep references together in the margin on desktop, after the review on small screens.
@@ -768,7 +768,7 @@ async function previewAdvice(localeRoot, advice, code, { paper }) {
   const [start, faq, career] = await Promise.all(["new-students", "faq", "career-strategy"].map(
     (id) => readFile(path.join(localeRoot, id + ".html"), "utf8"),
   ));
-  const references = (source) => source.match(/<a href="https:\/\/[^"]+"[^>]*>[^<]+<\/a>/g) ?? [];
+  const references = (source) => source.replaceAll(" ↗</a>", "</a>").match(/<a href="https:\/\/[^"]+"[^>]*>[^<]+<\/a>/g) ?? [];
   const notes = (source) => {
     const links = references(source);
     return links.length ? `<ul class="references">${links.map((a) => `<li>${a}</li>`).join("")}</ul>` : "";
@@ -796,7 +796,7 @@ function previewResources({ tools, groups }, code, labels) {
     const name = escapeHtml(localized(title, code, id));
     links.push(`<a href="#${id}">${name}</a>`);
     const entries = items.map((item) => `<li>
-        <a href="${safeExternalUrl(item.url, "resource")}">${localized(item.labelHtml, code, "label")}<span aria-hidden="true"> ↗</span></a>
+        <a href="${safeExternalUrl(item.url, "resource")}">${localized(item.labelHtml, code, "label")}</a>
         <p>${localized(item.descriptionHtml, code, "description")}</p>
       </li>`);
     return `<section class="collection" id="${id}" aria-labelledby="resources-${id}">
@@ -805,7 +805,7 @@ function previewResources({ tools, groups }, code, labels) {
     </section>`;
   });
   const applications = tools.filter(({ url }) => url !== "https://jorpago2.github.io/").map(({ url, title }) =>
-    `<li><a href="${safeExternalUrl(url, "application")}">${escapeHtml(title[code])}<span aria-hidden="true"> ↗</span></a></li>`,
+    `<li><a href="${safeExternalUrl(url, "application")}">${escapeHtml(title[code])}</a></li>`,
   );
   return {
     ...labels,

@@ -95,7 +95,6 @@ button:hover, input[type="range"]:hover, [role="radiogroup"] label:hover { color
   float: left;
   min-height: 2.75rem;
   display: inline-flex;
-  gap: .35em;
   align-items: center;
   margin-right: .9em;
   font-weight: 535;
@@ -139,7 +138,6 @@ ul {
   line-height: 1.26;
 }
 li a { display: inline-block; padding-block: .58em }
-li span { font-size: .78em; white-space: nowrap }
 .library p { max-width: 34ch; font-size: clamp(1.06rem, 1.5vw, 1.38rem); text-wrap: pretty }
 .library h2 span { font-size: .72em }
 #simulators nav {
@@ -166,7 +164,6 @@ li span { font-size: .78em; white-space: nowrap }
   #simulators { grid-template-columns: repeat(2, minmax(0, 1fr)) }
 }
 @media (prefers-reduced-motion: no-preference) {
-  li a:hover span, .launch:hover span { transform: translate(.12em,-.12em) }
   .library a:hover span { transform: translateX(.18em) }
 }
 @media (forced-colors: active) {

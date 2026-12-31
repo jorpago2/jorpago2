@@ -24,7 +24,8 @@ figure img {
   display: inline-flex;
   align-items: center;
   min-height: 2.75rem;
-  gap: .3em;
+}
+.intro p a, .programme a, #theses a, .tools > a {
   text-decoration: underline;
   text-decoration-color: var(--line);
   text-underline-offset: .22em;
@@ -60,7 +61,6 @@ ul { list-style: none; padding: 0 }
   letter-spacing: -.015em;
   line-height: 1.42;
 }
-main > section a span { white-space: nowrap; font-size: .88em }
 .history h2 { font-size: clamp(1.55rem, 2.37vw, 2.3rem); margin-block: 1.3em .8em }
 .history li span { display: block }
 details li + li { margin-top: 1.35rem }
@@ -93,7 +93,6 @@ details ul { padding-bottom: 1.5rem }
 .proposals > a { margin-bottom: 1.25rem }
 #theses details:not(.proposals) li { display: grid; grid-template-columns: auto minmax(0,1fr); column-gap: var(--gap) }
 .supervision-year { margin-top: .08rem; font-variant-numeric: tabular-nums }
-#theses li a::after { content: " ↗"; font: .85em Arial, sans-serif }
 
 @media (min-width: 52rem) {
   .sections { width: 83%; max-width: 28rem; font-size: clamp(.92rem, 1.3vw, 1.26rem); margin-top: 2vw }
@@ -110,7 +109,4 @@ details ul { padding-bottom: 1.5rem }
   .materials { grid-template-columns: 1.15fr 1fr; align-items: center }
   .book cite { font-size: clamp(1.5rem, 2.55vw, 2.6rem) }
   .tools h3 { font-size: clamp(1.8rem, 2.7vw, 2.7rem) }
-}
-@media (prefers-reduced-motion: no-preference) {
-  main > section a:hover span, .intro p a:hover span { transform: translate(.12em,-.12em) }
 }

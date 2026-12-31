@@ -69,6 +69,3 @@ h3 {
   main > section { grid-template-columns: var(--column) minmax(0, 1fr) }
   h2 { font-size: min(4.65vw, 4.6rem); position: sticky; top: 2rem }
 }
-@media (prefers-reduced-motion: no-preference) {
-  .reading nav a:hover span { transform: translateX(.2em) }
-}

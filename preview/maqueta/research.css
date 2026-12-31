@@ -17,7 +17,6 @@ article p { font-size: clamp(1.055rem, 1.42vw, 1.38rem); max-width: 56ch; text-w
   color: var(--muted);
 }
 cite { font-style: normal; font-weight: 550 }
-.reference span { padding-left: .1em; color: var(--ink) }
 
 #publications { margin-block: calc(1.45 * var(--space)) var(--space) }
 .heading {
@@ -35,7 +34,6 @@ cite { font-style: normal; font-weight: 550 }
 .year ul { list-style: none; padding: 0; max-width: 57rem }
 .year li + li { margin-top: clamp(1.8rem, 3.6vw, 3.6rem) }
 .paper { font-size: clamp(1.18rem, 1.65vw, 1.6rem); font-weight: 520; line-height: 1.26 }
-.paper span { white-space: nowrap; font-size: .88em }
 .year p {
   color: var(--muted);
   font-size: clamp(.94rem, 1.1vw, 1.08rem);
@@ -58,7 +56,4 @@ cite { font-style: normal; font-weight: 550 }
   .heading h2 { font-size: min(6.6vw, 5.75rem) }
   .year { --column: 18% }
   .year h3 { position: sticky; top: 1.8rem }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .reference:hover span, .paper:hover span { transform: translate(.12em,-.12em) }
 }

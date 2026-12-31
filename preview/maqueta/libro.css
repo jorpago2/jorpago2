@@ -29,7 +29,6 @@ p + p:not(.subtitle) { margin-top: 1em }
 .back, .shop, figcaption a {
   display: inline-flex;
   align-items: center;
-  gap: .35em;
   min-height: 2.75rem;
 }
 .back, .data, figcaption { color: var(--muted); font-size: clamp(.93rem, 1.12vw, 1.08rem) }
@@ -93,5 +92,4 @@ footer nav { column-gap: .85rem }
   .binding::after { transition: background-position 1.3s var(--ease) }
   .volume:is(:hover, :active) .binding { transform: rotateY(0) rotateZ(0) }
   .volume:is(:hover, :active) .binding::after { background-position: 0 0 }
-  .shop:hover span { transform: translate(.16em,-.16em) }
 }

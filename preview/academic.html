@@ -11,8 +11,8 @@
     {{visualAssets}}
     <script defer src="/jorpago2/maqueta/sections.js"></script>
     <link rel="stylesheet" href="/jorpago2/maqueta/firma-base.css">
-    <link rel="stylesheet" href="/jorpago2/maqueta/academic.css?v=3">
-    <link rel="stylesheet" href="/jorpago2/maqueta/{{layout}}.css?v=4">
+    <link rel="stylesheet" href="/jorpago2/maqueta/academic.css?v=4">
+    <link rel="stylesheet" href="/jorpago2/maqueta/{{layout}}.css?v=5">
   </head>
   <body id="top">
     <main>
@@ -41,7 +41,7 @@
                 </button>
               </div>
               <div class="more">
-                <a class="launch" href="#simulators">{{launch}} <span aria-hidden="true">↗</span></a>
+                <a class="launch" href="#simulators">{{launch}}</a>
                 <details>
                   <summary>{{model}}</summary>
                   <p id="description"></p>
@@ -59,8 +59,8 @@
             <h1>{{bio}}</h1>
             <p>{{position}}</p>
             <nav class="sections" aria-label="{{bio}}">
-              <a data-cv href="{{cvUrl}}">{{cv}} <span aria-hidden="true">→</span></a>
-              <a href="{{essayUrl}}">{{essayLink}} <span aria-hidden="true">→</span></a>
+              <a data-cv href="{{cvUrl}}">{{cv}}</a>
+              <a href="{{essayUrl}}">{{essayLink}}</a>
             </nav>
           </div>
         </template>
@@ -73,8 +73,8 @@
             <h1>{{research}}</h1>
             <p>{{lead}}</p>
             <nav class="sections" aria-label="{{research}}">
-              <a href="#topics">{{areas}} <span aria-hidden="true">↓</span></a>
-              <a href="#publications">{{publications}} <span aria-hidden="true">↓</span></a>
+              <a href="#topics">{{areas}}</a>
+              <a href="#publications">{{publications}}</a>
             </nav>
           </div>
         </template>
@@ -87,9 +87,9 @@
             <h1>{{investigar}}</h1>
             <p>{{intro}}</p>
             <nav class="sections" aria-label="{{investigar}}">
-              <a href="#empezar">{{first}} <span aria-hidden="true">↓</span></a>
-              <a href="#doctorado">{{phd}} <span aria-hidden="true">↓</span></a>
-              <a href="#carrera">{{career}} <span aria-hidden="true">↓</span></a>
+              <a href="#empezar">{{first}}</a>
+              <a href="#doctorado">{{phd}}</a>
+              <a href="#carrera">{{career}}</a>
             </nav>
           </div>
         </template>
@@ -100,11 +100,11 @@
           </figure>
           <div class="intro">
             <h1>{{teaching}}</h1>
-            <p>{{period}} <a href="{{officeHoursUrl}}">{{officeHours}} <span aria-hidden="true">↗</span></a></p>
+            <p>{{period}} <a href="{{officeHoursUrl}}">{{officeHours}}</a></p>
             <nav class="sections" aria-label="{{teaching}}">
-              <a href="#courses">{{subjectsLabel}} <span aria-hidden="true">↓</span></a>
-              <a href="#books">{{materials}} <span aria-hidden="true">↓</span></a>
-              <a href="#theses">{{projects}} <span aria-hidden="true">↓</span></a>
+              <a href="#courses">{{subjectsLabel}}</a>
+              <a href="#books">{{materials}}</a>
+              <a href="#theses">{{projects}}</a>
             </nav>
           </div>
         </template>
@@ -128,8 +128,8 @@
             <p>{{libraryIntro}}</p>
           </div>
           <nav aria-label="{{projectsLabel}}">
-            <a href="https://jorpago2.github.io/">{{portal}} <span aria-hidden="true">↗</span></a>
-            <a href="https://github.com/jorpago2">GitHub <span aria-hidden="true">↗</span></a>
+            <a href="https://jorpago2.github.io/">{{portal}}</a>
+            <a href="https://github.com/jorpago2">GitHub</a>
           </nav>
         </section>
       </template>
@@ -137,12 +137,12 @@
         <div class="story">
           <div class="memory">
             <p>{{memory}}</p>
-            <a href="https://doi.org/10.1364/OL.44.003932"><cite lang="en">Optics Letters</cite>, 2019 <span aria-hidden="true">↗</span></a>
+            <a href="https://doi.org/10.1364/OL.44.003932"><cite lang="en">Optics Letters</cite>, 2019</a>
           </div>
           <div class="origins">
             <p>{{training}}</p>
             <p>{{doctorate}}</p>
-            <a href="https://doi.org/10.4995/thesis/10251/190883">{{thesis}} <span aria-hidden="true">↗</span></a>
+            <a href="https://doi.org/10.4995/thesis/10251/190883">{{thesis}}</a>
           </div>
           <figure class="conference">
             <img src="/jorpago2/assets/media/2025/08/SPIE-2024.jpg" width="2040" height="1148" alt="{{talkAlt}}" loading="lazy" decoding="async">
@@ -179,8 +179,8 @@
           <div class="heading">
             <h2 id="publications-title">{{publications}}</h2>
             <nav aria-label="{{professionalProfiles}}">
-              <a href="https://scholar.google.es/citations?user=5kYBpXIAAAAJ&amp;hl={{lang}}">Google Scholar <span aria-hidden="true">↗</span></a>
-              <a href="https://orcid.org/0000-0003-4610-3411">ORCID <span aria-hidden="true">↗</span></a>
+              <a href="https://scholar.google.es/citations?user=5kYBpXIAAAAJ&amp;hl={{lang}}">Google Scholar</a>
+              <a href="https://orcid.org/0000-0003-4610-3411">ORCID</a>
             </nav>
           </div>
           {{bibliography}}
@@ -203,14 +203,14 @@
             <a class="book" href="{{bookUrl}}">
               <img src="{{bookCover}}" width="700" height="1024" alt="" loading="lazy" decoding="async">
               <div>
-                <cite lang="es">{{bookTitle}}<span aria-hidden="true"> ↗</span></cite>
+                <cite lang="es">{{bookTitle}}</cite>
                 <p>{{bookAuthors}}</p>
               </div>
             </a>
             <div class="tools">
               <h3>{{tools}}</h3>
               <ul>{{simulators}}</ul>
-              <a href="{{softwareUrl}}">{{allTools}}<span aria-hidden="true"> →</span></a>
+              <a href="{{softwareUrl}}">{{allTools}}</a>
             </div>
           </div>
         </section>
@@ -219,7 +219,7 @@
           <details class="proposals" id="student-projects">
             <summary id="student-projects-title">{{proposals}}</summary>
             <ul>{{proposedTopics}}</ul>
-            <a href="{{contactUrl}}">{{contact}} <span aria-hidden="true">→</span></a>
+            <a href="{{contactUrl}}">{{contact}}</a>
           </details>
           <details>
             <summary>{{undergraduate}}</summary>
@@ -245,8 +245,8 @@
             <p>{{invitation}}</p>
             <p class="source">{{reading}} · Claude Shannon, {{startingPoint}}</p>
             <nav aria-label="{{first}}">
-              <a href="{{teachingUrl}}#student-projects-title">{{projectsLink}} <span aria-hidden="true">→</span></a>
-              <a href="{{contactUrl}}">{{contact}} <span aria-hidden="true">→</span></a>
+              <a href="{{teachingUrl}}#student-projects-title">{{projectsLink}}</a>
+              <a href="{{contactUrl}}">{{contact}}</a>
             </nav>
           </div>
         </section>
@@ -266,8 +266,8 @@
             <p class="source">{{examples}}</p>
             {{furtherReading}}
             <nav aria-label="{{career}}">
-              <a href="{{researchUrl}}">{{moreResearch}} <span aria-hidden="true">→</span></a>
-              <a href="{{contactUrl}}">{{contact}} <span aria-hidden="true">→</span></a>
+              <a href="{{researchUrl}}">{{moreResearch}}</a>
+              <a href="{{contactUrl}}">{{contact}}</a>
             </nav>
           </div>
         </section>
@@ -277,30 +277,30 @@
       <nav aria-label="{{primaryNavigation}}">
         <div class="siblings">
           <template data-layout="investigar">
-            <a href="{{teachingUrl}}"><span aria-hidden="true">←</span> {{teaching}}</a>
-            <a href="{{researchUrl}}">{{research}} <span aria-hidden="true">→</span></a>
+            <a href="{{teachingUrl}}">{{teaching}}</a>
+            <a href="{{researchUrl}}">{{research}}</a>
           </template>
           <template data-layout="software">
-            <a href="{{teachingUrl}}"><span aria-hidden="true">←</span> {{teaching}}</a>
-            <a href="{{researchUrl}}">{{research}} <span aria-hidden="true">→</span></a>
+            <a href="{{teachingUrl}}">{{teaching}}</a>
+            <a href="{{researchUrl}}">{{research}}</a>
           </template>
           <template data-layout="biography">
-            <a href="{{teachingUrl}}"><span aria-hidden="true">←</span> {{teaching}}</a>
-            <a href="{{researchUrl}}">{{research}} <span aria-hidden="true">→</span></a>
+            <a href="{{teachingUrl}}">{{teaching}}</a>
+            <a href="{{researchUrl}}">{{research}}</a>
           </template>
           <template data-layout="research">
-            <a href="{{aboutUrl}}"><span aria-hidden="true">←</span> {{bio}}</a>
-            <a href="{{teachingUrl}}">{{teaching}} <span aria-hidden="true">→</span></a>
+            <a href="{{aboutUrl}}">{{bio}}</a>
+            <a href="{{teachingUrl}}">{{teaching}}</a>
           </template>
           <template data-layout="teaching">
-            <a href="{{researchUrl}}"><span aria-hidden="true">←</span> {{research}}</a>
-            <a href="{{aboutUrl}}">{{bio}} <span aria-hidden="true">→</span></a>
+            <a href="{{researchUrl}}">{{research}}</a>
+            <a href="{{aboutUrl}}">{{bio}}</a>
           </template>
         </div>
-        <a class="home" href="{{signatureUrl}}"><span aria-hidden="true">←</span> Jorge Parra Gómez</a>
+        <a class="home" href="{{signatureUrl}}">Jorge Parra Gómez</a>
         <a href="{{blogUrl}}">{{weeklyBlog}}</a>
         <a href="{{contactUrl}}">{{contact}}</a>
-        <a href="#top">{{back}} <span aria-hidden="true">↑</span></a>
+        <a href="#top">{{back}}</a>
       </nav>
     </footer>
   </body>
