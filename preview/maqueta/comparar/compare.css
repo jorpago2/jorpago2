@@ -31,7 +31,7 @@ a {
   display: grid;
   place-items: center;
   min-height: 3rem;
-  width: min(7rem, 27vw);
+  width: min(7rem, 21vw);
   color: #535353;
   text-decoration: none;
 }
@@ -40,7 +40,7 @@ a[aria-current] {
   color: #151515;
   box-shadow: inset 0 3px currentColor;
 }
-#open { width: min(4rem, 18vw) }
+#open { width: min(4rem, 16vw) }
 @media (hover: hover) {
   a:hover { background: #eee }
 }

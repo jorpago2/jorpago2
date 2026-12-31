@@ -564,6 +564,7 @@ async function buildHomepagePreview(bundles, { publications, teaching }) {
     { name: "cover", path: "", template: cover },
     { name: "luz", path: "luz/", template: await readFile("preview/luz.html", "utf8") },
     { name: "indice", path: "indice/", template: await readFile("preview/indice.html", "utf8") },
+    { name: "prisma", path: "prisma/", template: await readFile("preview/prisma.html", "utf8") },
     { name: "poster", path: "v6/", template: profile, themeColor: "#faf9f5" },
     { name: "classic", path: "v5/", template: profile, themeColor: "#0c253e" },
   ];

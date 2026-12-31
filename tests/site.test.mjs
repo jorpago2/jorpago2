@@ -706,6 +706,7 @@ test("the homepage mockup is only included in the GitHub Pages preview", async (
     const cover = await readFile(path.join(mockup, folder, "index.html"), "utf8");
     const light = await readFile(path.join(mockup, "luz", folder, "index.html"), "utf8");
     const index = await readFile(path.join(mockup, "indice", folder, "index.html"), "utf8");
+    const prism = await readFile(path.join(mockup, "prisma", folder, "index.html"), "utf8");
     const poster = await readFile(path.join(mockup, "v6", folder, "index.html"), "utf8");
     const classic = await readFile(path.join(mockup, "v5", folder, "index.html"), "utf8");
     assert.match(cover, /cover\.css/);
@@ -716,13 +717,17 @@ test("the homepage mockup is only included in the GitHub Pages preview", async (
     assert.match(index, /<img [^>]*Imagen1\.jpg[^>]*alt="[^"]+"/);
     const { person } = JSON.parse(await readFile(`content/i18n/${locale}.json`, "utf8"));
     assert.ok(index.includes(`${person.jobTitle}<br>${person.knowsAbout[0]}`));
+    assert.match(prism, /<img [^>]*Imagen1\.jpg[^>]*alt="[^"]+"/);
+    assert.match(prism, /<div class="glass" aria-hidden="true"><\/div>/);
+    assert.match(prism, /<script defer src="\/jorpago2\/maqueta\/prisma\.js"/);
     const sections = (page) => {
       const nav = page.match(/<nav class="(?:index|chapters|sections)"[^>]*>([\s\S]*?)<\/nav>/)[1];
       return [...nav.matchAll(/href="([^"]+)"/g)].map((match) => match[1]).sort();
     };
-    for (const [layout, page] of [["luz", light], ["indice", index]]) {
+    for (const [layout, page] of [["luz", light], ["indice", index], ["prisma", prism]]) {
       assert.deepEqual(sections(page), sections(cover));
-      assert.doesNotMatch(page, /<script\b|<details\b/);
+      assert.doesNotMatch(page, /<details\b/);
+      if (layout !== "prisma") assert.doesNotMatch(page, /<script\b/);
       for (const suffix of ["", "en/", "va/"]) {
         assert.ok(page.includes(`href="/jorpago2/maqueta/${layout}/${suffix}"`));
       }
@@ -735,7 +740,7 @@ test("the homepage mockup is only included in the GitHub Pages preview", async (
     const prefix = localeConfig.locales.find((option) => option.code === locale).path;
     const archive = [SITE_ORIGIN + SITE_BASE_PATH, prefix, research.slug, "#publications"]
       .filter(Boolean).join("/");
-    for (const page of [cover, light, index, poster, classic]) {
+    for (const page of [cover, light, index, prism, poster, classic]) {
       assert.ok(page.includes(`<html lang="${locale}">`));
       assert.match(page, /<meta name="robots" content="noindex/);
       assert.doesNotMatch(page, /\{\{\w+\}\}|<template\b|<select\b|interferometer\.svg/);
@@ -752,13 +757,14 @@ test("the homepage mockup is only included in the GitHub Pages preview", async (
   }
 });
 
-test("the comparison links to the two proposals and the current preview", async () => {
+test("the comparison opens Prisma and links to all the homepage proposals", async () => {
   const dir = path.join(OUTPUT_ROOT, "maqueta", "comparar");
   assert.equal(await exists(dir), IS_PREVIEW);
   if (!IS_PREVIEW) return;
   const comparison = await readFile(path.join(dir, "index.html"), "utf8");
   assert.match(comparison, /<meta name="robots" content="noindex/);
-  for (const target of ["../luz/", "../indice/", "../"]) {
+  assert.match(comparison, /<iframe [^>]*src="\.\.\/prisma\/"/);
+  for (const target of ["../prisma/", "../luz/", "../indice/", "../"]) {
     assert.ok(comparison.includes(`<a href="${target}"`));
     assert.ok(await exists(path.join(dir, target, "index.html")));
   }
