@@ -582,14 +582,17 @@ function previewPublication({ url, title, journal, year }) {
   </li>`;
 }
 
+function previewPaperReference({ url, journal, year }) {
+  return `<a class="reference" href="${url}"><cite lang="en">${journal}</cite> (${year})<span aria-hidden="true"> ↗</span></a>`;
+}
+
 function previewResearch(research, code, { paper, years }) {
   const topics = research.topics.map((topic) => {
-    const { url, journal, year } = paper(topic.doi);
     const { title, text } = topic[code];
     return `<article>
       <h2>${escapeHtml(title)}</h2>
       <p>${escapeHtml(text)}</p>
-      <a class="reference" href="${url}"><cite lang="en">${journal}</cite> (${year})<span aria-hidden="true"> ↗</span></a>
+      ${previewPaperReference(paper(topic.doi))}
     </article>`;
   });
   const [latest, ...earlier] = years;
@@ -759,7 +762,8 @@ function previewLeaves(count) {
   }).join("");
 }
 
-async function previewAdvice(localeRoot, copy) {
+async function previewAdvice(localeRoot, advice, code, { paper }) {
+  const copy = advice[code];
   // Keep the five questions and their original references tied to the UV guides.
   const [start, faq, career] = await Promise.all(["new-students", "faq", "career-strategy"].map(
     (id) => readFile(path.join(localeRoot, id + ".html"), "utf8"),
@@ -777,9 +781,11 @@ async function previewAdvice(localeRoot, copy) {
     questions: prompts.map(([, question, answer], i) =>
       `<details><summary>${question}</summary><p>${escapeHtml(copy.answers[i])}</p>${notes(answer)}</details>`,
     ).join("\n"),
-    choices: copy.decisions.map(([question, answer]) =>
-      `<li><h3>${escapeHtml(question)}</h3><p>${escapeHtml(answer)}</p></li>`,
-    ).join("\n"),
+    careerNotes: advice.careerNotes.map((note) => {
+      const { title, text } = note[code];
+      const source = note.doi ? `<p class="source">${previewPaperReference(paper(note.doi))}</p>` : "";
+      return `<li><h3>${escapeHtml(title)}</h3><p>${escapeHtml(text)}</p>${source}</li>`;
+    }).join("\n"),
     furtherReading: notes(career),
   };
 }
@@ -913,7 +919,7 @@ async function buildSitePreview(bundles, { publications, teaching, weeklyResearc
       researchGateUrl: profileUrl("www.researchgate.net"),
       xUrl: profileUrl("x.com"),
     };
-    const studentGuide = await previewAdvice(localeRoot, advice[code]);
+    const studentGuide = await previewAdvice(localeRoot, advice, code, bibliography);
     const titles = { biography: values.bio, cv: biography[code].cv, investigar: advice[code].title, essay: essay.title };
     const catalogue = previewResources(resources, code, library[code]);
     const courses = previewTeaching(teaching, guide, code);

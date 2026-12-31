@@ -809,6 +809,7 @@ const firmaLocales = [["es", ""], ["ca", "va/"], ["en", "en/"]];
 
 test("Firma links both academic sections to the three student guides with their original references", async () => {
   if (!IS_PREVIEW) return;
+  const { careerNotes } = JSON.parse(await readFile("preview/investigar.json", "utf8"));
   for (const [locale, folder] of firmaLocales) {
     const guide = await readAcademicPreview("investigar", locale, folder);
     for (const section of ["docencia", "investigacion"]) {
@@ -821,7 +822,12 @@ test("Firma links both academic sections to the three student guides with their 
       for (const [, href] of original.matchAll(/href="(https:[^"]+)"/g)) assert.ok(guide.includes(href), href);
       for (const [summary] of original.matchAll(/<summary>[^<]+<\/summary>/g)) assert.ok(guide.includes(summary));
     }
-    assert.equal(guide.match(/<h3>/g)?.length, 5);
+    const career = guide.match(/<section id="carrera">([\s\S]*?)<\/section>/)[1];
+    assert.equal(career.match(/<h3>/g)?.length, 5);
+    for (const note of careerNotes) {
+      assert.ok(career.includes(`<h3>${note[locale].title}</h3>`));
+      if (note.doi) assert.ok(career.includes(`href="https://doi.org/${note.doi}"`));
+    }
     assert.ok(guide.includes(`href="/jorpago2/maqueta/firma/docencia/${folder}#student-projects-title"`));
   }
 });
