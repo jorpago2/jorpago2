@@ -588,24 +588,73 @@ function previewResearch(research, code, { paper, years }) {
   return { ...research[code], topics: topics.join("\n"), bibliography: latest + archive };
 }
 
+function previewTeaching(teaching, guide, code) {
+  const labels = guide[code];
+  const programmes = new Map();
+  for (const { title, details } of teaching.currentCourses) {
+    // The UV course descriptions put the teaching activity before the degree.
+    const [activity, ...degree] = localized(details, code, "course details").split(", ");
+    const programme = degree.join(", ");
+    if (!programmes.has(programme)) programmes.set(programme, []);
+    const subject = guide.subjects[title.es];
+    const name = escapeHtml(localized(title, code, "course title"));
+    let heading = name;
+    if (subject) {
+      const url = `${labels.catalogue}?idA=${subject.code}&idT=${subject.degree};${guide.academicYear}`;
+      heading = `<a href="${safeExternalUrl(url, "UV course")}">${name}<span aria-hidden="true"> ↗</span></a>`;
+    }
+    programmes.get(programme).push(`<li>
+      ${heading}
+      <p>${subject ? subject.code + " · " : ""}${escapeHtml(activity)}</p>
+    </li>`);
+  }
+  const current = Array.from(programmes, ([degree, items]) => `<section class="programme">
+    <h2>${escapeHtml(degree)}</h2>
+    <ul>${items.join("\n")}</ul>
+  </section>`);
+  const theses = Object.fromEntries(teaching.thesisGroups.map(({ id, entries }) =>
+    [id, renderTheses(entries, code)]));
+  const { book } = teaching;
+  return {
+    ...labels,
+    officeHoursUrl: safeExternalUrl(labels.officeHoursUrl, "UV office hours"),
+    programmes: current.join("\n"),
+    pastUV: renderCourses(teaching.uvCourses2025_26, code),
+    pastUPV: renderCourses(teaching.previousCourses, code),
+    bookUrl: safeExternalUrl(book.url, "teaching book"),
+    bookCover: escapeHtml(book.cover),
+    bookTitle: escapeHtml(book.title),
+    bookAuthors: escapeHtml(book.authors[code]),
+    simulators: guide.simulators.map((item) =>
+      `<li><a href="${safeExternalUrl(item.url, "simulator")}">${escapeHtml(item[code])}<span aria-hidden="true"> ↗</span></a></li>`
+    ).join("\n"),
+    masters: theses.masters,
+    bachelors: theses.bachelors,
+  };
+}
+
 async function buildSitePreview(bundles, { publications, teaching }) {
   const root = path.join(OUTPUT_ROOT, "maqueta");
   const profile = await readFile(path.resolve("preview/profile.html"), "utf8");
   const cover = await readFile(path.resolve("preview/cover.html"), "utf8");
   const labels = JSON.parse(await readFile(path.resolve("preview/profile.json"), "utf8"));
   const research = JSON.parse(await readFile("preview/research.json", "utf8"));
+  const guide = JSON.parse(await readFile("preview/teaching.json", "utf8"));
+  const academic = await readFile("preview/academic.html", "utf8");
   await cp(path.resolve("preview/maqueta"), root, { recursive: true });
 
   const folders = { es: "", en: "en/", ca: "va/" };
   const signaturePath = "firma/";
   const researchPath = signaturePath + "investigacion/";
+  const teachingPath = signaturePath + "docencia/";
   const layouts = [
     { name: "cover", path: "", template: cover },
     { name: "luz", path: "luz/", template: await readFile("preview/luz.html", "utf8") },
     { name: "indice", path: "indice/", template: await readFile("preview/indice.html", "utf8") },
     { name: "prisma", path: "prisma/", template: await readFile("preview/prisma.html", "utf8") },
     { name: "firma", path: signaturePath, template: await readFile("preview/firma.html", "utf8") },
-    { name: "research", path: researchPath, template: await readFile("preview/research.html", "utf8") },
+    { name: "research", path: researchPath, template: academic },
+    { name: "teaching", path: teachingPath, template: academic },
     { name: "poster", path: "v6/", template: profile, themeColor: "#faf9f5" },
     { name: "classic", path: "v5/", template: profile, themeColor: "#0c253e" },
   ];
@@ -650,8 +699,12 @@ async function buildSitePreview(bundles, { publications, teaching }) {
       const fields = {
         ...values,
         ...(layout.name === "research" ? previewResearch(research, code, bibliography) : {}),
+        ...(layout.name === "teaching" ? previewTeaching(teaching, guide, code) : {}),
+        pageTitle: strings.navigation[layout.name],
+        layout: layout.name,
         signatureUrl: previewUrl(signaturePath),
         researchUrl: layout.name === "firma" ? previewUrl(researchPath) : values.researchUrl,
+        teachingUrl: layout.name === "firma" ? previewUrl(teachingPath) : values.teachingUrl,
         themeColor: layout.themeColor,
         home: home(code),
         languages: bundles.map(({ locale: option }) =>

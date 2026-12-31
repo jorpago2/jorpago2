@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="{{lang}}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow, noarchive">
+    <meta name="theme-color" content="#fbfbfa">
+    <title>{{pageTitle}} | Jorge Parra Gómez | Universitat de València</title>
+    <link rel="preload" href="/jorpago2/maqueta/fonts/newsreader/newsreader-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/jorpago2/maqueta/fonts/public-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/jorpago2/maqueta/optics.css?v=2">
+    <link rel="stylesheet" href="/jorpago2/maqueta/firma-base.css">
+    <link rel="stylesheet" href="/jorpago2/maqueta/academic.css">
+    <link rel="stylesheet" href="/jorpago2/maqueta/{{layout}}.css?v=2">
+    <script defer src="/jorpago2/maqueta/prisma.js"></script>
+  </head>
+  <body id="top">
+    <main>
+      <div class="opening">
+        <header>
+          <a class="home" href="{{signatureUrl}}"><span aria-hidden="true">←</span> Jorge Parra Gómez</a>
+          <nav class="languages" aria-label="{{languageNavigation}}">{{languages}}</nav>
+        </header>
+        <template data-layout="research">
+          <figure>
+            <img src="/jorpago2/assets/media/2025/08/IMG20250730124304-scaled.jpg" width="2560" height="1828" alt="{{bench}}" fetchpriority="high" draggable="false">
+            <div class="glass" aria-hidden="true"></div>
+          </figure>
+          <div class="intro">
+            <h1>{{research}}</h1>
+            <p>{{lead}}</p>
+            <nav class="sections" aria-label="{{research}}">
+              <a href="#topics">{{areas}} <span aria-hidden="true">↓</span></a>
+              <a href="#publications">{{publications}} <span aria-hidden="true">↓</span></a>
+            </nav>
+          </div>
+        </template>
+        <template data-layout="teaching">
+          <figure>
+            <img src="/jorpago2/assets/media/2025/08/PhD-Defense.jpg" width="2048" height="1151" alt="{{photoAlt}}" fetchpriority="high" draggable="false">
+            <div class="glass" aria-hidden="true"></div>
+          </figure>
+          <div class="intro">
+            <h1>{{teaching}}</h1>
+            <p>{{period}} <a href="{{officeHoursUrl}}">{{officeHours}} <span aria-hidden="true">↗</span></a></p>
+            <nav class="sections" aria-label="{{teaching}}">
+              <a href="#courses">{{subjectsLabel}} <span aria-hidden="true">↓</span></a>
+              <a href="#books">{{materials}} <span aria-hidden="true">↓</span></a>
+              <a href="#theses">{{projects}} <span aria-hidden="true">↓</span></a>
+            </nav>
+          </div>
+        </template>
+      </div>
+      <template data-layout="research">
+        <section id="topics" aria-label="{{areas}}">
+          {{topics}}
+        </section>
+        <section id="publications" aria-labelledby="publications-title">
+          <div class="heading">
+            <h2 id="publications-title">{{publications}}</h2>
+            <nav aria-label="{{professionalProfiles}}">
+              <a href="https://scholar.google.es/citations?user=5kYBpXIAAAAJ&amp;hl={{lang}}">Google Scholar <span aria-hidden="true">↗</span></a>
+              <a href="https://orcid.org/0000-0003-4610-3411">ORCID <span aria-hidden="true">↗</span></a>
+            </nav>
+          </div>
+          {{bibliography}}
+        </section>
+      </template>
+      <template data-layout="teaching">
+        <section id="courses" aria-label="{{subjectsLabel}}">
+          {{programmes}}
+          <details class="history">
+            <summary>{{history}}</summary>
+            <h2 lang="ca">Universitat de València · 2025–2026</h2>
+            <ul>{{pastUV}}</ul>
+            <h2 lang="ca">Universitat Politècnica de València · 2019–2025</h2>
+            <ul>{{pastUPV}}</ul>
+          </details>
+        </section>
+        <section id="books" aria-labelledby="materials-title">
+          <h2 id="materials-title">{{materials}}</h2>
+          <div class="materials">
+            <a class="book" href="{{bookUrl}}">
+              <img src="{{bookCover}}" width="700" height="1024" alt="" loading="lazy" decoding="async">
+              <div>
+                <cite lang="es">{{bookTitle}}<span aria-hidden="true"> ↗</span></cite>
+                <p>{{bookAuthors}}</p>
+              </div>
+            </a>
+            <div class="tools">
+              <h3>{{tools}}</h3>
+              <ul>{{simulators}}</ul>
+              <a href="https://jorpago2.github.io/">{{allTools}}<span aria-hidden="true"> ↗</span></a>
+            </div>
+          </div>
+        </section>
+        <section id="theses" aria-labelledby="theses-title">
+          <h2 id="theses-title">{{projects}}</h2>
+          <a class="proposals" href="{{contactUrl}}#student-projects-title">{{proposals}} <span aria-hidden="true">↗</span></a>
+          <details>
+            <summary>{{undergraduate}}</summary>
+            <ul>{{bachelors}}</ul>
+          </details>
+          <details>
+            <summary>{{postgraduate}}</summary>
+            <ul>{{masters}}</ul>
+          </details>
+        </section>
+      </template>
+    </main>
+    <footer>
+      <nav aria-label="{{primaryNavigation}}">
+        <a class="home" href="{{signatureUrl}}"><span aria-hidden="true">←</span> Jorge Parra Gómez</a>
+        <a href="{{blogUrl}}">{{weeklyBlog}}</a>
+        <a href="{{contactUrl}}">{{contact}}</a>
+        <a href="#top">{{back}} <span aria-hidden="true">↑</span></a>
+      </nav>
+    </footer>
+  </body>
+</html>

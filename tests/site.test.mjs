@@ -752,7 +752,8 @@ test("the homepage mockup is only included in the GitHub Pages preview", async (
     assert.equal(signature.match(/<p>/g)?.length, 1);
     const introduction = signature.match(/<p>([\s\S]*?)<\/p>/)[1];
     assert.ok(introduction.includes(`href="${researchUrl}"`));
-    assert.ok(introduction.includes(`href="${pageUrl("teaching")}"`));
+    const teachingUrl = `/jorpago2/maqueta/firma/docencia/${folder ? folder + "/" : ""}`;
+    assert.ok(introduction.includes(`href="${teachingUrl}"`));
     for (const suffix of ["", "en/", "va/"]) {
       assert.ok(signature.includes(`href="/jorpago2/maqueta/firma/${suffix}"`));
     }
@@ -773,6 +774,25 @@ test("the homepage mockup is only included in the GitHub Pages preview", async (
   }
 });
 
+async function readAcademicPreview(section, locale, folder) {
+  const dir = path.join(OUTPUT_ROOT, "maqueta", "firma", section);
+  const html = await readFile(path.join(dir, folder, "index.html"), "utf8");
+  assert.ok(html.includes(`<html lang="${locale}">`));
+  assert.match(html, /<meta name="robots" content="noindex/);
+  assert.doesNotMatch(html, /\{\{\w+\}\}|<template\b|<select\b/);
+  assert.ok(html.includes(`href="/jorpago2/maqueta/firma/${folder}"`));
+  for (const suffix of ["", "en/", "va/"]) {
+    assert.ok(html.includes(`href="/jorpago2/maqueta/firma/${section}/${suffix}"`));
+  }
+  for (const [, url] of html.matchAll(/(?:href|src)="(\/jorpago2\/[^"]+)"/g)) {
+    assert.ok(await exists(outputFileForUrl(url)), `Missing ${section} target for ${url}`);
+  }
+  for (const [, id] of html.matchAll(/href="#([^"]+)"/g)) {
+    assert.ok(html.includes(`id="${id}"`), `Missing ${section} section ${id}`);
+  }
+  return html;
+}
+
 test("Firma links each research topic to a paper and retains the complete journal archive", async () => {
   const dir = path.join(OUTPUT_ROOT, "maqueta", "firma", "investigacion");
   assert.equal(await exists(dir), IS_PREVIEW);
@@ -784,26 +804,45 @@ test("Firma links each research topic to a paper and retains the complete journa
   const expected = bibliography.flatMap(({ entries }) => entries.flatMap(dois));
   assert.ok(topics.every(({ doi }) => expected.includes(doi)));
   for (const [locale, folder] of [["es", ""], ["ca", "va/"], ["en", "en/"]]) {
-    const html = await readFile(path.join(dir, folder, "index.html"), "utf8");
-    assert.ok(html.includes(`<html lang="${locale}">`));
-    assert.match(html, /<meta name="robots" content="noindex/);
-    assert.doesNotMatch(html, /\{\{\w+\}\}|<template\b|<select\b/);
-    assert.ok(html.includes(`href="/jorpago2/maqueta/firma/${folder}"`));
-    for (const suffix of ["", "en/", "va/"]) {
-      assert.ok(html.includes(`href="/jorpago2/maqueta/firma/investigacion/${suffix}"`));
-    }
-    for (const [, url] of html.matchAll(/(?:href|src)="(\/jorpago2\/[^"]+)"/g)) {
-      assert.ok(await exists(outputFileForUrl(url)), `Missing research target for ${url}`);
-    }
-    for (const [, id] of html.matchAll(/href="#([^"]+)"/g)) {
-      assert.ok(html.includes(`id="${id}"`), `Missing research section ${id}`);
-    }
+    const html = await readAcademicPreview("investigacion", locale, folder);
     const [opening, archive] = html.split('<section id="publications"');
     assert.deepEqual(dois(opening), topics.map(({ doi }) => doi));
     assert.deepEqual(dois(archive), expected);
     assert.deepEqual(dois(archive.split("<details>")[0]), bibliography[0].entries.flatMap(dois));
     assert.match(archive, /<strong>J\. Parra<\/strong>/);
     assert.match(archive, /VO<sub>2<\/sub>/);
+  }
+});
+
+test("Firma groups teaching by degree and links to UV subjects, materials and theses", async () => {
+  const dir = path.join(OUTPUT_ROOT, "maqueta", "firma", "docencia");
+  assert.equal(await exists(dir), IS_PREVIEW);
+  if (!IS_PREVIEW) return;
+
+  const teaching = JSON.parse(await readFile("content/data/teaching.json", "utf8"));
+  const guide = JSON.parse(await readFile("preview/teaching.json", "utf8"));
+  for (const [locale, folder] of [["es", ""], ["ca", "va/"], ["en", "en/"]]) {
+    const html = await readAcademicPreview("docencia", locale, folder);
+    const [current, history] = html.split('<details class="history">');
+    assert.match(current, /#persona-tutories"/);
+    assert.equal(current.match(/class="programme"/g)?.length, 3);
+    for (const { title, details } of teaching.currentCourses) {
+      const { code, degree } = guide.subjects[title.es];
+      assert.ok(current.includes(`?idA=${code}&amp;idT=${degree};${guide.academicYear}">${title[locale]}`));
+      const [activity, programme] = details[locale].split(", ");
+      assert.ok(current.includes(`<h2>${programme}</h2>`));
+      assert.ok(current.includes(`${code} · ${activity}`));
+    }
+    for (const course of [...teaching.uvCourses2025_26, ...teaching.previousCourses]) {
+      assert.ok(history.includes(course.title[locale]));
+    }
+    assert.ok(html.includes(`href="${teaching.book.url}"`));
+    assert.ok(html.includes(teaching.book.authors[locale]));
+    for (const { url } of guide.simulators) assert.ok(html.includes(`href="${url}"`));
+    assert.match(html, /#student-projects-title"/);
+    for (const { entries } of teaching.thesisGroups) {
+      for (const { url, titleHtml } of entries) assert.ok(html.includes(`href="${url}">${titleHtml}</a>`));
+    }
   }
 });
 

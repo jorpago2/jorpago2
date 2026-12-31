@@ -1,0 +1,93 @@
+{
+  "academicYear": 2027,
+  "subjects": {
+    "Electrónica analógica II": {
+      "code": 34814,
+      "degree": 1402
+    },
+    "Circuitos y subsistemas de alta frecuencia": {
+      "code": 34815,
+      "degree": 1402
+    },
+    "Fundamentos de las comunicaciones": {
+      "code": 34798,
+      "degree": 1402
+    },
+    "Tecnología electrónica": {
+      "code": 34928,
+      "degree": 1404
+    },
+    "Optoelectrónica y dispositivos fotónicos": {
+      "code": 46799,
+      "degree": 2269
+    }
+  },
+  "simulators": [
+    {
+      "url": "https://jorpago2.github.io/rf-web-simulator/",
+      "es": "Redes de radiofrecuencia",
+      "ca": "Xarxes de radiofreqüència",
+      "en": "RF networks"
+    },
+    {
+      "url": "https://jorpago2.github.io/drift-difussion-simulator/",
+      "es": "Unión PN",
+      "ca": "Unió PN",
+      "en": "PN junction"
+    },
+    {
+      "url": "https://jorpago2.github.io/waveguide-mode-solver/",
+      "es": "Modos de una guía de onda",
+      "ca": "Modes d’una guia d’ona",
+      "en": "Waveguide modes"
+    }
+  ],
+  "es": {
+    "catalogue": "https://www.uv.es/uvweb/universidad/es/estudios-grado/oferta-grados/oferta-grados-1285846094474.html",
+    "officeHoursUrl": "https://www.uv.es/uvweb/universidad/es/ficha-persona-1285950309813.html?idA=&p2=jorpago2#persona-tutories",
+    "photoAlt": "Jorge Parra durante la defensa de su tesis doctoral en 2022.",
+    "officeHours": "Tutorías",
+    "subjectsLabel": "Asignaturas",
+    "materials": "Materiales",
+    "projects": "TFG y TFM",
+    "history": "Docencia anterior",
+    "tools": "Simuladores",
+    "allTools": "Todos los simuladores",
+    "undergraduate": "TFG codirigidos",
+    "postgraduate": "TFM codirigidos",
+    "proposals": "Consultar temas propuestos",
+    "back": "Volver arriba"
+  },
+  "ca": {
+    "catalogue": "https://www.uv.es/uvweb/universitat/ca/estudis-grau/oferta-graus/oferta-graus-1285846094474.html",
+    "officeHoursUrl": "https://www.uv.es/uvweb/universitat/ca/fitxa-persona-1285950309813.html?p2=jorpago2&idA=#persona-tutories",
+    "photoAlt": "Jorge Parra durant la defensa de la seua tesi doctoral el 2022.",
+    "officeHours": "Tutories",
+    "subjectsLabel": "Assignatures",
+    "materials": "Materials",
+    "projects": "TFG i TFM",
+    "history": "Docència anterior",
+    "tools": "Simuladors",
+    "allTools": "Tots els simuladors",
+    "undergraduate": "TFG codirigits",
+    "postgraduate": "TFM codirigits",
+    "proposals": "Consulta els temes proposats",
+    "back": "Torna a dalt"
+  },
+  "en": {
+    "catalogue": "https://www.uv.es/uvweb/college/en/undergraduate-studies/undergraduate-studies-/degree-programmes-offered-1285846094474.html",
+    "officeHoursUrl": "https://www.uv.es/uvweb/college/en/profile-1285950309813.html?p2=jorpago2&idA=#persona-tutories",
+    "photoAlt": "Jorge Parra presenting his doctoral thesis in 2022.",
+    "officeHours": "Office hours",
+    "subjectsLabel": "Courses",
+    "materials": "Materials",
+    "projects": "Projects",
+    "history": "Past teaching",
+    "tools": "Simulators",
+    "allTools": "All simulators",
+    "undergraduate": "BSc projects co-supervised",
+    "postgraduate": "MSc projects co-supervised",
+    "proposals": "Explore project topics",
+    "back": "Back to top"
+  }
+}

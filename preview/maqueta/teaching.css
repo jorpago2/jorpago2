@@ -1,0 +1,115 @@
+figure {
+  --photo: url("/jorpago2/assets/media/2025/08/PhD-Defense.jpg");
+  --photo-ratio: 2048 / 1151;
+  --anchor: 1;
+  --top: 44%;
+  --crop: 1.62;
+  --edge-light: .35;
+}
+figure img {
+  width: calc(100% * var(--crop));
+  height: calc(100% * var(--crop));
+  left: calc((1 - var(--crop)) * var(--anchor) * 100%);
+  top: calc((1 - var(--crop)) * var(--top));
+}
+.glass { --photo-width: calc(var(--crop) * max(100cqw, 100cqh * var(--photo-ratio))) }
+
+.intro p {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  column-gap: 1.25em;
+}
+.intro p a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  gap: .3em;
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: .22em;
+}
+.sections {
+  gap: .2rem .55rem;
+  font-size: clamp(.88rem, 4.5cqi, 1.2rem);
+  margin-top: .9rem;
+}
+
+ul { list-style: none; padding: 0 }
+.programme {
+  padding-block: var(--space);
+  border-top: 1px solid var(--line);
+}
+.programme h2, .history h2, .tools h3 {
+  font-size: clamp(1.7rem, 7vw, 2.35rem);
+  margin-bottom: .95em;
+  text-wrap: balance;
+  line-height: 1.09;
+}
+.programme li, .tools li, .proposals {
+  font-size: clamp(1.12rem, 1.65vw, 1.55rem);
+  line-height: 1.26;
+  font-weight: 525;
+}
+.programme li + li { margin-top: clamp(1.25rem, 2vw, 2rem) }
+.programme p, .book p, details li p, .history li span, .supervision-year {
+  color: var(--muted);
+  font-size: clamp(.94rem, 1.1vw, 1.1rem);
+  font-weight: 410;
+  margin-top: .32rem;
+  letter-spacing: -.015em;
+  line-height: 1.42;
+}
+main > section a span { white-space: nowrap; font-size: .88em }
+.history h2 { font-size: clamp(1.55rem, 2.37vw, 2.3rem); margin-block: 1.3em .8em }
+.history li span { display: block }
+details li + li { margin-top: 1.35rem }
+details li strong { font-weight: 535; font-size: clamp(1.07rem, 1.33vw, 1.28rem) }
+details ul { padding-bottom: 1.5rem }
+
+#books, #theses { margin-block: calc(1.6 * var(--space)) var(--space) }
+#books h2, #theses h2 { font-size: clamp(2.45rem, 12.6vw, 5.75rem); margin-bottom: .52em }
+.materials, .book { display: grid; gap: var(--space) }
+.book {
+  align-self: start;
+  grid-template-columns: minmax(0, 29%) minmax(0, 1fr);
+  gap: clamp(1rem, 2.5vw, 2.7rem);
+  align-items: center;
+}
+.book img { width: 100%; height: auto }
+.book cite {
+  font: 400 clamp(1.48rem, 5.9vw, 2.45rem)/1.08 var(--serif);
+  letter-spacing: -.033em;
+}
+.book p { margin-top: .78rem }
+.tools h3 { margin-bottom: .38em }
+.tools a, .proposals {
+  display: inline-block;
+  padding-block: .62rem;
+}
+.tools > a { color: var(--muted); font-size: clamp(1rem, 1.15vw, 1.15rem) }
+#theses h2 { margin-bottom: .1em }
+.proposals { margin-bottom: 1.6rem }
+#theses li { display: grid; grid-template-columns: auto minmax(0,1fr); column-gap: var(--gap) }
+.supervision-year { margin-top: .08rem; font-variant-numeric: tabular-nums }
+#theses li a::after { content: " ↗"; font: .85em Arial, sans-serif }
+
+@media (min-width: 52rem) {
+  .sections { width: 83%; max-width: 28rem; font-size: clamp(.92rem, 1.3vw, 1.26rem); margin-top: 2vw }
+  .programme, .materials {
+    display: grid;
+    grid-template-columns: var(--column) minmax(0, 1fr);
+    gap: var(--gap);
+    align-items: baseline;
+  }
+  .programme h2 { margin: 0; font-size: clamp(1.8rem, 3vw, 2.95rem) }
+  .history ul, #theses ul { max-width: 59rem }
+  .history li { display: grid; grid-template-columns: var(--column) minmax(0, 1fr); gap: var(--gap); align-items: baseline }
+  #books h2, #theses h2 { font-size: min(6.6vw, 5.75rem) }
+  .materials { grid-template-columns: 1.15fr 1fr; align-items: center }
+  .book cite { font-size: clamp(1.5rem, 2.55vw, 2.6rem) }
+  .tools h3 { font-size: clamp(1.8rem, 2.7vw, 2.7rem) }
+}
+@media (prefers-reduced-motion: no-preference) {
+  main > section a:hover span, .intro p a:hover span { transform: translate(.12em,-.12em) }
+}
