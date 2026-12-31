@@ -79,7 +79,7 @@ h1 {
   margin-bottom: .3em;
 }
 h1 a:is(:hover, :focus-visible) { color: #174483 }
-p { font-size: clamp(1rem, 5.85cqi, min(3.8svh, 1.85rem)); text-wrap: pretty }
+p { font-size: clamp(1rem, 5.85cqi, min(3.8svh, 1.85rem)) }
 p a {
   text-decoration: underline;
   text-decoration-color: #0006;
