@@ -55,7 +55,7 @@
   inset: -50% 0;
   background:
     linear-gradient(90deg, #121a2a3d, #ffffffb3 2%, #fff3 7%, #fff0 28%, #1121353d 98%),
-    linear-gradient(calc(164deg - var(--i) * 1.65deg), transparent 43%, #00279a9c 47.5%,
+    linear-gradient(calc(164deg - max(var(--i), 0) * 1.65deg), transparent 43%, #00279a9c 47.5%,
       #38bbfbed 49%, #fffefb 50%, #ffe478 50.55%, #ff5508cf 51.65%, #a5140000 57%);
   transform: translateY(calc((var(--beam) - .5 - var(--i) * .0125) * 100cqh));
 }
@@ -66,9 +66,11 @@
   .enter i { animation: unfold 1.45s var(--ease) calc((var(--count) - var(--i)) * .032s) backwards }
   .enter i::after { animation: light 1.9s var(--ease) backwards }
   .lit .glass {
-    --x: calc(var(--pointer) + .21);
-    --start: calc(var(--pointer) - .21);
-    --beam: calc(var(--light) + var(--pointer) * .25);
+    /* Measure the pointer in photo widths, including any panes to its left. */
+    --local-x: calc(var(--pointer) - (1 - var(--pointer)) * var(--extension, 0));
+    --x: calc(var(--local-x) + .21);
+    --start: calc(var(--local-x) - .21);
+    --beam: calc(var(--light) + var(--local-x) * .25);
   }
   .lit i, .lit i::after { transition-duration: .32s }
 }

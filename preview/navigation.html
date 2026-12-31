@@ -2,8 +2,9 @@
       @view-transition { navigation: auto }
     </style>
     <script>
-      // Suppress long entrance animations before the illustrations first render.
-      if (window.navigation?.activation?.from || document.referrer.startsWith(location.origin + "/")) {
+      // WebKit can report about:blank as the previous page in a new tab.
+      const localPrefix = location.origin + "/";
+      if (window.navigation?.activation?.from?.url?.startsWith(localPrefix) || document.referrer.startsWith(localPrefix)) {
         document.documentElement.classList.add("internal");
       }
       window.addEventListener("pagereveal", ({ viewTransition }) => {

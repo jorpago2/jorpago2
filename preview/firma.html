@@ -8,14 +8,14 @@
     <title>Jorge Parra Gómez | Universitat de València</title>
     <link rel="preload" href="/jorpago2/maqueta/fonts/newsreader/newsreader-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/jorpago2/maqueta/fonts/public-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/jorpago2/maqueta/optics.css">
+    <link rel="stylesheet" href="/jorpago2/maqueta/optics.css?v=4">
     <script defer src="/jorpago2/maqueta/sections.js?v=3"></script>
     {{pageMotion}}
-    <link rel="stylesheet" href="/jorpago2/maqueta/firma.css?v=9">
-    <script defer src="/jorpago2/maqueta/prisma.js"></script>
+    <link rel="stylesheet" href="/jorpago2/maqueta/firma.css?v=10">
+    <script defer src="/jorpago2/maqueta/prisma.js?v=2"></script>
   </head>
   <body>
-    <main>
+    <main data-prism>
       <header>
         <a class="university" lang="ca" href="https://www.uv.es/" target="_blank" rel="noopener noreferrer">
           <img src="/jorpago2/maqueta/uv-1-linia.jpg" width="522" height="36" alt="Universitat de València">
@@ -26,6 +26,7 @@
         <img src="/jorpago2/assets/media/2025/08/Imagen1.jpg" width="890" height="1024" alt="{{portraitAlt}}" fetchpriority="high" draggable="false">
         <div class="glass" aria-hidden="true"></div>
       </figure>
+      <div class="glass" data-extend="16" aria-hidden="true"></div>
       <div class="profile">
         <h1><a href="{{aboutUrl}}" data-headline="biography" aria-label="Jorge Parra Gómez · {{bio}}" title="{{bio}}"><bdi class="profile-name">Jorge Parra Gómez</bdi></a></h1>
         <template data-locale="es">
