@@ -4,10 +4,13 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex, nofollow, noarchive">
-    <meta name="theme-color" content="#0c253e">
+    <meta name="theme-color" content="{{themeColor}}">
     <title>Jorge Parra Gómez | Universitat de València</title>
     <link rel="preload" href="/jorpago2/maqueta/fonts/public-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/jorpago2/maqueta/style.css?v=5">
+    <template data-layout="poster">
+      <link rel="stylesheet" href="/jorpago2/maqueta/poster.css?v=6">
+    </template>
     <script src="/jorpago2/maqueta/profile.js?v=5" defer></script>
   </head>
   <body>
@@ -24,10 +27,12 @@
       <a class="skip" href="#profile">{{skipLink}}</a>
       <div class="wrap bar">
         <a class="brand" href="{{home}}" lang="ca">
-          <svg width="48" height="36" viewBox="0 0 48 36" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="5.8">
-            <path d="M2 21a9 9 0 0 0 18 0V4H9"/>
-            <path d="M27 33V4h9a8 8 0 0 1 0 16h-9" stroke="#007586"/>
-          </svg>
+          <template data-layout="classic">
+            <svg width="48" height="36" viewBox="0 0 48 36" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="5.8">
+              <path d="M2 21a9 9 0 0 0 18 0V4H9"/>
+              <path d="M27 33V4h9a8 8 0 0 1 0 16h-9" stroke="#007586"/>
+            </svg>
+          </template>
           <span>Universitat de València</span>
         </a>
         <div class="languages" role="group" aria-label="{{languageNavigation}}">{{languages}}</div>
@@ -46,14 +51,24 @@
     </header>
     <main id="profile">
       <section class="profile" aria-labelledby="name">
-        <img class="bench" src="/jorpago2/assets/media/2025/08/IMG20250730124304-scaled.jpg" alt="" fetchpriority="high">
+        <template data-layout="classic">
+          <img class="bench" src="/jorpago2/assets/media/2025/08/IMG20250730124304-scaled.jpg" alt="" fetchpriority="high">
+        </template>
         <div class="wrap identity">
-          <img class="portrait" src="/jorpago2/assets/github-profile.jpg" width="460" height="460" alt="">
-          <div class="who">
-            <h1 id="name">Jorge Parra Gómez</h1>
+          <template data-layout="classic">
+            <img class="portrait" src="/jorpago2/assets/github-profile.jpg" width="460" height="460" alt="">
+            <div class="who">
+              <h1 id="name">Jorge Parra Gómez</h1>
+              <p class="role">{{jobTitle}}</p>
+            </div>
+            <p class="department">{{department}}<br><span lang="ca">Escola Tècnica Superior d’Enginyeria</span></p>
+          </template>
+          <template data-layout="poster">
+            <h1 id="name">Jorge <span>Parra</span> <span>Gómez</span></h1>
+            <img class="portrait" src="/jorpago2/assets/media/2025/08/Imagen1.jpg" width="890" height="1024" alt="{{portraitAlt}}" fetchpriority="high">
             <p class="role">{{jobTitle}}</p>
-          </div>
-          <p class="department">{{department}}<br><span lang="ca">Escola Tècnica Superior d’Enginyeria</span></p>
+            <p class="lead">{{lead}}</p>
+          </template>
           <div class="profiles" role="group" aria-label="{{professionalProfiles}}">
             <a href="{{aboutUrl}}">{{bio}}<svg aria-hidden="true"><use href="#arrow"/></svg></a>
             <a href="https://scholar.google.es/citations?user=5kYBpXIAAAAJ&amp;hl={{lang}}" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#scholar"/></svg>Google Scholar</a>
@@ -62,6 +77,7 @@
         </div>
       </section>
       <div class="wrap layout">
+        <template data-layout="classic">
         <section class="research" aria-labelledby="research-title">
           <h2 id="research-title">{{research}}</h2>
           <p class="lead">{{lead}}</p>
@@ -71,6 +87,7 @@
             <a href="https://jorpago2.github.io/" target="_blank" rel="noopener noreferrer">{{software}}<svg aria-hidden="true"><use href="#out"/></svg></a>
           </div>
         </section>
+        </template>
         <section class="papers" id="publications" aria-labelledby="papers-title">
           <h2 id="papers-title">{{selection}}</h2>
           <ul lang="en">{{selectedPapers}}</ul>
@@ -95,10 +112,17 @@
       <div class="wrap footer-content">
         <div class="office">
           <strong>Jorge Parra Gómez</strong>
+          <template data-layout="poster">
+            <p>{{department}}<br><span lang="ca">Escola Tècnica Superior d’Enginyeria</span></p>
+          </template>
           <a href="{{contactUrl}}#office-title"><svg aria-hidden="true"><use href="#pin"/></svg>{{location}} · ETSE, Burjassot</a>
           <a href="{{contactUrl}}"><svg aria-hidden="true"><use href="#mail"/></svg>{{contact}}</a>
         </div>
         <div>
+          <template data-layout="poster">
+            <a href="{{researchUrl}}">{{areas}}</a>
+            <a href="https://jorpago2.github.io/">{{software}}</a>
+          </template>
           <a href="{{studentsUrl}}">{{students}}</a>
           <a href="{{phdUrl}}">{{faq}}</a>
           <a href="https://www.amazon.es/dp/B0HPH112KS" lang="es" target="_blank" rel="noopener noreferrer">La paradoja de ser profesor universitario</a>

@@ -1,0 +1,121 @@
+/* The name and photograph share the same two columns as papers and teaching. */
+:root {
+  --paper: #faf9f5;
+  --ink: #151719;
+  --body: #383a3b;
+  --muted: #545654;
+  --line: #c6c6bf;
+  --accent: #193ece;
+  --tint: var(--accent);
+  --panel: transparent;
+  --max: 79rem;
+  --section: clamp(2.25rem, 4vw, 4rem);
+  --columns: minmax(0, 1fr) 41%;
+  --column-gap: 5%;
+}
+
+.bar { min-height: 5rem; border-bottom: 1px solid var(--ink) }
+.brand span {
+  border: none; padding: 0; color: var(--ink);
+  font-size: 1.13rem; font-weight: 680; letter-spacing: -.045em;
+}
+.languages { border: none; padding-inline-start: 0 }
+.menu[aria-expanded="true"] { color: var(--paper); background: var(--accent) }
+:focus-visible { outline-color: var(--accent) }
+
+.profile { color: var(--ink); background: transparent }
+.identity {
+  grid-template-columns: var(--columns);
+  grid-template-areas: "name photo" "role photo" "focus photo" "links photo";
+  grid-template-rows: auto auto 1fr auto;
+  align-items: start; column-gap: var(--column-gap); padding-block: var(--section);
+}
+h1 {
+  grid-area: name; color: var(--accent); margin-bottom: .28em;
+  font-size: min(11vw, 9.5rem); font-weight: 635; line-height: .925;
+  letter-spacing: -.061em; text-indent: -.04em;
+}
+h1 span { display: block }
+.portrait {
+  grid-area: photo; align-self: stretch; width: 100%; height: 100%; min-height: 0;
+  object-fit: cover; object-position: 50% 40%; filter: grayscale(1) contrast(1.05);
+  border: none; border-radius: 0; box-shadow: none;
+}
+.role {
+  grid-area: role; margin: 0; color: var(--ink);
+  font-size: clamp(1.18rem, 1.8vw, 1.55rem); font-weight: 595; letter-spacing: -.035em;
+}
+.lead {
+  grid-area: focus; max-width: 35ch; margin-block: .45rem 1.3rem;
+  font-size: clamp(1.05rem, 1.45vw, 1.3rem); color: var(--body); font-weight: 415;
+  line-height: 1.4; letter-spacing: -.024em; text-wrap: pretty;
+}
+.profiles { grid-area: links; gap: .35rem 1.4rem }
+.profiles a {
+  color: var(--ink); font-size: .96rem; font-weight: 500;
+  text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: .3em;
+}
+.profiles a svg { display: none }
+.profiles a:hover { color: var(--accent); text-decoration-color: currentColor }
+
+.layout {
+  grid-template-columns: var(--columns); gap: 0 var(--column-gap); margin: 0 auto;
+  border-top: 1px solid var(--ink);
+}
+.papers, .teaching { padding: var(--section) 0; border-radius: 0 }
+.papers h2, .teaching h2 {
+  font-size: clamp(1.6rem, 2.4vw, 2.25rem); font-weight: 535;
+  letter-spacing: -.05em; line-height: 1.2;
+}
+.papers h2 { padding-bottom: 1.2rem }
+.papers li { padding-block: 1.5rem }
+.paper { font-weight: 510 }
+.paper:hover, .notes a:hover { color: var(--accent) }
+.paper:hover span { text-decoration: none }
+.more { font-weight: 500 }
+.notes { padding-block: var(--section); border-color: var(--ink) }
+.notes h2 { font-weight: 555; letter-spacing: -.04em }
+.notes h3 { font-weight: 505 }
+
+footer { background: transparent; color: var(--body) }
+.footer-content { border-top: 1px solid var(--ink); padding-block: var(--section) }
+.office strong { color: var(--ink) }
+.office p { color: var(--muted); margin-block: .3rem .55rem }
+
+@media (max-width: 67rem) {
+  .bar { min-height: 4.65rem }
+  .profiles { column-gap: 1rem }
+  .profiles a { font-size: .9rem }
+  .footer-content { display: grid; grid-template-columns: 1fr 1fr }
+  .footer-content .external { grid-column: 1 / -1; flex-flow: row wrap; gap: .85rem 1.6rem }
+}
+@media (max-width: 54rem) {
+  .layout { display: block }
+  .teaching { border-top: 1px solid var(--ink) }
+  .portrait { object-position: 50% 45% }
+}
+@media (max-width: 45rem) {
+  :root { --section: 2rem }
+  .bar { min-height: 4rem }
+  .brand span { font-size: .94rem; line-height: 1.04 }
+  .identity {
+    display: grid;
+    grid-template-columns: minmax(0, 1.16fr) minmax(0, 1fr);
+    grid-template-areas: "name photo" "role role" "focus focus" "links links";
+    grid-template-rows: auto; column-gap: 3.5%;
+    padding-block: 2.1rem 1.65rem;
+  }
+  h1 { margin: 0; align-self: center; font-size: 14.5vw; font-weight: 655; letter-spacing: -.065em }
+  .portrait { aspect-ratio: 4 / 5; height: auto; margin: 0 }
+  .role { margin-top: 1.45rem; font-size: 1.25rem }
+  .lead { max-width: 36ch; margin-block: .25rem .95rem; font-size: 1.08rem; line-height: 1.45 }
+  .profiles { max-width: 22rem; column-gap: .4rem }
+  .profiles a { font-size: .89rem; min-height: 2.7rem }
+  .papers h2, .teaching h2 { font-size: 1.55rem }
+  .papers li { padding-block: 1.25rem }
+  .footer-content { grid-template-columns: 1fr }
+}
+@media (max-width: 23rem) {
+  .profiles a { font-size: .83rem }
+  .footer-content .external { column-gap: .85rem }
+}

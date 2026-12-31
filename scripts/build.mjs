@@ -559,7 +559,10 @@ async function buildHomepagePreview(bundles, { publications, teaching }) {
   await cp(path.resolve("preview/maqueta"), root, { recursive: true });
 
   const folders = { es: "", en: "en/", ca: "va/" };
-  const home = (code) => `${SITE_BASE_PATH}/maqueta/${folders[code]}`;
+  const layouts = [
+    { name: "poster", path: "", themeColor: "#faf9f5" },
+    { name: "classic", path: "v5/", themeColor: "#0c253e" },
+  ];
   const selectedPapers = labels.selectedDois.map((doi) => previewPublication(publications, doi)).join("\n");
   for (const { locale, strings, pages, pagesById } of bundles) {
     const { code } = locale;
@@ -583,10 +586,6 @@ async function buildHomepagePreview(bundles, { publications, teaching }) {
       contactUrl: url("contact"),
       studentsUrl: url("new-students"),
       phdUrl: url("faq"),
-      home: home(code),
-      languages: bundles.map(({ locale: option }) =>
-        `<a href="${home(option.code)}" lang="${option.code}" hreflang="${option.code}"${option.code === code ? ' aria-current="page"' : ""}>${option.label}</a>`,
-      ).join(""),
       selectedPapers,
       courses: teaching.currentCourses.map(({ title, details }) =>
         `<details><summary>${escapeHtml(title[code])}<svg aria-hidden="true"><use href="#plus"/></svg></summary>
@@ -597,13 +596,28 @@ async function buildHomepagePreview(bundles, { publications, teaching }) {
         <h3><a href="${url(latest.id)}">${escapeHtml(latest.title)}</a></h3>
       </article>` : "",
     };
-    const html = template.replace(/\{\{(\w+)\}\}/g, (_, key) => {
-      if (typeof values[key] !== "string") throw new Error(`Missing preview string ${code}.${key}`);
-      return values[key];
-    });
-    const folder = path.join(root, folders[code]);
-    await mkdir(folder, { recursive: true });
-    await writeFile(path.join(folder, "index.html"), html);
+    for (const layout of layouts) {
+      const home = (language) => `${SITE_BASE_PATH}/maqueta/${layout.path}${folders[language]}`;
+      const fields = {
+        ...values,
+        themeColor: layout.themeColor,
+        home: home(code),
+        languages: bundles.map(({ locale: option }) =>
+          `<a href="${home(option.code)}" lang="${option.code}" hreflang="${option.code}"${option.code === code ? ' aria-current="page"' : ""}>${option.label}</a>`,
+        ).join(""),
+      };
+      // Resolve the layouts at build time so only the chosen photographs are loaded.
+      const html = template
+        .replace(/<template data-layout="(\w+)">([\s\S]*?)<\/template>/g,
+          (_, name, fragment) => name === layout.name ? fragment : "")
+        .replace(/\{\{(\w+)\}\}/g, (_, key) => {
+          if (typeof fields[key] !== "string") throw new Error(`Missing preview string ${code}.${key}`);
+          return fields[key];
+        });
+      const folder = path.join(root, layout.path, folders[code]);
+      await mkdir(folder, { recursive: true });
+      await writeFile(path.join(folder, "index.html"), html);
+    }
   }
 }
 

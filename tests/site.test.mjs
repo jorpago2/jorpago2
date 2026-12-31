@@ -704,20 +704,27 @@ test("the homepage mockup is only included in the GitHub Pages preview", async (
   const { currentCourses } = JSON.parse(await readFile("content/data/teaching.json", "utf8"));
   for (const [locale, folder] of [["es", ""], ["ca", "va"], ["en", "en"]]) {
     const html = await readFile(path.join(mockup, folder, "index.html"), "utf8");
+    const classic = await readFile(path.join(mockup, "v5", folder, "index.html"), "utf8");
+    assert.ok(classic.includes(`<html lang="${locale}">`));
     assert.ok(html.includes(`<html lang="${locale}">`));
-    assert.match(html, /<meta name="robots" content="noindex/);
-    assert.doesNotMatch(html, /\{\{\w+\}\}/);
-    assert.equal(html.match(/<details>/g)?.length, currentCourses.length);
-    const papers = [...html.matchAll(/href="https:\/\/doi\.org\/([^"]+)"/g)].map((match) => match[1]);
-    assert.deepEqual(papers, selectedDois);
-    assert.doesNotMatch(html, /<select\b|interferometer\.svg/);
+    assert.match(html, /Imagen1\.jpg/);
+    assert.doesNotMatch(html, /class="bench"|github-profile\.jpg|\/maqueta\/v5\//);
+    assert.match(classic, /class="bench"/);
+    assert.doesNotMatch(classic, /poster\.css|Imagen1\.jpg/);
     const research = localizedPages.get(locale).find((page) => page.id === "research");
     const prefix = localeConfig.locales.find((option) => option.code === locale).path;
     const archive = [SITE_ORIGIN + SITE_BASE_PATH, prefix, research.slug, "#publications"]
       .filter(Boolean).join("/");
-    assert.ok(html.includes(`href="${archive}"`));
-    for (const [, url] of html.matchAll(/(?:href|src)="(\/jorpago2\/[^"]+)"/g)) {
-      assert.ok(await exists(outputFileForUrl(url)), `Missing mockup target for ${url}`);
+    for (const page of [html, classic]) {
+      assert.match(page, /<meta name="robots" content="noindex/);
+      assert.doesNotMatch(page, /\{\{\w+\}\}|<template\b|<select\b|interferometer\.svg/);
+      assert.equal(page.match(/<details>/g)?.length, currentCourses.length);
+      const papers = [...page.matchAll(/href="https:\/\/doi\.org\/([^"]+)"/g)].map((match) => match[1]);
+      assert.deepEqual(papers, selectedDois);
+      assert.ok(page.includes(`href="${archive}"`));
+      for (const [, url] of page.matchAll(/(?:href|src)="(\/jorpago2\/[^"]+)"/g)) {
+        assert.ok(await exists(outputFileForUrl(url)), `Missing mockup target for ${url}`);
+      }
     }
   }
 });
