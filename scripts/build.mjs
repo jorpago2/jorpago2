@@ -648,6 +648,25 @@ async function previewCV(localeRoot, teaching, publications, code) {
   };
 }
 
+function previewSoftware(software, code) {
+  const appUrl = ({ app }) => safeExternalUrl(`https://jorpago2.github.io/${app}/`, "software");
+  const links = (items) => items.map((item) =>
+    `<li><a href="${appUrl(item)}">${escapeHtml(item[code])}<span aria-hidden="true"> ↗</span></a></li>`
+  ).join("\n");
+  const choices = software.simulators.filter((item) => item.demo).map((item, index) => {
+    const { name, label, description } = software.demos[item.demo][code];
+    return `<label><input type="radio" name="model" value="${escapeHtml(item.demo)}"${index ? "" : " checked"}
+      data-url="${appUrl(item)}" data-label="${escapeHtml(label)}" data-description="${escapeHtml(description)}">
+      <span>${escapeHtml(name)}</span></label>`;
+  });
+  return {
+    ...software[code],
+    choices: choices.join("\n"),
+    simulationLinks: links(software.simulators),
+    labLinks: links(software.tools),
+  };
+}
+
 async function buildSitePreview(bundles, { publications, teaching }) {
   const root = path.join(OUTPUT_ROOT, "maqueta");
   const profile = await readFile(path.resolve("preview/profile.html"), "utf8");
@@ -656,6 +675,7 @@ async function buildSitePreview(bundles, { publications, teaching }) {
   const research = JSON.parse(await readFile("preview/research.json", "utf8"));
   const guide = JSON.parse(await readFile("preview/teaching.json", "utf8"));
   const biography = JSON.parse(await readFile("preview/biography.json", "utf8"));
+  const software = JSON.parse(await readFile("preview/software.json", "utf8"));
   const academic = await readFile("preview/academic.html", "utf8");
   await cp(path.resolve("preview/maqueta"), root, { recursive: true });
 
@@ -665,6 +685,7 @@ async function buildSitePreview(bundles, { publications, teaching }) {
   const cvPath = biographyPath + "cv/";
   const researchPath = signaturePath + "investigacion/";
   const teachingPath = signaturePath + "docencia/";
+  const softwarePath = signaturePath + "software/";
   const layouts = [
     { name: "cover", path: "", template: cover },
     { name: "luz", path: "luz/", template: await readFile("preview/luz.html", "utf8") },
@@ -675,6 +696,7 @@ async function buildSitePreview(bundles, { publications, teaching }) {
     { name: "cv", path: cvPath, template: await readFile("preview/cv.html", "utf8") },
     { name: "research", path: researchPath, template: academic },
     { name: "teaching", path: teachingPath, template: academic },
+    { name: "software", path: softwarePath, template: academic },
     { name: "poster", path: "v6/", template: profile, themeColor: "#faf9f5" },
     { name: "classic", path: "v5/", template: profile, themeColor: "#0c253e" },
   ];
@@ -719,6 +741,7 @@ async function buildSitePreview(bundles, { publications, teaching }) {
       cvUrl: previewUrl(cvPath),
       researchUrl: previewUrl(researchPath),
       teachingUrl: previewUrl(teachingPath),
+      softwareUrl: previewUrl(softwarePath),
     };
     const courses = previewTeaching(teaching, guide, code);
     const cv = await previewCV(localeRoot, teaching, publications, code);
@@ -729,10 +752,14 @@ async function buildSitePreview(bundles, { publications, teaching }) {
         back: guide[code].back,
         ...(layout.path.startsWith(signaturePath) ? signatureLinks : {}),
         ...(layout.name === "research" ? previewResearch(research, code, bibliography) : {}),
+        ...(layout.name === "software" ? previewSoftware(software, code) : {}),
         ...(layout.name === "teaching" || layout.name === "cv" ? courses : {}),
         ...(layout.name === "biography" || layout.name === "cv" ? biography[code] : {}),
         ...(layout.name === "cv" ? cv : {}),
-        pageTitle: layout.name === "biography" ? values.bio : strings.navigation[layout.name],
+        pageTitle: layout.name === "biography" ? values.bio : values[layout.name],
+        visualAssets: layout.name === "software"
+          ? '<script type="module" src="/jorpago2/maqueta/software.js"></script>'
+          : '<link rel="stylesheet" href="/jorpago2/maqueta/optics.css?v=3">\n    <script defer src="/jorpago2/maqueta/prisma.js"></script>',
         layout: layout.name,
         signatureUrl: previewUrl(signaturePath),
         themeColor: layout.themeColor,

@@ -1,0 +1,170 @@
+.field {
+  width: 100%;
+  height: clamp(13rem, 67vw, 25rem);
+}
+.field:not([hidden]) { display: block }
+@media (scripting: enabled) {
+  .field[hidden], .experiment[hidden] { display: block; visibility: hidden }
+  .experiment[hidden] { min-height: 11rem }
+}
+.intro { padding-bottom: var(--space) }
+.experiment {
+  max-width: 29rem;
+  font-size: clamp(1rem, 4.85cqi, 1.28rem);
+  pointer-events: auto;
+}
+[role="radiogroup"] {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  column-gap: .6em;
+  font-size: clamp(.9rem, 4.7cqi, 1.2rem);
+}
+[role="radiogroup"] label {
+  display: inline-flex;
+  position: relative;
+  min-height: 2.75rem;
+  align-items: center;
+  cursor: pointer;
+  color: var(--muted);
+}
+input[type="radio"] { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer }
+input:checked + span {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: .11em;
+  text-underline-offset: .48em;
+}
+input:focus-visible + span, input[type="range"]:focus-visible, button:focus-visible {
+  outline: 2px solid #174483;
+  outline-offset: 4px;
+}
+.parameter, .playback {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .6em;
+}
+.parameter {
+  margin-top: clamp(1.25rem, 4.5cqi, 2rem);
+  font-size: .96em;
+}
+output { font-variant-numeric: tabular-nums; white-space: nowrap }
+.playback { margin: .2em 0 .65em; gap: .9em }
+input[type="range"] {
+  margin: 0;
+  flex: 1;
+  min-width: 0;
+  appearance: none;
+  background: linear-gradient(var(--ink), var(--ink)) center / 100% 1px no-repeat;
+  height: 2.75rem;
+  cursor: pointer;
+  color: var(--ink);
+}
+input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  width: 1.12rem;
+  height: 1.12rem;
+  border-radius: 50%;
+  background: currentColor;
+}
+input[type="range"]::-moz-range-thumb {
+  border: none;
+  width: 1.12rem;
+  height: 1.12rem;
+  border-radius: 50%;
+  background: currentColor;
+}
+button {
+  background: none;
+  border: 0;
+  color: var(--ink);
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+button svg { fill: currentColor }
+button.running .play, button:not(.running) .pause { display: none }
+button:hover, input[type="range"]:hover, [role="radiogroup"] label:hover { color: #174483 }
+
+.more { display: flow-root; font-size: .95em }
+.launch {
+  float: left;
+  min-height: 2.75rem;
+  display: inline-flex;
+  gap: .35em;
+  align-items: center;
+  margin-right: .9em;
+  font-weight: 535;
+}
+summary {
+  margin-left: auto;
+  width: fit-content;
+  min-height: 2.75rem;
+  padding: 0;
+  font: inherit;
+  color: var(--muted);
+  border: 0;
+  gap: .35em;
+}
+summary::after { font-size: 1.2em }
+.intro #description {
+  clear: both;
+  padding-top: .75em;
+  font-size: clamp(.96rem, 3.9cqi, 1.08rem);
+  color: var(--muted);
+  text-wrap: pretty;
+  letter-spacing: -.012em;
+  width: 100%;
+  max-width: none;
+  line-height: 1.5;
+}
+#simulators {
+  border-top: 1px solid var(--line);
+  padding-block: var(--space);
+  display: grid;
+  gap: var(--space) var(--gap);
+}
+h2 {
+  font-size: clamp(2.4rem, 9.5vw, 4.8rem);
+  margin-bottom: .45em;
+}
+ul {
+  list-style: none;
+  padding: 0;
+  font-size: clamp(1.11rem, 1.72vw, 1.65rem);
+  line-height: 1.26;
+}
+li a { display: inline-block; padding-block: .58em }
+li span { font-size: .78em; white-space: nowrap }
+#simulators nav {
+  grid-column: 1 / -1;
+  font-size: clamp(1rem, 1.28vw, 1.25rem);
+  color: var(--muted);
+}
+@media (min-width: 52rem) {
+  .field {
+    grid-area: 1 / 2 / -1 / -1;
+    min-height: 100%;
+    height: 0;
+    align-self: stretch;
+    mask-image: linear-gradient(to right, transparent, black 24%);
+  }
+  .intro {
+    grid-area: 2 / 1;
+    width: 100%;
+    padding-block: var(--space);
+  }
+  h1 { font-size: 22.8cqi }
+  h2 { font-size: clamp(2.4rem, 6.2vw, 4.8rem) }
+  #simulators { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+}
+@media (prefers-reduced-motion: no-preference) {
+  li a:hover span, .launch:hover span { transform: translate(.12em,-.12em) }
+}
+@media (forced-colors: active) {
+  input[type="range"] { appearance: auto }
+}

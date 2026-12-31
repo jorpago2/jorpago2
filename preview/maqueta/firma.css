@@ -33,7 +33,7 @@ p a:is(:hover, :focus-visible) { text-decoration-color: currentColor }
   letter-spacing: -.035em;
 }
 .paths a {
-  font-size: clamp(.875rem, 5cqi, 1.3rem);
+  font-size: clamp(.875rem, 4.45cqi, 1.3rem);
   background: linear-gradient(90deg, currentColor 50%, #124ae2 62%, #65caff 65%, #ff8a30 68%, transparent 75%)
     100% calc(50% + .7em) / 400% 1px no-repeat;
 }
@@ -70,6 +70,7 @@ p a:is(:hover, :focus-visible) { text-decoration-color: currentColor }
   .paths a { font-size: clamp(.875rem, 3.8cqi, 1.3rem) }
 }
 
-@container (max-width: 16rem) {
-  .paths a { flex-basis: 100%; justify-content: start }
+@container (max-width: 19.5rem) {
+  .paths a { flex-basis: 46%; justify-content: start; font-size: 1rem }
+  .paths a:nth-child(even) { justify-content: end }
 }

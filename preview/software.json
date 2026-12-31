@@ -1,0 +1,101 @@
+{
+  "es": {
+    "models": "Modelo físico",
+    "play": "Animar",
+    "pause": "Pausar",
+    "launch": "Abrir simulador",
+    "model": "Modelo",
+    "simulations": "Simuladores",
+    "lab": "Laboratorio",
+    "projectsLabel": "Proyectos de software",
+    "portal": "Portal de software"
+  },
+  "ca": {
+    "models": "Model físic",
+    "play": "Anima",
+    "pause": "Pausa",
+    "launch": "Obri el simulador",
+    "model": "Model",
+    "simulations": "Simuladors",
+    "lab": "Laboratori",
+    "projectsLabel": "Projectes de programari",
+    "portal": "Portal de programari"
+  },
+  "en": {
+    "models": "Physical model",
+    "play": "Play",
+    "pause": "Pause",
+    "launch": "Open simulator",
+    "model": "Model",
+    "simulations": "Simulators",
+    "lab": "Laboratory",
+    "projectsLabel": "Software projects",
+    "portal": "Software hub"
+  },
+  "demos": {
+    "waves": {
+      "es": {
+        "name": "Interferencia",
+        "label": "Separación entre fuentes",
+        "description": "Dos fuentes en fase emiten ondas circulares. La separación se mide en longitudes de onda (λ). El azul y el naranja indican signos opuestos del campo instantáneo. La amplitud de cada onda decae como 1/√r fuera de la fuente."
+      },
+      "ca": {
+        "name": "Interferència",
+        "label": "Separació entre fonts",
+        "description": "Dues fonts en fase emeten ones circulars. La separació es mesura en longituds d’ona (λ). El blau i el taronja indiquen signes oposats del camp instantani. L’amplitud de cada ona decreix com 1/√r fora de la font."
+      },
+      "en": {
+        "name": "Interference",
+        "label": "Source separation",
+        "description": "Two in-phase sources emit circular waves. Their separation is measured in wavelengths (λ). Blue and orange show opposite signs of the instantaneous field. Outside each source the wave amplitude falls off as 1/√r."
+      }
+    },
+    "guide": {
+      "es": {
+        "name": "Guía óptica",
+        "label": "Modo transversal",
+        "description": "Campo eléctrico en una guía plana simétrica de 2,6 µm de espesor a λ = 1,55 µm. Los índices del núcleo y del revestimiento son 2 y 1,45. El orden del modo indica cuántos nodos hay en la dirección transversal. Índice efectivo"
+      },
+      "ca": {
+        "name": "Guia òptica",
+        "label": "Mode transversal",
+        "description": "Camp elèctric en una guia plana simètrica de 2,6 µm de gruix a λ = 1,55 µm. Els índexs del nucli i del revestiment són 2 i 1,45. L’ordre del mode indica quants nodes hi ha en la direcció transversal. Índex efectiu"
+      },
+      "en": {
+        "name": "Waveguide",
+        "label": "Transverse mode",
+        "description": "Electric field in a 2.6 µm symmetric slab waveguide at λ = 1.55 µm. The core and cladding indices are 2 and 1.45. The mode order gives the number of transverse nodes. Effective index"
+      }
+    },
+    "line": {
+      "es": {
+        "name": "Línea de RF",
+        "label": "Resistencia de carga",
+        "description": "Tensión en una línea de 50 Ω sin pérdidas. La carga está a la derecha. La curva azul es la tensión instantánea y las líneas naranjas marcan su envolvente. A 50 Ω desaparece la reflexión. Coeficiente de reflexión"
+      },
+      "ca": {
+        "name": "Línia de RF",
+        "label": "Resistència de càrrega",
+        "description": "Tensió en una línia de 50 Ω sense pèrdues. La càrrega està a la dreta. La corba blava és la tensió instantània i les línies taronja en marquen l’envolupant. A 50 Ω desapareix la reflexió. Coeficient de reflexió"
+      },
+      "en": {
+        "name": "RF line",
+        "label": "Load resistance",
+        "description": "Voltage on a lossless 50 Ω line with the load on the right. The blue curve shows instantaneous voltage. The orange lines show its envelope. At 50 Ω there is no reflection. Reflection coefficient"
+      }
+    }
+  },
+  "simulators": [
+    { "app": "fdtd-2d-simulator", "demo": "waves", "es": "Ondas electromagnéticas", "ca": "Ones electromagnètiques", "en": "Electromagnetic waves" },
+    { "app": "waveguide-mode-solver", "demo": "guide", "es": "Modos de una guía óptica", "ca": "Modes d’una guia òptica", "en": "Optical waveguide modes" },
+    { "app": "rf-web-simulator", "demo": "line", "es": "Redes de radiofrecuencia", "ca": "Xarxes de radiofreqüència", "en": "RF networks" },
+    { "app": "drift-difussion-simulator", "es": "Unión PN y transistor NPN", "ca": "Unió PN i transistor NPN", "en": "PN junction and NPN transistor" },
+    { "app": "optothermal_simulator", "es": "Calentamiento láser de VO₂", "ca": "Escalfament làser de VO₂", "en": "Laser heating of VO₂" }
+  ],
+  "tools": [
+    { "app": "gds2goo", "es": "Fotolitografía a partir de GDSII", "ca": "Fotolitografia a partir de GDSII", "en": "Photolithography from GDSII" },
+    { "app": "spincoatsim", "es": "Recubrimiento por giro", "ca": "Recobriment per rotació", "en": "Spin coating" },
+    { "app": "reflectometry", "es": "Reflectometría de películas finas", "ca": "Reflectometria de pel·lícules fines", "en": "Thin-film reflectometry" },
+    { "app": "setupsketch", "es": "Esquemas de montajes ópticos", "ca": "Esquemes de muntatges òptics", "en": "Optical setup diagrams" }
+  ]
+}

@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { access, readFile, readdir, stat } from "node:fs/promises";
 import path from "node:path";
 import test from "node:test";
+import { interference, slabMode, transmissionLine, waveguide } from "../preview/maqueta/fields.js";
 
 const SITE_BASE_PATH = "/jorpago2";
 const SITE_ORIGIN = "https://www.uv.es";
@@ -743,9 +744,10 @@ test("the homepage mockup is only included in the GitHub Pages preview", async (
       return [SITE_ORIGIN + SITE_BASE_PATH, prefix, slug].filter(Boolean).join("/") + "/";
     };
     const researchUrl = `/jorpago2/maqueta/firma/investigacion/${folder ? folder + "/" : ""}`;
+    const softwareUrl = `/jorpago2/maqueta/firma/software/${folder ? folder + "/" : ""}`;
     const paths = signature.match(/<nav class="paths"[^>]*>([\s\S]*?)<\/nav>/)[1];
     assert.deepEqual([...paths.matchAll(/href="([^"]+)"/g)].map((match) => match[1]),
-      [researchUrl + "#publications", pageUrl("research-notes"), pageUrl("contact")]);
+      [researchUrl + "#publications", softwareUrl, pageUrl("research-notes"), pageUrl("contact")]);
     const biographyUrl = `/jorpago2/maqueta/firma/trayectoria/${folder ? folder + "/" : ""}`;
     assert.ok(signature.includes(`<h1><a href="${biographyUrl}"`));
     assert.match(signature, />Jorge Parra Gómez<\/a><\/h1>/);
@@ -863,6 +865,7 @@ test("Firma groups teaching by degree and links to UV subjects, materials and th
   const guide = JSON.parse(await readFile("preview/teaching.json", "utf8"));
   for (const [locale, folder] of [["es", ""], ["ca", "va/"], ["en", "en/"]]) {
     const html = await readAcademicPreview("docencia", locale, folder);
+    assert.ok(html.includes(`href="/jorpago2/maqueta/firma/software/${folder}"`));
     const [current, history] = html.split('<details class="history">');
     assert.match(current, /#persona-tutories"/);
     assert.equal(current.match(/class="programme"/g)?.length, 3);
@@ -884,6 +887,76 @@ test("Firma groups teaching by degree and links to UV subjects, materials and th
       for (const { url, titleHtml } of entries) assert.ok(html.includes(`href="${url}">${titleHtml}</a>`));
     }
   }
+});
+
+test("Firma offers three interactive examples and the complete software directory", async () => {
+  const dir = path.join(OUTPUT_ROOT, "maqueta", "firma", "software");
+  assert.equal(await exists(dir), IS_PREVIEW);
+  if (!IS_PREVIEW) return;
+  const software = JSON.parse(await readFile("preview/software.json", "utf8"));
+  assert.ok(await exists(path.join(OUTPUT_ROOT, "maqueta", "fields.js")));
+  for (const [locale, folder] of [["es", ""], ["ca", "va/"], ["en", "en/"]]) {
+    const html = await readAcademicPreview("software", locale, folder);
+    assert.match(html, /type="module" src="\/jorpago2\/maqueta\/software\.js"/);
+    assert.doesNotMatch(html, /prisma\.js|optics\.css/);
+    assert.equal(html.match(/type="radio"/g)?.length, 3);
+    assert.equal(html.match(/type="range"/g)?.length, 1);
+    for (const item of [...software.simulators, ...software.tools]) {
+      const url = `https://jorpago2.github.io/${item.app}/`;
+      assert.ok(html.includes(`href="${url}">${item[locale]}`));
+      if (item.demo) {
+        const { name, label } = software.demos[item.demo][locale];
+        assert.ok(html.includes(`data-url="${url}" data-label="${label}"`));
+        assert.ok(html.includes(`<span>${name}</span>`));
+      }
+    }
+    for (const section of ["docencia", "investigacion"]) {
+      assert.ok(html.includes(`href="/jorpago2/maqueta/firma/${section}/${folder}"`));
+    }
+  }
+});
+
+test("identical sources interfere symmetrically and reinforce at the midpoint", () => {
+  const { cos, sin } = interference(101, 81, 2);
+  const centre = 40 * 101 + 50;
+  assert.ok(Math.abs(cos[centre] - 2) < .001);
+  assert.ok(Math.abs(sin[centre]) < .02);
+  for (let i = 0; i < centre; i++) {
+    assert.equal(cos[i], cos[2 * centre - i]);
+    assert.equal(sin[i], sin[2 * centre - i]);
+  }
+});
+
+test("guided TE modes satisfy index bounds, symmetry and interface continuity", () => {
+  let previous = 2;
+  for (let order = 0; order <= 4; order++) {
+    const { effectiveIndex, profile, halfWidth: a } = slabMode(order);
+    assert.ok(1.45 < effectiveIndex && effectiveIndex < previous);
+    previous = effectiveIndex;
+    assert.ok(Math.abs(profile(.7) - (-1) ** order * profile(-.7)) < 1e-10);
+    const h = 1e-6;
+    const left = (profile(a) - profile(a - h)) / h;
+    const right = (profile(a + h) - profile(a)) / h;
+    assert.ok(Math.abs(left - right) < .0001);
+    const field = waveguide(91, 71, order);
+    assert.equal(field.effectiveIndex, effectiveIndex);
+    assert.ok(Math.abs(field.cos[35 * 91] - profile(0)) < 1e-6);
+  }
+  assert.throws(() => slabMode(5), RangeError);
+});
+
+test("a matched 50 ohm line has a flat envelope and a short has zero load voltage", () => {
+  const matched = transmissionLine(101, 50);
+  assert.equal(matched.reflection, 0);
+  assert.ok(matched.envelope.every((v) => Math.abs(v - 1) < 1e-6));
+  const short = transmissionLine(101, 0);
+  assert.equal(short.reflection, -1);
+  assert.equal(short.envelope[100], 0);
+  assert.equal(short.envelope[90], 2);
+  const load = transmissionLine(101, 150);
+  assert.equal(load.reflection, .5);
+  assert.equal(load.envelope[100], 1.5);
+  assert.equal(load.envelope[90], .5);
 });
 
 test("the comparison opens Firma and links to all the homepage proposals", async () => {
