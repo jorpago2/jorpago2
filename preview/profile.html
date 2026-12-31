@@ -7,14 +7,13 @@
     <meta name="theme-color" content="#0c253e">
     <title>Jorge Parra Gómez | Universitat de València</title>
     <link rel="preload" href="/jorpago2/maqueta/fonts/public-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/jorpago2/maqueta/style.css?v=4">
-    <script src="/jorpago2/maqueta/profile.js?v=3" defer></script>
+    <link rel="stylesheet" href="/jorpago2/maqueta/style.css?v=5">
+    <script src="/jorpago2/maqueta/profile.js?v=5" defer></script>
   </head>
   <body>
     <svg class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
       <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
       <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17M13 5l7 7-7 7"/></symbol>
-      <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
       <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
       <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 6 9 7 9-7"/></symbol>
       <symbol id="scholar" viewBox="0 0 24 24"><path d="m1 9 11-5 11 5-11 5zM5 11v6q7 5 14 0v-6m3-2v7"/></symbol>
@@ -65,37 +64,31 @@
       <div class="wrap layout">
         <section class="research" aria-labelledby="research-title">
           <h2 id="research-title">{{research}}</h2>
-          <p><span class="lead">{{lead}}</span> {{summary}}</p>
-          <img class="circuit" src="/jorpago2/maqueta/interferometer.svg" width="560" height="200" alt="{{circuit}}">
+          <p class="lead">{{lead}}</p>
+          <p class="summary">{{summary}}</p>
           <div class="research-links">
             <a href="{{researchUrl}}">{{areas}}<svg aria-hidden="true"><use href="#arrow"/></svg></a>
             <a href="https://jorpago2.github.io/" target="_blank" rel="noopener noreferrer">{{software}}<svg aria-hidden="true"><use href="#out"/></svg></a>
           </div>
         </section>
         <section class="papers" id="publications" aria-labelledby="papers-title">
-          <div class="section-title">
-            <h2 id="papers-title">{{publications}}</h2>
-            <div class="picker" hidden>
-              <select aria-label="{{year}}" id="year">{{years}}</select>
-              <svg aria-hidden="true"><use href="#down"/></svg>
-            </div>
-          </div>
-          <div id="issues">{{issues}}</div>
+          <h2 id="papers-title">{{selection}}</h2>
+          <ul lang="en">{{selectedPapers}}</ul>
           <a class="more" href="{{researchUrl}}#publications">{{more}}<svg aria-hidden="true"><use href="#arrow"/></svg></a>
         </section>
-        <div class="side">
-          <section class="teaching" id="teaching" aria-labelledby="teaching-title">
-            <div class="section-title"><h2 id="teaching-title">{{teaching}}</h2><span>{{period}}</span></div>
-            {{courses}}
-            <a class="more" href="{{teachingUrl}}">{{allCourses}}<svg aria-hidden="true"><use href="#arrow"/></svg></a>
-            <a class="more" href="{{contactUrl}}#student-projects-title">{{theses}}<svg aria-hidden="true"><use href="#arrow"/></svg></a>
-          </section>
-          <section class="notes" aria-labelledby="blog-title">
+        <section class="teaching" id="teaching" aria-labelledby="teaching-title">
+          <div class="section-title"><h2 id="teaching-title">{{teaching}}</h2><span>{{period}}</span></div>
+          {{courses}}
+          <a class="more" href="{{teachingUrl}}">{{allCourses}}<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="more" href="{{contactUrl}}#student-projects-title">{{theses}}<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        </section>
+        <section class="notes" aria-labelledby="blog-title">
+          <div>
             <h2 id="blog-title"><a href="{{blogUrl}}">{{blog}}<svg aria-hidden="true"><use href="#arrow"/></svg></a></h2>
             <p>{{credit}}</p>
-            {{recent}}
-          </section>
-        </div>
+          </div>
+          {{recent}}
+        </section>
       </div>
     </main>
     <footer>

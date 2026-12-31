@@ -33,11 +33,11 @@ h2 { font-size: clamp(1.625rem, 2.25vw, 2rem) }
 img { display: block; max-width: 100% }
 sub { line-height: 0 }
 a { color: inherit; text-decoration: none; text-underline-offset: .22em; text-decoration-thickness: .075em }
-button, select { font: inherit; color: inherit; background: none; border: 0; padding: 0 }
-button, select, summary { cursor: pointer }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0 }
+button, summary { cursor: pointer }
 svg { flex: none; width: 1.2em; height: 1.2em; fill: none; stroke: currentColor; stroke-linejoin: round }
 svg:not(.brand svg) { stroke-width: 1.8; stroke-linecap: round }
-.icons, .menu, [hidden] { display: none }
+.icons, .menu { display: none }
 :focus-visible { outline: 3px solid #087c91; outline-offset: 4px; border-radius: .2rem }
 :is(.profile, footer) :focus-visible { outline-color: var(--tint) }
 :target { scroll-margin-block-start: 1.5rem }
@@ -92,27 +92,28 @@ h1 { font-size: clamp(2.75rem, 4.35vw, 4rem); font-weight: 610; line-height: 1.0
 
 /* Research and teaching */
 .layout {
-  display: grid; grid-template-columns: minmax(0, 1.62fr) minmax(21rem, 1fr); align-items: start;
+  display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(21rem, 1fr); align-items: start;
   gap: clamp(2rem, 4vw, 4rem) clamp(2.75rem, 6.6vw, 6.5rem);
-  margin-block: var(--section) calc(1.5 * var(--section));
+  margin-block: var(--section);
 }
-.research {
-  grid-column: 1 / -1;
-  display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); column-gap: 5%;
+.research, .notes {
+  grid-column: 1 / -1; display: grid; grid-template-columns: subgrid;
+  align-items: start;
 }
-.circuit { grid-area: 1 / 2 / span 3; align-self: center; width: 100%; height: auto }
 .research h2 {
+  grid-column: 1 / -1; margin-bottom: 1.2rem;
   font-size: .85rem; font-weight: 660; letter-spacing: .09em; text-transform: uppercase; color: var(--accent);
 }
-.research p {
-  margin-block: 1.25rem 1.1rem; font-size: clamp(1rem, 1.22vw, 1.1rem);
+.summary {
+  font-size: clamp(1rem, 1.22vw, 1.1rem);
   line-height: 1.65; color: var(--body); text-wrap: pretty;
 }
 .lead {
-  display: block; margin-bottom: 1.2rem; color: var(--ink);
+  grid-row: 2 / span 2; color: var(--ink);
   font-size: clamp(1.7rem, 2.38vw, 2.2rem); font-weight: 530; line-height: 1.23;
   letter-spacing: -.037em; text-wrap: balance;
 }
+.research-links { margin-top: .8rem }
 .research-links a, .more { font-size: .95rem; font-weight: 550; color: var(--accent); letter-spacing: -.01em }
 :is(.profiles, .research-links, .notes, footer) a:hover, .more:hover, .paper:hover span { text-decoration-line: underline }
 .more:hover svg, .research-links a:hover svg, .notes a:hover svg { transform: translateX(.2em) }
@@ -135,35 +136,22 @@ details p { color: var(--muted); font-size: .93rem; padding-block-end: 1.15rem; 
 .teaching .more { display: flex; width: fit-content; font-size: .925rem }
 .teaching .more:first-of-type { margin-block-start: 1rem }
 
-/* Publication archive */
-.papers .section-title { padding-block-end: .85rem; border-bottom: 1px solid var(--line) }
-.picker { position: relative }
-.picker select {
-  color: var(--ink); appearance: none; font-size: 1rem; font-weight: 460;
-  width: 5.75rem; padding: .7rem 2.25rem .7rem .9rem; line-height: 1.3;
-  background: var(--panel); border-radius: .4rem;
-}
-.picker:has(option[value="all"]:checked) select { width: auto }
-.picker select:hover { background: var(--line) }
-.picker svg { position: absolute; inset: 0 .7rem 0 auto; margin-block: auto; pointer-events: none; color: var(--accent) }
-.issue h3 { margin-top: 2rem; font-size: 1.3rem }
-.issue ul { padding: 0; list-style: none }
-.issue li { padding-block: 1.9rem; border-bottom: 1px solid var(--line); overflow-wrap: anywhere }
+/* Selected research and the latest blog post */
+.papers h2 { padding-block-end: 1.3rem; border-bottom: 1px solid var(--line) }
+.papers ul { padding: 0; list-style: none }
+.papers li { padding-block: 1.6rem; border-bottom: 1px solid var(--line); overflow-wrap: anywhere }
 .paper {
   display: flex; align-items: baseline; gap: 1rem; justify-content: space-between;
-  margin-bottom: .7rem; font-size: clamp(1.145rem, 1.5vw, 1.375rem); font-weight: 590;
+  margin-bottom: .55rem; font-size: clamp(1.145rem, 1.5vw, 1.375rem); font-weight: 590;
   letter-spacing: -.02em; line-height: 1.35; text-wrap: balance;
 }
 .paper svg { align-self: flex-start; margin-block-start: .1em; color: var(--accent); width: .9em }
-.authors, .journal { color: var(--muted); font-size: .9rem; line-height: 1.6; text-wrap: pretty }
-.authors strong { font-weight: 595; color: var(--body); white-space: nowrap }
-.journal { margin-top: .18rem }
-.journal em { color: var(--accent); font-weight: 520 }
+.journal { color: var(--muted); font-size: .925rem; line-height: 1.55 }
 .papers .more { margin-top: 1rem }
-.notes { margin-top: var(--section); padding-inline: clamp(.2rem, 1.4vw, 1.35rem) }
+.notes { padding-top: var(--section); border-top: 1px solid var(--line); align-items: center }
 .notes h2 { font-size: 1.45rem; font-weight: 580 }
 .notes svg { width: 1em; color: var(--accent) }
-.notes > p { margin-block: .8rem 1.6rem; font-size: .96rem; line-height: 1.62; color: var(--muted) }
+.notes p { margin-top: .6rem; font-size: .96rem; line-height: 1.62; color: var(--muted); text-wrap: pretty }
 .notes article { border-inline-start: 2px solid var(--accent); padding-inline-start: 1.2rem }
 time { color: var(--accent); font-size: .9rem; font-weight: 450 }
 .notes h3 { font-weight: 550; font-size: 1.15rem; letter-spacing: -.02em; line-height: 1.4; margin-top: .35rem }
@@ -195,14 +183,10 @@ footer svg { color: var(--tint) }
 @media (max-width: 54rem) {
   .wrap { max-width: 45rem }
   .layout { grid-template-columns: minmax(0, 1fr); row-gap: var(--section); reading-flow: grid-rows }
-  .research { grid-template-columns: 1fr min(36%, 10rem); align-items: center }
-  .circuit { grid-area: 1 / 2; justify-self: end }
-  .research p, .research-links { grid-column: 1 / -1 }
-  .research p { margin-block: 1rem .9rem }
+  .research, .notes { display: block }
   .lead { font-size: clamp(1.4rem, 6.2vw, 1.85rem); line-height: 1.25; margin-bottom: 1rem }
-  .side { display: contents }
   .teaching { grid-row: 2 }
-  .notes { margin-top: 0; padding-inline: 0 }
+  .notes article { margin-top: 1.5rem }
   .identity { grid-template-columns: 8.5rem 1fr }
   .department { margin-block: .55rem .95rem }
   h1 { font-size: 2.65rem }
@@ -242,9 +226,9 @@ footer svg { color: var(--tint) }
   .teaching .section-title span { font-size: .83rem }
   summary { padding-block: 1rem }
   .teaching .section-title { margin-bottom: .95rem }
-  .issue li { padding-block: 1.55rem }
+  .papers li { padding-block: 1.35rem }
   .paper { gap: .5rem; line-height: 1.38 }
-  .authors, .journal { font-size: .875rem }
+  .journal { font-size: .9rem }
   .footer-content { grid-template-columns: 1fr; gap: 1.25rem }
   .footer-content .external { column-gap: .8rem }
 }
@@ -263,7 +247,7 @@ footer svg { color: var(--tint) }
   .research-links a { font-size: .86rem }
 }
 @media (prefers-reduced-motion: no-preference) {
-  a, button, summary, select { transition: color .18s, background-color .18s, border-color .18s }
+  a, button, summary { transition: color .18s, background-color .18s, border-color .18s }
   a svg, summary svg, nav a::after { transition: transform .2s ease-out }
   details[open] p { animation: reveal .2s ease-out }
   @keyframes reveal { from { opacity: 0; transform: translateY(.3rem) } }

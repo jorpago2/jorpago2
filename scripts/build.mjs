@@ -533,18 +533,23 @@ async function loadLocaleBundles() {
   );
 }
 
-function previewPublication(entry) {
-  // The shared bibliography contains formatted HTML, including subscripts and author emphasis.
-  const citation = entry.match(/^(.*?), “(.*?),” <em>(.*?)<\/em>, (.*?), doi: <a href="(https:\/\/doi\.org\/[^"]+)"/);
-  if (!citation) return `<li>${entry}</li>`;
-  const [, authors, title, journal, details, doi] = citation;
-  return `<li>
-    <a class="paper" href="${doi}" target="_blank" rel="noopener noreferrer">
-      <span>${title}</span><svg aria-hidden="true"><use href="#out"/></svg>
-    </a>
-    <p class="authors">${authors}</p>
-    <p class="journal"><em>${journal}</em> ${details}</p>
-  </li>`;
+function previewPublication(publications, doi) {
+  const url = `https://doi.org/${doi}`;
+  for (const { year, entries } of publications) {
+    const entry = entries.find((citation) => citation.includes(`href="${url}"`));
+    if (!entry) continue;
+    // Keep the original subscript markup in the paper title.
+    const match = entry.match(/“(.+?),” <em>(.+?)<\/em>/);
+    if (!match) throw new Error(`Cannot read the title and journal for ${doi}`);
+    const [, title, journal] = match;
+    return `<li>
+      <a class="paper" href="${url}" target="_blank" rel="noopener noreferrer">
+        <span>${title}</span><svg aria-hidden="true"><use href="#out"/></svg>
+      </a>
+      <p class="journal"><em>${journal}</em> · ${year}</p>
+    </li>`;
+  }
+  throw new Error(`Selected paper not found in the bibliography: ${doi}`);
 }
 
 async function buildHomepagePreview(bundles, { publications, teaching }) {
@@ -555,10 +560,7 @@ async function buildHomepagePreview(bundles, { publications, teaching }) {
 
   const folders = { es: "", en: "en/", ca: "va/" };
   const home = (code) => `${SITE_BASE_PATH}/maqueta/${folders[code]}`;
-  const issues = publications.map(({ year, entries }) =>
-    `<div class="issue" data-year="${year}"><h3>${year}</h3>
-      <ul lang="en">${entries.map(previewPublication).join("\n")}</ul></div>`,
-  ).join("\n");
+  const selectedPapers = labels.selectedDois.map((doi) => previewPublication(publications, doi)).join("\n");
   for (const { locale, strings, pages, pagesById } of bundles) {
     const { code } = locale;
     const url = (id) => canonicalUrl(pagesById.get(id).slug, locale);
@@ -585,9 +587,7 @@ async function buildHomepagePreview(bundles, { publications, teaching }) {
       languages: bundles.map(({ locale: option }) =>
         `<a href="${home(option.code)}" lang="${option.code}" hreflang="${option.code}"${option.code === code ? ' aria-current="page"' : ""}>${option.label}</a>`,
       ).join(""),
-      years: publications.map(({ year }) => `<option>${year}</option>`).join("") +
-        `<option value="all">${labels[code].allYears}</option>`,
-      issues,
+      selectedPapers,
       courses: teaching.currentCourses.map(({ title, details }) =>
         `<details><summary>${escapeHtml(title[code])}<svg aria-hidden="true"><use href="#plus"/></svg></summary>
           <p>${escapeHtml(details[code])}</p></details>`,
