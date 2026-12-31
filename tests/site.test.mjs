@@ -759,8 +759,8 @@ test("the homepage mockup is only included in the GitHub Pages preview", async (
     const header = biography.match(/<header>([\s\S]*?)<\/header>/)[1];
     assert.match(header, /<span aria-hidden="true">←<\/span> <bdi class="profile-name" data-headline="biography">Jorge Parra Gómez<\/bdi><\/a>/);
     assert.match(signature, /<script defer src="\/jorpago2\/maqueta\/prisma\.js(?:\?v=\d+)?"/);
-    assert.match(signature, /<main data-prism>/);
-    assert.match(signature, /<\/figure>\s*<div class="glass" data-extend="\d+" aria-hidden="true"><\/div>/);
+    assert.equal(signature.match(/class="glass"/g)?.length, 1);
+    assert.match(signature, /<div class="glass" aria-hidden="true"><\/div>\s*<\/figure>/);
     assert.equal(signature.match(/<p>/g)?.length, 1);
     const introduction = signature.match(/<p>([\s\S]*?)<\/p>/)[1];
     assert.ok(introduction.includes(`href="${researchUrl}"`));
