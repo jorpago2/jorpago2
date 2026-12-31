@@ -533,43 +533,84 @@ async function loadLocaleBundles() {
   );
 }
 
-function previewPublication(publications, doi) {
-  const url = `https://doi.org/${doi}`;
-  for (const { year, entries } of publications) {
-    const entry = entries.find((citation) => citation.includes(`href="${url}"`));
-    if (!entry) continue;
-    // Keep the original subscript markup in the paper title.
-    const match = entry.match(/“(.+?),” <em>(.+?)<\/em>/);
-    if (!match) throw new Error(`Cannot read the title and journal for ${doi}`);
-    const [, title, journal] = match;
-    return `<li>
-      <a class="paper" href="${url}" target="_blank" rel="noopener noreferrer">
-        <span>${title}</span><svg aria-hidden="true"><use href="#out"/></svg>
-      </a>
-      <p class="journal"><em>${journal}</em> · ${year}</p>
-    </li>`;
-  }
-  throw new Error(`Selected paper not found in the bibliography: ${doi}`);
+// Read the same citations as the UV site, retaining author emphasis and chemical subscripts.
+function previewBibliography(publications) {
+  const papers = new Map();
+  const years = publications.map(({ year, entries }) => {
+    const items = entries.map((entry) => {
+      const match = entry.match(/^(.+?), “(.+?),” <em>(.+?)<\/em>(.*?), doi: <a href="https:\/\/doi\.org\/([^"]+)"/);
+      if (!match) throw new Error(`Cannot read publication in ${year}: ${entry}`);
+      const [, authors, title, journal, details, doi] = match;
+      const url = `https://doi.org/${doi}`;
+      papers.set(doi, { url, title, journal, year });
+      return `<li lang="en">
+        <a class="paper" href="${url}">${title}<span aria-hidden="true"> ↗</span></a>
+        <p class="authors">${authors}</p>
+        <p><cite>${journal}</cite>${details}.</p>
+      </li>`;
+    });
+    return `<section class="year">
+      <h3>${year}</h3>
+      <ul>${items.join("\n")}</ul>
+    </section>`;
+  });
+  const paper = (doi) => {
+    if (!papers.has(doi)) throw new Error(`Selected paper not found in the bibliography: ${doi}`);
+    return papers.get(doi);
+  };
+  return { paper, years };
 }
 
-async function buildHomepagePreview(bundles, { publications, teaching }) {
+function previewPublication({ url, title, journal, year }) {
+  return `<li>
+    <a class="paper" href="${url}" target="_blank" rel="noopener noreferrer">
+      <span>${title}</span><svg aria-hidden="true"><use href="#out"/></svg>
+    </a>
+    <p class="journal"><em>${journal}</em> · ${year}</p>
+  </li>`;
+}
+
+function previewResearch(research, code, { paper, years }) {
+  const topics = research.topics.map((topic) => {
+    const { url, journal, year } = paper(topic.doi);
+    const { title, text } = topic[code];
+    return `<article>
+      <h2>${escapeHtml(title)}</h2>
+      <p>${escapeHtml(text)}</p>
+      <a class="reference" href="${url}"><cite lang="en">${journal}</cite> (${year})<span aria-hidden="true"> ↗</span></a>
+    </article>`;
+  });
+  const [latest, ...earlier] = years;
+  const archive = earlier.length ? `<details>
+    <summary>${escapeHtml(research[code].previous)}</summary>
+    ${earlier.join("\n")}
+  </details>` : "";
+  return { ...research[code], topics: topics.join("\n"), bibliography: latest + archive };
+}
+
+async function buildSitePreview(bundles, { publications, teaching }) {
   const root = path.join(OUTPUT_ROOT, "maqueta");
   const profile = await readFile(path.resolve("preview/profile.html"), "utf8");
   const cover = await readFile(path.resolve("preview/cover.html"), "utf8");
   const labels = JSON.parse(await readFile(path.resolve("preview/profile.json"), "utf8"));
+  const research = JSON.parse(await readFile("preview/research.json", "utf8"));
   await cp(path.resolve("preview/maqueta"), root, { recursive: true });
 
   const folders = { es: "", en: "en/", ca: "va/" };
+  const signaturePath = "firma/";
+  const researchPath = signaturePath + "investigacion/";
   const layouts = [
     { name: "cover", path: "", template: cover },
     { name: "luz", path: "luz/", template: await readFile("preview/luz.html", "utf8") },
     { name: "indice", path: "indice/", template: await readFile("preview/indice.html", "utf8") },
     { name: "prisma", path: "prisma/", template: await readFile("preview/prisma.html", "utf8") },
-    { name: "firma", path: "firma/", template: await readFile("preview/firma.html", "utf8") },
+    { name: "firma", path: signaturePath, template: await readFile("preview/firma.html", "utf8") },
+    { name: "research", path: researchPath, template: await readFile("preview/research.html", "utf8") },
     { name: "poster", path: "v6/", template: profile, themeColor: "#faf9f5" },
     { name: "classic", path: "v5/", template: profile, themeColor: "#0c253e" },
   ];
-  const selectedPapers = labels.selectedDois.map((doi) => previewPublication(publications, doi)).join("\n");
+  const bibliography = previewBibliography(publications);
+  const selectedPapers = labels.selectedDois.map(bibliography.paper).map(previewPublication).join("\n");
   for (const { locale, strings, pages, pagesById } of bundles) {
     const { code } = locale;
     const url = (id) => canonicalUrl(pagesById.get(id).slug, locale);
@@ -603,10 +644,14 @@ async function buildHomepagePreview(bundles, { publications, teaching }) {
         <h3><a href="${url(latest.id)}">${escapeHtml(latest.title)}</a></h3>
       </article>` : "",
     };
+    const previewUrl = (directory, language = code) => `${SITE_BASE_PATH}/maqueta/${directory}${folders[language]}`;
     for (const layout of layouts) {
-      const home = (language) => `${SITE_BASE_PATH}/maqueta/${layout.path}${folders[language]}`;
+      const home = (language) => previewUrl(layout.path, language);
       const fields = {
         ...values,
+        ...(layout.name === "research" ? previewResearch(research, code, bibliography) : {}),
+        signatureUrl: previewUrl(signaturePath),
+        researchUrl: layout.name === "firma" ? previewUrl(researchPath) : values.researchUrl,
         themeColor: layout.themeColor,
         home: home(code),
         languages: bundles.map(({ locale: option }) =>
@@ -644,7 +689,7 @@ async function main() {
   await cp(path.join(CONTENT_ROOT, "github-profile.jpg"), path.join(OUTPUT_ROOT, "assets", "github-profile.jpg"));
   await cp(socialImagePath, path.join(OUTPUT_ROOT, "assets", "og.png"));
 
-  if (IS_PREVIEW) await buildHomepagePreview(localeBundles, sharedData);
+  if (IS_PREVIEW) await buildSitePreview(localeBundles, sharedData);
 
   for (const bundle of localeBundles) {
     const blogMasthead = await readFile(path.join(bundle.localeRoot, "blog-masthead.html"), "utf8");

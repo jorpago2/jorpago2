@@ -742,18 +742,17 @@ test("the homepage mockup is only included in the GitHub Pages preview", async (
       const { slug } = localizedPages.get(locale).find((page) => page.id === id);
       return [SITE_ORIGIN + SITE_BASE_PATH, prefix, slug].filter(Boolean).join("/") + "/";
     };
-    const archive = pageUrl("research") + "#publications";
+    const researchUrl = `/jorpago2/maqueta/firma/investigacion/${folder ? folder + "/" : ""}`;
     const paths = signature.match(/<nav class="paths"[^>]*>([\s\S]*?)<\/nav>/)[1];
     assert.deepEqual([...paths.matchAll(/href="([^"]+)"/g)].map((match) => match[1]),
-      [archive, pageUrl("research-notes"), pageUrl("contact")]);
+      [researchUrl + "#publications", pageUrl("research-notes"), pageUrl("contact")]);
     assert.ok(signature.includes(`<h1><a href="${pageUrl("about-me")}"`));
     assert.match(signature, />Jorge Parra Gómez<\/a><\/h1>/);
     assert.match(signature, /<script defer src="\/jorpago2\/maqueta\/prisma\.js"/);
     assert.equal(signature.match(/<p>/g)?.length, 1);
     const introduction = signature.match(/<p>([\s\S]*?)<\/p>/)[1];
-    for (const id of ["research", "teaching"]) {
-      assert.ok(introduction.includes(`href="${pageUrl(id)}"`));
-    }
+    assert.ok(introduction.includes(`href="${researchUrl}"`));
+    assert.ok(introduction.includes(`href="${pageUrl("teaching")}"`));
     for (const suffix of ["", "en/", "va/"]) {
       assert.ok(signature.includes(`href="/jorpago2/maqueta/firma/${suffix}"`));
     }
@@ -761,7 +760,7 @@ test("the homepage mockup is only included in the GitHub Pages preview", async (
       assert.ok(page.includes(`<html lang="${locale}">`));
       assert.match(page, /<meta name="robots" content="noindex/);
       assert.doesNotMatch(page, /\{\{\w+\}\}|<template\b|<select\b|interferometer\.svg/);
-      assert.ok(page.includes(`href="${archive}"`));
+      if (page !== signature) assert.ok(page.includes(`href="${pageUrl("research")}#publications"`));
       for (const [, url] of page.matchAll(/(?:href|src)="(\/jorpago2\/[^"]+)"/g)) {
         assert.ok(await exists(outputFileForUrl(url)), `Missing mockup target for ${url}`);
       }
@@ -771,6 +770,40 @@ test("the homepage mockup is only included in the GitHub Pages preview", async (
       const papers = [...page.matchAll(/href="https:\/\/doi\.org\/([^"]+)"/g)].map((match) => match[1]);
       assert.deepEqual(papers, selectedDois);
     }
+  }
+});
+
+test("Firma links each research topic to a paper and retains the complete journal archive", async () => {
+  const dir = path.join(OUTPUT_ROOT, "maqueta", "firma", "investigacion");
+  assert.equal(await exists(dir), IS_PREVIEW);
+  if (!IS_PREVIEW) return;
+
+  const bibliography = JSON.parse(await readFile("content/data/publications.json", "utf8"));
+  const { topics } = JSON.parse(await readFile("preview/research.json", "utf8"));
+  const dois = (html) => [...html.matchAll(/href="https:\/\/doi\.org\/([^"]+)"/g)].map(([, doi]) => doi);
+  const expected = bibliography.flatMap(({ entries }) => entries.flatMap(dois));
+  assert.ok(topics.every(({ doi }) => expected.includes(doi)));
+  for (const [locale, folder] of [["es", ""], ["ca", "va/"], ["en", "en/"]]) {
+    const html = await readFile(path.join(dir, folder, "index.html"), "utf8");
+    assert.ok(html.includes(`<html lang="${locale}">`));
+    assert.match(html, /<meta name="robots" content="noindex/);
+    assert.doesNotMatch(html, /\{\{\w+\}\}|<template\b|<select\b/);
+    assert.ok(html.includes(`href="/jorpago2/maqueta/firma/${folder}"`));
+    for (const suffix of ["", "en/", "va/"]) {
+      assert.ok(html.includes(`href="/jorpago2/maqueta/firma/investigacion/${suffix}"`));
+    }
+    for (const [, url] of html.matchAll(/(?:href|src)="(\/jorpago2\/[^"]+)"/g)) {
+      assert.ok(await exists(outputFileForUrl(url)), `Missing research target for ${url}`);
+    }
+    for (const [, id] of html.matchAll(/href="#([^"]+)"/g)) {
+      assert.ok(html.includes(`id="${id}"`), `Missing research section ${id}`);
+    }
+    const [opening, archive] = html.split('<section id="publications"');
+    assert.deepEqual(dois(opening), topics.map(({ doi }) => doi));
+    assert.deepEqual(dois(archive), expected);
+    assert.deepEqual(dois(archive.split("<details>")[0]), bibliography[0].entries.flatMap(dois));
+    assert.match(archive, /<strong>J\. Parra<\/strong>/);
+    assert.match(archive, /VO<sub>2<\/sub>/);
   }
 });
 

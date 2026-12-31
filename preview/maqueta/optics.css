@@ -1,4 +1,4 @@
-/* The portrait remains a single readable image without the optical layer. */
+/* Keep the photograph visible without the interactive layer. */
 figure {
   grid-row: 2;
   position: relative;
@@ -28,7 +28,7 @@ figure img {
   --start: -.12;
   --beam: .62;
   --pitch: calc(100cqw / var(--count));
-  --photo-width: max(100cqw, 100cqh * 890 / 1024);
+  --photo-width: max(100cqw, 100cqh * var(--photo-ratio, 890 / 1024));
   display: grid;
   grid-template-columns: repeat(var(--count), 1fr);
 }
@@ -45,7 +45,7 @@ figure img {
 /* Each flute mirrors a local strip, using the same crop as the underlying image. */
 .glass i::before {
   inset: 0 -200%;
-  background-image: url("/jorpago2/assets/media/2025/08/Imagen1.jpg");
+  background-image: var(--photo, url("/jorpago2/assets/media/2025/08/Imagen1.jpg"));
   background-size: var(--photo-width) auto;
   background-position: calc((100cqw - var(--photo-width)) * var(--anchor) + (2 - var(--i)) * var(--pitch)) var(--top);
   transform: scale(-.30, 1.08);
