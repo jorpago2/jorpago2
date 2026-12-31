@@ -698,10 +698,22 @@ test("the homepage mockup is only included in the GitHub Pages preview", async (
   assert.doesNotMatch(await readFile(path.join(OUTPUT_ROOT, "sitemap.xml"), "utf8"), /\/maqueta\//);
   if (!IS_PREVIEW) return;
 
+  const publications = JSON.parse(await readFile("content/data/publications.json", "utf8"));
+  const { currentCourses } = JSON.parse(await readFile("content/data/teaching.json", "utf8"));
   for (const [locale, folder] of [["es", ""], ["ca", "va"], ["en", "en"]]) {
     const html = await readFile(path.join(mockup, folder, "index.html"), "utf8");
     assert.ok(html.includes(`<html lang="${locale}">`));
     assert.match(html, /<meta name="robots" content="noindex/);
+    assert.doesNotMatch(html, /\{\{\w+\}\}/);
+    assert.equal(html.match(/<details>/g)?.length, currentCourses.length);
+    assert.equal(html.match(/class="issue"/g)?.length, publications.length);
+    for (const { year, entries } of publications) {
+      assert.ok(html.includes(`<option>${year}</option>`));
+      for (const entry of entries) {
+        const [doi] = entry.match(/https:\/\/doi\.org\/[^"]+/);
+        assert.ok(html.includes(`href="${doi}"`), `Missing ${doi} in ${locale} preview`);
+      }
+    }
     for (const [, url] of html.matchAll(/(?:href|src)="(\/jorpago2\/[^"]+)"/g)) {
       assert.ok(await exists(outputFileForUrl(url)), `Missing mockup target for ${url}`);
     }

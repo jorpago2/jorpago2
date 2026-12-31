@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="{{lang}}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow, noarchive">
+    <meta name="theme-color" content="#0c253e">
+    <title>Jorge Parra Gómez | Universitat de València</title>
+    <link rel="preload" href="/jorpago2/maqueta/fonts/public-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/jorpago2/maqueta/style.css?v=2">
+    <script src="/jorpago2/maqueta/profile.js?v=2" defer></script>
+  </head>
+  <body>
+    <svg class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17M13 5l7 7-7 7"/></symbol>
+      <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+      <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+      <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+      <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 6 9 7 9-7"/></symbol>
+      <symbol id="scholar" viewBox="0 0 24 24"><path d="m1 9 11-5 11 5-11 5zM5 11v6q7 5 14 0v-6m3-2v7"/></symbol>
+      <symbol id="orcid" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5"/><path d="M7.5 10v6m0-9v.4M11 8v8h2a4 4 0 0 0 0-8z"/></symbol>
+      <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+    </svg>
+    <header class="masthead">
+      <a class="skip" href="#profile">{{skipLink}}</a>
+      <div class="wrap bar">
+        <a class="brand" href="{{home}}" lang="ca">
+          <svg width="48" height="36" viewBox="0 0 48 36" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="5.8">
+            <path d="M2 21a9 9 0 0 0 18 0V4H9"/>
+            <path d="M27 33V4h9a8 8 0 0 1 0 16h-9" stroke="#007586"/>
+          </svg>
+          <span>Universitat de València</span>
+        </a>
+        <div class="languages" role="group" aria-label="{{languageNavigation}}">{{languages}}</div>
+        <button class="menu" aria-label="{{menu}}" aria-expanded="false" aria-controls="sections">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8h20M2 16h20"/></svg>
+        </button>
+        <nav id="sections" aria-label="{{primaryNavigation}}">
+          <a href="{{researchUrl}}">{{research}}</a>
+          <a href="#publications">{{publications}}</a>
+          <a href="#teaching">{{teaching}}</a>
+          <a href="{{resourcesUrl}}">{{resources}}</a>
+          <a href="{{blogUrl}}">Blog</a>
+          <a href="{{contactUrl}}">{{contact}}</a>
+        </nav>
+      </div>
+    </header>
+    <main id="profile">
+      <section class="profile" aria-labelledby="name">
+        <img class="bench" src="/jorpago2/assets/media/2025/08/IMG20250730124304-scaled.jpg" alt="" fetchpriority="high">
+        <div class="wrap identity">
+          <img class="portrait" src="/jorpago2/assets/github-profile.jpg" width="460" height="460" alt="">
+          <div class="who">
+            <h1 id="name">Jorge Parra Gómez</h1>
+            <p class="role">{{jobTitle}}</p>
+          </div>
+          <p class="department">{{department}}<br><span lang="ca">Escola Tècnica Superior d’Enginyeria</span></p>
+          <div class="profiles" role="group" aria-label="{{professionalProfiles}}">
+            <a href="{{aboutUrl}}">{{bio}}<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a href="https://scholar.google.es/citations?user=5kYBpXIAAAAJ&amp;hl={{lang}}" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#scholar"/></svg>Google Scholar</a>
+            <a href="https://orcid.org/0000-0003-4610-3411" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#orcid"/></svg>ORCID</a>
+          </div>
+          <button class="photo" aria-label="{{expand}}" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#expand"/></svg></button>
+        </div>
+      </section>
+      <div class="wrap layout">
+        <section class="research" aria-labelledby="research-title">
+          <h2 id="research-title">{{research}}</h2>
+          <p>{{summary}}</p>
+          <div class="research-links">
+            <a href="{{researchUrl}}">{{areas}}<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a href="https://jorpago2.github.io/" target="_blank" rel="noopener noreferrer">{{software}}<svg aria-hidden="true"><use href="#out"/></svg></a>
+          </div>
+        </section>
+        <section class="papers" id="publications" aria-labelledby="papers-title">
+          <div class="section-title">
+            <h2 id="papers-title">{{publications}}</h2>
+            <div class="picker" hidden>
+              <select aria-label="{{year}}" id="year">{{years}}</select>
+              <svg aria-hidden="true"><use href="#down"/></svg>
+            </div>
+          </div>
+          <div id="issues">{{issues}}</div>
+          <a class="more" href="{{researchUrl}}#publications">{{more}}<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        </section>
+        <div class="side">
+          <section class="teaching" id="teaching" aria-labelledby="teaching-title">
+            <div class="section-title"><h2 id="teaching-title">{{teaching}}</h2><span>{{period}}</span></div>
+            {{courses}}
+            <a class="more" href="{{teachingUrl}}">{{allCourses}}<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a class="more" href="{{contactUrl}}#student-projects-title">{{theses}}<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          </section>
+          <section class="notes" aria-labelledby="blog-title">
+            <h2 id="blog-title"><a href="{{blogUrl}}">{{blog}}<svg aria-hidden="true"><use href="#arrow"/></svg></a></h2>
+            <p>{{credit}}</p>
+            {{recent}}
+          </section>
+        </div>
+      </div>
+    </main>
+    <footer>
+      <div class="wrap footer-content">
+        <div class="office">
+          <strong>Jorge Parra Gómez</strong>
+          <a href="{{contactUrl}}#office-title"><svg aria-hidden="true"><use href="#pin"/></svg>{{location}} · ETSE, Burjassot</a>
+          <a href="{{contactUrl}}"><svg aria-hidden="true"><use href="#mail"/></svg>{{contact}}</a>
+        </div>
+        <div>
+          <a href="{{studentsUrl}}">{{students}}</a>
+          <a href="{{phdUrl}}">{{faq}}</a>
+          <a href="https://www.amazon.es/dp/B0HPH112KS" lang="es" target="_blank" rel="noopener noreferrer">La paradoja de ser profesor universitario</a>
+        </div>
+        <div class="external">
+          <a href="{{uvUrl}}">{{uv}}<svg aria-hidden="true"><use href="#out"/></svg></a>
+          <a href="https://github.com/jorpago2">GitHub<svg aria-hidden="true"><use href="#out"/></svg></a>
+          <a href="https://www.linkedin.com/in/jorgeparragomez/">LinkedIn<svg aria-hidden="true"><use href="#out"/></svg></a>
+        </div>
+      </div>
+    </footer>
+    <dialog aria-labelledby="caption">
+      <form method="dialog"><span id="caption">{{lab}}</span><button autofocus>{{close}}<svg aria-hidden="true"><use href="#plus"/></svg></button></form>
+      <img src="/jorpago2/assets/media/2025/08/IMG20250730124304-scaled.jpg" alt="{{labAlt}}">
+    </dialog>
+  </body>
+</html>

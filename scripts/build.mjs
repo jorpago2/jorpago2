@@ -1,6 +1,6 @@
 import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { renderBlogFrontPage, renderHomeBlogCard } from "./blog-archive.mjs";
+import { renderBlogFrontPage, renderHomeBlogCard, weeklyPosts } from "./blog-archive.mjs";
 
 const SITE_BASE_PATH = "/jorpago2";
 const SITE_ORIGIN = "https://www.uv.es";
@@ -533,6 +533,80 @@ async function loadLocaleBundles() {
   );
 }
 
+function previewPublication(entry) {
+  // The shared bibliography contains formatted HTML, including subscripts and author emphasis.
+  const citation = entry.match(/^(.*?), “(.*?),” <em>(.*?)<\/em>, (.*?), doi: <a href="(https:\/\/doi\.org\/[^"]+)"/);
+  if (!citation) return `<li>${entry}</li>`;
+  const [, authors, title, journal, details, doi] = citation;
+  return `<li>
+    <p class="journal">${journal} <span>${details}</span></p>
+    <a class="paper" href="${doi}" target="_blank" rel="noopener noreferrer">
+      <span>${title}</span><svg aria-hidden="true"><use href="#out"/></svg>
+    </a>
+    <p class="authors">${authors}</p>
+  </li>`;
+}
+
+async function buildHomepagePreview(bundles, { publications, teaching }) {
+  const root = path.join(OUTPUT_ROOT, "maqueta");
+  const template = await readFile(path.resolve("preview/profile.html"), "utf8");
+  const labels = JSON.parse(await readFile(path.resolve("preview/profile.json"), "utf8"));
+  await cp(path.resolve("preview/maqueta"), root, { recursive: true });
+
+  const folders = { es: "", en: "en/", ca: "va/" };
+  const home = (code) => `${SITE_BASE_PATH}/maqueta/${folders[code]}`;
+  const issues = publications.map(({ year, entries }) =>
+    `<div class="issue" data-year="${year}"><h3>${year}</h3>
+      <ul lang="en">${entries.map(previewPublication).join("\n")}</ul></div>`,
+  ).join("\n");
+  for (const { locale, strings, pages, pagesById } of bundles) {
+    const { code } = locale;
+    const url = (id) => canonicalUrl(pagesById.get(id).slug, locale);
+    const latest = weeklyPosts(pages)[0];
+    const dates = new Intl.DateTimeFormat(code, { dateStyle: "long", timeZone: "UTC" });
+    const values = {
+      ...strings,
+      ...strings.navigation,
+      ...labels[code],
+      lang: code,
+      jobTitle: strings.person.jobTitle,
+      department: strings.footerInstitution.split(",")[0],
+      uv: strings.profiles.uv,
+      uvUrl: escapeHtml(personSchemaData(strings).sameAs.find((link) => link.startsWith(SITE_ORIGIN))),
+      aboutUrl: url("about-me"),
+      researchUrl: url("research"),
+      teachingUrl: url("teaching"),
+      resourcesUrl: url("resources"),
+      blogUrl: url("research-notes"),
+      contactUrl: url("contact"),
+      studentsUrl: url("new-students"),
+      phdUrl: url("faq"),
+      home: home(code),
+      languages: bundles.map(({ locale: option }) =>
+        `<a href="${home(option.code)}" lang="${option.code}" hreflang="${option.code}"${option.code === code ? ' aria-current="page"' : ""}>${option.label}</a>`,
+      ).join(""),
+      years: publications.map(({ year }) => `<option>${year}</option>`).join("") +
+        `<option value="all">${labels[code].allYears}</option>`,
+      issues,
+      courses: teaching.currentCourses.map(({ title, details }) =>
+        `<details><summary>${escapeHtml(title[code])}<svg aria-hidden="true"><use href="#plus"/></svg></summary>
+          <p>${escapeHtml(details[code])}</p></details>`,
+      ).join("\n"),
+      recent: latest ? `<article>
+        <time datetime="${latest.weekStart}">${dates.formatRange(new Date(latest.weekStart), new Date(Date.parse(latest.weekEnd) - 86400000))}</time>
+        <h3><a href="${url(latest.id)}">${escapeHtml(latest.title)}</a></h3>
+      </article>` : "",
+    };
+    const html = template.replace(/\{\{(\w+)\}\}/g, (_, key) => {
+      if (typeof values[key] !== "string") throw new Error(`Missing preview string ${code}.${key}`);
+      return values[key];
+    });
+    const folder = path.join(root, folders[code]);
+    await mkdir(folder, { recursive: true });
+    await writeFile(path.join(folder, "index.html"), html);
+  }
+}
+
 async function main() {
   const [localeBundles, sharedData] = await Promise.all([loadLocaleBundles(), loadSharedData()]);
   const socialImagePath = path.join(CONTENT_ROOT, "og.png");
@@ -547,11 +621,7 @@ async function main() {
   await cp(path.join(CONTENT_ROOT, "github-profile.jpg"), path.join(OUTPUT_ROOT, "assets", "github-profile.jpg"));
   await cp(socialImagePath, path.join(OUTPUT_ROOT, "assets", "og.png"));
 
-  if (IS_PREVIEW) {
-    await cp(path.resolve("preview", "maqueta"), path.join(OUTPUT_ROOT, "maqueta"), {
-      recursive: true,
-    });
-  }
+  if (IS_PREVIEW) await buildHomepagePreview(localeBundles, sharedData);
 
   for (const bundle of localeBundles) {
     const blogMasthead = await readFile(path.join(bundle.localeRoot, "blog-masthead.html"), "utf8");
