@@ -3,6 +3,7 @@ import { readFile, readdir } from "node:fs/promises";
 import path from "node:path";
 import test from "node:test";
 import { escapeHtml } from "../../scripts/site/html.mjs";
+import { attribute, elements, readMarkup } from "../../preview/markup.mjs";
 import {
   IS_PREVIEW, OUTPUT_ROOT, SITE_BASE_PATH, SITE_ORIGIN, exists, localeConfig, localizedPages, outputFileForUrl,
 } from "../site-fixtures.mjs";
@@ -475,7 +476,7 @@ test("Firma keeps conference proceedings separate from journal articles in every
   }
 });
 
-test("Firma links each research topic to a paper and retains the complete journal archive", async () => {
+test("Firma links each research topic to a paper and numbers the journal archive consistently with the CV", async () => {
   const dir = path.join(OUTPUT_ROOT, "maqueta", "firma", "investigacion");
   assert.equal(await exists(dir), IS_PREVIEW);
   if (!IS_PREVIEW) return;
@@ -493,6 +494,21 @@ test("Firma links each research topic to a paper and retains the complete journa
     assert.ok(opening.includes(`href="#topics">${research[locale].areas}</a>`));
     assert.deepEqual(dois(opening), topics.map(({ doi }) => doi));
     assert.deepEqual(dois(archive), expected);
+    const cv = await readAcademicPreview("trayectoria/cv", locale, folder);
+    for (const page of [html, cv]) {
+      const { root, inner } = readMarkup(page);
+      const section = elements(root, "section").find((node) => attribute(node, "id") === "publications");
+      const lists = elements(section, "ol");
+      assert.equal(lists.length, bibliography.length);
+      let next = expected.length;
+      for (const [index, list] of lists.entries()) {
+        assert.equal(attribute(list, "reversed"), "");
+        assert.equal(Number(attribute(list, "start")), next);
+        assert.deepEqual(dois(inner(list)), bibliography[index].entries.flatMap(dois));
+        next -= elements(list, "li").length;
+      }
+      assert.equal(next, 0);
+    }
     assert.ok(archive.includes("Advanced Optical Materials</cite>, vol. 14, no. 32, Art. no. e71583"));
     assert.ok(archive.includes("Optics Express</cite>, vol. 34, no. 16, pp. 29741–29750"));
     assert.deepEqual(dois(archive.split("<details>")[0]), bibliography[0].entries.flatMap(dois));

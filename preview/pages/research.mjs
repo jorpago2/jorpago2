@@ -7,7 +7,8 @@ function paperTitle(title) {
 }
 
 function paperAuthors(authors) {
-  return authors.split(", ").map((name) => name.replace(/^(and )?(.+)$/, "$1<span>$2</span>")).join(", ");
+  // Keep the comma with the preceding author when a numbered line wraps.
+  return authors.split(/(?<=,) /).map((name) => name.replace(/^(and )?(.+)$/, "$1<span>$2</span>")).join(" ");
 }
 
 // The main site owns these formatted citations. Read the journal and DOI
@@ -42,7 +43,10 @@ function completeDetails(details, record) {
 export function bibliography(publications, records = {}) {
   const papers = new Map();
   const citations = [];
+  const total = publications.reduce((sum, { entries }) => sum + entries.length, 0);
   const years = publications.map(({ year, entries }) => {
+    // Both views count down across years, including the collapsed archive.
+    const start = total - papers.size;
     const cvEntries = [];
     const items = entries.map((entry) => {
       const { doi, authors, title, journal, details: original, url } = readCitation(entry, year);
@@ -56,10 +60,10 @@ export function bibliography(publications, records = {}) {
         <p><cite>${journal}</cite>${details}.</p>
       </li>`;
     });
-    citations.push({ year, entries: cvEntries });
+    citations.push({ year, start, entries: cvEntries });
     return `<section class="year">
       <h3>${year}</h3>
-      <ul>${items.join("\n")}</ul>
+      <ol reversed start="${start}">${items.join("\n")}</ol>
     </section>`;
   });
   const paper = (doi) => {

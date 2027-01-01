@@ -47,13 +47,13 @@ function pageHead(name, components) {
     };
   }
   if (name === "cv") {
-    return { visualAssets: "", pageAssets: style("cv.css?v=3"), bodyAttributes: ' id="top" class="frosted"' };
+    return { visualAssets: "", pageAssets: style("cv.css?v=4"), bodyAttributes: ' id="top" class="frosted"' };
   }
   if (academic.has(name)) {
     const visual = name === "software" ? [script("software.js", 'type="module"')] : [optics, script("prisma.js?v=4")];
     return {
       visualAssets: join([...visual, sectionLinks]),
-      pageAssets: join([style("academic.css?v=8"), style(name + ".css?v=12")]),
+      pageAssets: join([style("academic.css?v=8"), style(name + ".css?v=" + (name === "research" ? 13 : 12))]),
       bodyAttributes: ' id="top" class="academic"',
     };
   }

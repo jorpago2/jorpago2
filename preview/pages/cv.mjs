@@ -43,8 +43,10 @@ function conferenceYears(records, labels) {
 export async function cvFields(localeRoot, teaching, publications, cv, conferences, code) {
   const { root, outer } = readMarkup(await readFile(path.join(localeRoot, "about-me.html"), "utf8"));
   const history = required(root, "section", "about-trajectory");
-  const journals = publications.map(({ year, entries }) =>
-    `<section lang="en"><h3>${year}</h3><ul>${entries.map((entry) => `<li>${entry}</li>`).join("\n")}</ul></section>`
+  const journals = publications.map(({ year, start, entries }) =>
+    `<section lang="en"><h3>${year}</h3>
+      <ol reversed start="${start}">${entries.map((entry) => `<li>${entry}</li>`).join("\n")}</ol>
+    </section>`
   );
   const labels = Object.fromEntries(Object.entries(cv.labels[code]).map(([key, text]) => [key, escapeHtml(text)]));
   return {

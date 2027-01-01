@@ -49,6 +49,9 @@ li + li { margin-top: 1.08em }
 p + ul { margin-top: .85em }
 .trajectory-list li, .dated li { display: grid; gap: .24em 1em }
 li > span, li p { display: block; color: var(--muted); font-size: .93em }
+#publications ol { margin: 0; padding-inline-start: 2em }
+#publications li { padding-inline-start: .35em }
+#publications li::marker { color: var(--muted); font-variant-numeric: tabular-nums }
 #publications li, #conferences li { font-size: .95em }
 details { border-top: 1px solid var(--line) }
 details:last-of-type { border-bottom: 1px solid var(--line) }
@@ -95,9 +98,10 @@ footer nav { justify-content: space-between }
   .trajectory-list li { grid-template-columns: 9em 1fr }
   .dated li { grid-template-columns: 3em 1fr }
   #awards, #publications, #conferences { break-before: page }
-  #courses, #conferences { font-size: 9.5pt; line-height: 1.28 }
-  #courses li + li, #conferences li + li { margin-top: .5em }
-  #courses h3, summary { margin: .95em 0 .45em }
+  #courses, #conferences { font-size: 9.5pt }
+  :is(#courses, #publications, #conferences) { line-height: 1.28 }
+  :is(#courses, #publications, #conferences) li + li { margin-top: .5em }
+  :is(#courses, #publications) h3, summary { margin: .95em 0 .45em }
   #courses li > strong + span { display: inline }
   #courses li > strong:has(+ span)::after { content: " · " }
   details, details:last-of-type { border: 0 }

@@ -32,7 +32,9 @@ cite { font-style: normal; font-weight: 550 }
 .heading nav { font-size: clamp(.96rem, 1.3vw, 1.2rem) }
 .year { padding-block: var(--space) }
 .year h3 { font-size: clamp(2.1rem, 4vw, 3.8rem); margin-bottom: .58em }
-.year ul { list-style: none; padding: 0; max-width: 57rem }
+.year ol { margin: 0; padding-inline-start: 2em; max-width: 57rem }
+.year li { padding-inline-start: .35em }
+.year li::marker { color: var(--muted); font-variant-numeric: tabular-nums }
 .year li + li { margin-top: clamp(1.8rem, 3.6vw, 3.6rem) }
 .paper {
   display: block;
@@ -42,6 +44,7 @@ cite { font-style: normal; font-weight: 550 }
   text-wrap: balance;
 }
 .paper span, .authors span { font: inherit; white-space: nowrap }
+.authors span { display: inline-block }
 .year p {
   color: var(--muted);
   font-size: clamp(.94rem, 1.1vw, 1.08rem);
