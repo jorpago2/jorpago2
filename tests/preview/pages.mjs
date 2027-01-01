@@ -434,10 +434,12 @@ test("Firma uses the UV email, office hours and map on a dedicated contact page"
   if (!IS_PREVIEW) return;
   const guide = JSON.parse(await readFile("preview/data/teaching.json", "utf8"));
   const labels = JSON.parse(await readFile("preview/data/contact.json", "utf8"));
-  for (const view of ["etse.svg", "etse-morning.svg", "etse-evening.svg"]) {
+  for (const view of ["etse.svg", "etse-morning.svg", "etse-evening.svg", "etse-night.svg"]) {
     const campus = await readFile(path.join(OUTPUT_ROOT, "maqueta", view), "utf8");
     assert.equal(campus.match(/<image href="data:image\/webp;base64,UklGR/g)?.length, 2, view);
     assert.ok(campus.includes(">À Punt</text>"), view);
+    assert.ok(campus.includes('id="tram-only"'), view);
+    assert.equal(campus.startsWith('<svg class="night"'), view === "etse-night.svg");
     assert.match(campus, /prefers-reduced-motion: no-preference/);
   }
   const profile = JSON.parse(await readFile("preview/data/profile.json", "utf8"));

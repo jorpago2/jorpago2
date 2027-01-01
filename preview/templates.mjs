@@ -59,7 +59,7 @@ function pageHead(name, components) {
     };
   }
   const assets = {
-    contact: [style("contact.css?v=8"), script("contact.js?v=4"), script("sections.js")],
+    contact: [style("contact.css?v=9"), script("contact.js?v=5"), script("sections.js")],
     resources: [style("search.css"), style("recursos.css?v=4"), sectionLinks, script("recursos.js")],
     essay: [style("libro.css?v=5")],
     blog: [style("blog.css?v=7"), style("search.css"), script("blog-search.js", 'type="module"'), script("blog.js?v=3")],

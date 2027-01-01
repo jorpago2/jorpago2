@@ -100,7 +100,7 @@ test("the office route is shown without motion and remains toggleable in all lan
     const before = await map.boundingBox();
     await page.locator('#office-title button[aria-pressed="true"]').waitFor();
     assert.equal(await opacity(), "1");
-    assert.equal(await overlay.evaluate((svg) => svg.getAnimations({ subtree: true }).length), 0);
+    assert.equal(await map.evaluate((el) => el.getAnimations({ subtree: true }).length), 0);
     assert.equal(await map.getAttribute("href"), await page.locator(".travel a").getAttribute("href"));
     assert.deepEqual(await map.boundingBox(), before);
     await office.press("Space");
@@ -123,7 +123,9 @@ test("the campus loads just the Valencia light for each time of day", async (t) 
     ["2026-01-15T06:00:00Z", "etse-morning.svg"],
     ["2026-07-15T10:00:00Z", "etse.svg"],
     ["2026-07-15T16:00:00Z", "etse-evening.svg"],
-    ["2026-01-15T02:00:00Z", "etse-evening.svg"],
+    ["2026-07-15T18:59:59Z", "etse-evening.svg"],
+    ["2026-07-15T19:00:00Z", "etse-night.svg"],
+    ["2026-01-15T05:59:59Z", "etse-night.svg"],
   ]) {
     await page.clock.setFixedTime(new Date(time));
     await page.goto(home + "contacto/");
@@ -132,17 +134,22 @@ test("the campus loads just the Valencia light for each time of day", async (t) 
   }
 });
 
-test("the À Punt route fades to the office windows and only replays on request", async (t) => {
+test("the tram stops at À Punt before the walk and only the walk replays on request", async (t) => {
   const page = await localPage(t);
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.addInitScript(() => {
-    window.routeStarts = 0;
+    window.sequence = [];
     document.addEventListener("animationstart", (event) => {
-      if (event.animationName === "from-tram") window.routeStarts++;
+      if (event.animationName === "tram-arrival") window.sequence.push("arrival");
+      if (event.animationName === "from-tram") window.sequence.push("walk");
+    });
+    document.addEventListener("animationend", (event) => {
+      if (event.animationName === "tram-arrival") window.sequence.push("stop");
     });
   });
   await page.goto(home + "contacto/");
-  await page.waitForFunction(() => window.routeStarts === 1);
+  await page.waitForFunction(() => window.sequence.includes("walk"));
+  assert.deepEqual(await page.evaluate(() => window.sequence), ["arrival", "stop", "walk"]);
   const overlay = page.locator(".campus-route");
   await page.locator(".campus.located").waitFor();
   assert.equal(await overlay.locator(".directions").evaluate((el) => getComputedStyle(el).opacity), "0");
@@ -151,10 +158,26 @@ test("the À Punt route fades to the office windows and only replays on request"
   await page.setViewportSize({ width: 390, height: 260 });
   await page.setViewportSize({ width: 390, height: 844 });
   await page.waitForTimeout(800);
-  assert.equal(await page.evaluate(() => window.routeStarts), 1);
+  assert.deepEqual(await page.evaluate(() => window.sequence), ["arrival", "stop", "walk"]);
   const office = page.locator("#office-title button");
   await office.press("Enter");
-  await page.waitForFunction(() => window.routeStarts === 2);
+  await page.waitForFunction(() => window.sequence.length === 4);
+  assert.deepEqual(await page.evaluate(() => window.sequence), ["arrival", "stop", "walk", "walk"]);
+});
+
+test("the night preview allows a manual walk before the tram arrives", async (t) => {
+  const page = await localPage(t);
+  await page.clock.setFixedTime(new Date("2026-07-15T10:00:00Z"));
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto(home + "contacto/?luz=noche");
+  await page.locator(".campus.incoming.arriving").waitFor();
+  assert.match(await page.locator(".campus img").getAttribute("src"), /etse-night\.svg#interactive$/);
+  const office = page.locator("#office-title button");
+  await office.click();
+  assert.equal(await page.locator(".campus.incoming").count(), 0);
+  assert.equal(await office.getAttribute("aria-pressed"), "true");
+  await office.click();
+  assert.equal(await office.getAttribute("aria-pressed"), "false");
 });
 
 test("late figures leave the following text in place on mobile and desktop", async (t) => {

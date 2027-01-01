@@ -71,6 +71,7 @@ button:not(.copied) .check, .copied .sheets { display: none }
 .campus {
   display: block;
   position: relative;
+  overflow: clip;
   align-self: center;
   justify-self: center;
   width: min(100%, 33rem, max(20rem, 46svh));
@@ -78,6 +79,13 @@ button:not(.copied) .check, .copied .sheets { display: none }
   margin-block: .35rem .7rem;
 }
 .campus img { display: block; width: 100%; height: auto }
+.campus::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--tram, none) center / contain no-repeat;
+  pointer-events: none;
+}
 .campus:focus-visible { outline-offset: -3px }
 .campus:is(:hover, :focus-visible) + .visit .travel a { color: #174483; text-decoration-color: currentColor }
 h2 { font-size: clamp(2rem, 9.3cqi, 3.3rem); margin-bottom: .46em }
@@ -118,6 +126,15 @@ main:has(#office-title [aria-pressed="true"]) .campus-route,
 .office-light { filter: drop-shadow(0 0 8px #ffcb7459) }
 .office-windows { filter: drop-shadow(0 0 4px #ff9a20) drop-shadow(0 0 9px #ffd879) }
 @media (prefers-reduced-motion: no-preference) {
+  .campus.incoming::before {
+    animation: tram-arrival 2.3s .32s cubic-bezier(.29,.48,.46,1) backwards;
+  }
+  .campus.waiting::before { animation-play-state: paused }
+  /* Travel parallel to the rails (858,219) in the 1070 × 810 viewBox. */
+  @keyframes tram-arrival {
+    from { transform: translate(80.19%, 27.04%) }
+    to { transform: translate(0, 0) }
+  }
   .campus.arriving { animation: settle-campus .9s var(--ease) backwards }
   @keyframes settle-campus {
     from { transform: perspective(65rem) translateY(-2%) rotateX(7deg) scale(.96); opacity: .35 }

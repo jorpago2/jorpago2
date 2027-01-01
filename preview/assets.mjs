@@ -12,12 +12,12 @@ async function writeBase(destination) {
 
 // A standalone SVG used as an <img> or CSS background cannot fetch its own
 // external images. Each lighting variant shares one set of labels and rails.
-const campusViews = ["etse", "etse-morning", "etse-evening"];
+const campusViews = ["etse", "etse-morning", "etse-evening", "etse-night"];
 async function writeCampus(destination) {
   const map = await readFile("preview/artwork/etse.svg", "utf8");
   await Promise.all(campusViews.map(async (name) => {
     const lighting = name.slice("etse".length);
-    let svg = map;
+    let svg = lighting === "-night" ? map.replace("<svg ", '<svg class="night" ') : map;
     for (const model of ["etse", "tram"]) {
       const image = await readFile(`preview/artwork/${model}${lighting}.webp`);
       svg = svg.replace(`href="${model}.webp"`, `href="data:image/webp;base64,${image.toString("base64")}"`);

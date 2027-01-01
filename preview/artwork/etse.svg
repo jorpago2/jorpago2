@@ -17,6 +17,11 @@
     <filter id="tram-shadow" y="-75%" height="250%">
       <feGaussianBlur stdDeviation="3"/>
     </filter>
+    <radialGradient id="headlight">
+      <stop stop-color="#fff5c3"/>
+      <stop offset=".34" stop-color="#ffb331" stop-opacity=".7"/>
+      <stop offset="1" stop-color="#ffab31" stop-opacity="0"/>
+    </radialGradient>
     <linearGradient id="spectrum" x1="0" y1="0" x2="0" y2="1">
       <stop stop-color="#334dc0"/>
       <stop offset=".28" stop-color="#60baff"/>
@@ -39,8 +44,9 @@
         d="M236 49L388 88 429 52 743 131 759 181 964 235 718 613 282 500 222 499 162 481 112 453Q10 426 47 357Z"/>
     </mask>
     <style>
-      /* Contact draws its own route. Keep the static one for sharing and no JS. */
-      #interactive:target { display: none }
+      /* Both layers use one file. Without a fragment the complete static map is visible. */
+      #interactive:target, #tram-only:target ~ .station,
+      #tram-only:target ~ #interactive .beam, svg:not(.night) .lights { display: none }
       @media (prefers-reduced-motion: no-preference) {
         .glint { animation: pass 1.8s .25s cubic-bezier(.26,.64,.34,1) both }
         @keyframes pass { from { transform: translateX(136px) } to { transform: translateX(0) } }
@@ -48,34 +54,41 @@
     </style>
   </defs>
 
-  <image href="etse.webp" x="-38" y="-18" width="1040" height="704.167" mask="url(#site)"/>
-  <g fill="none" stroke="url(#rail)">
-    <use href="#curve" y="-3" stroke-width="1.7"/>
-    <use href="#curve" y="3" stroke-width="1.7"/>
-    <use href="#curve" y="-19" stroke-width="1"/>
-    <use href="#curve" y="19" stroke-width="1"/>
-  </g>
-
-  <!-- The render is centred at ground level, on the straight section of the tracks. -->
-  <rect transform="translate(272 583.2) rotate(14.32)" x="-97" y="-6" width="194" height="16" rx="6"
-        fill="#151723" opacity=".27" filter="url(#tram-shadow)"/>
-  <image href="tram.webp" x="158.1" y="522.9" width="227.8" height="120.6"/>
-
-  <!-- The beam points up the ramp underneath block 0. -->
-  <g id="interactive">
-    <path d="M142 550L157 529" fill="none" stroke="#272831" stroke-width="2.5" stroke-dasharray="4 5"/>
-    <g transform="translate(201 452) rotate(120)">
-      <g clip-path="url(#beam)">
-        <rect x="0" y="-14" width="90" height="28" fill="url(#spectrum)"/>
-        <rect class="glint" x="-45" y="-14" width="45" height="28" fill="url(#shine)"/>
-      </g>
-      <path d="M0 0L23 -9L17 0L23 9Z" fill="#141822"/>
+  <g id="tram-only"/>
+  <g class="station">
+    <image href="etse.webp" x="-38" y="-18" width="1040" height="704.167" mask="url(#site)"/>
+    <g fill="none" stroke="url(#rail)">
+      <use href="#curve" y="-3" stroke-width="1.7"/>
+      <use href="#curve" y="3" stroke-width="1.7"/>
+      <use href="#curve" y="-19" stroke-width="1"/>
+      <use href="#curve" y="19" stroke-width="1"/>
+    </g>
+    <circle cx="142" cy="550" r="15" stroke="#151723" stroke-width="4" fill="#fbfbfa"/>
+    <circle cx="142" cy="550" r="7" fill="#151723"/>
+    <g fill="#151723" font-family="Arial,sans-serif">
+      <text x="142" y="614" text-anchor="middle" font-size="37">À Punt</text>
+      <text transform="translate(335 657) rotate(14.32)" fill="#414549" font-size="33">Av. de la Universitat</text>
     </g>
   </g>
-  <circle cx="142" cy="550" r="15" stroke="#151723" stroke-width="4" fill="#fbfbfa"/>
-  <circle cx="142" cy="550" r="7" fill="#151723"/>
-  <g fill="#151723" font-family="Arial,sans-serif">
-    <text x="142" y="614" text-anchor="middle" font-size="37">À Punt</text>
-    <text transform="translate(335 657) rotate(14.32)" fill="#414549" font-size="33">Av. de la Universitat</text>
+
+  <g id="interactive">
+    <rect transform="translate(272 583.2) rotate(14.32)" x="-97" y="-6" width="194" height="16" rx="6"
+          fill="#151723" opacity=".27" filter="url(#tram-shadow)"/>
+    <image href="tram.webp" x="158.1" y="522.9" width="227.8" height="120.6"/>
+    <g class="lights" transform="translate(175 555) rotate(14.32)">
+      <ellipse cx="-5" rx="15" ry="9" fill="url(#headlight)"/>
+      <circle r="2" fill="#fffce1"/>
+    </g>
+    <!-- The beam points up the ramp underneath block 0. -->
+    <g class="beam">
+      <path d="M142 550L157 529" fill="none" stroke="#272831" stroke-width="2.5" stroke-dasharray="4 5"/>
+      <g transform="translate(201 452) rotate(120)">
+        <g clip-path="url(#beam)">
+          <rect x="0" y="-14" width="90" height="28" fill="url(#spectrum)"/>
+          <rect class="glint" x="-45" y="-14" width="45" height="28" fill="url(#shine)"/>
+        </g>
+        <path d="M0 0L23 -9L17 0L23 9Z" fill="#141822"/>
+      </g>
+    </g>
   </g>
 </svg>

@@ -46,14 +46,17 @@ campus.fetchPriority = "high";
 map.prepend(campus);
 const assets = new URL(".", document.currentScript.src);
 const clock = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Madrid", hour: "2-digit", hourCycle: "h23" });
+const previewNight = new URLSearchParams(location.search).get("luz") === "noche";
 let lightTimer;
 
 function updateLight() {
   const hour = Number(clock.format(new Date()));
-  const view = hour < 7 || hour >= 18 ? "etse-evening" : hour < 12 ? "etse-morning" : "etse";
+  const night = previewNight || hour < 7 || hour >= 21;
+  const view = night ? "etse-night" : hour < 12 ? "etse-morning" : hour < 18 ? "etse" : "etse-evening";
   const src = new URL(view + ".svg#interactive", assets).href;
   if (campus.src !== src) {
     campus.src = src;
+    map.style.setProperty("--tram", `url("${new URL(view + ".svg#tram-only", assets)}")`);
     document.body.style.setProperty("--campus-photo", `url("${src}")`);
   }
   // Valencia's clock changes on the hour, including daylight saving time.
@@ -63,41 +66,48 @@ function updateLight() {
 updateLight();
 window.addEventListener("pageshow", updateLight);
 
-// Let the entrance transition finish and wait for the map to be on screen.
+// Pause the tram until the map is loaded and visible. Its arrival starts the walk.
 // A manual toggle takes precedence, even if the image is still loading.
 let onScreen = false;
-let introTimer;
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+map.classList.add("incoming", "waiting");
 const observer = new IntersectionObserver(([entry]) => {
   onScreen = entry.intersectionRatio >= .5;
   scheduleIntro();
 }, { threshold: .5 });
 
 function stopIntro() {
-  clearTimeout(introTimer);
+  map.classList.remove("incoming", "waiting");
   observer.disconnect();
   campus.removeEventListener("load", scheduleIntro);
   document.removeEventListener("visibilitychange", scheduleIntro);
+  reducedMotion.removeEventListener("change", scheduleIntro);
+}
+
+function startWalk() {
+  stopIntro();
+  route.setAttribute("aria-pressed", "true");
 }
 
 function scheduleIntro() {
-  clearTimeout(introTimer);
-  if (!onScreen || document.hidden || !campus.complete || !campus.naturalWidth) return;
+  const ready = onScreen && !document.hidden && campus.complete && campus.naturalWidth > 0;
+  map.classList.toggle("waiting", !ready);
+  if (!ready) return;
+  if (reducedMotion.matches) return startWalk();
   map.classList.add("arriving");
-  introTimer = setTimeout(() => {
-    stopIntro();
-    route.setAttribute("aria-pressed", "true");
-  }, matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 600);
 }
 
 observer.observe(campus);
 campus.addEventListener("load", scheduleIntro);
 document.addEventListener("visibilitychange", scheduleIntro);
+reducedMotion.addEventListener("change", scheduleIntro);
 route.addEventListener("click", () => {
   stopIntro();
   map.classList.remove("located");
   route.setAttribute("aria-pressed", String(route.getAttribute("aria-pressed") !== "true"));
 });
 map.addEventListener("animationend", (event) => {
+  if (event.animationName === "tram-arrival" && map.classList.contains("incoming")) return startWalk();
   if (event.animationName !== "fade-route") return;
   map.classList.add("located");
   route.setAttribute("aria-pressed", "false");
