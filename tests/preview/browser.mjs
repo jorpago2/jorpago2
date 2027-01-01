@@ -88,7 +88,7 @@ test("all Firma layouts keep the banner clickable and the heading below it", asy
   }
 });
 
-test("the office toggles the TVV route without replacing the map link or moving the page", async (t) => {
+test("the office route is shown without motion and remains toggleable in all languages", async (t) => {
   const page = await localPage(t);
   for (const suffix of ["", "en/", "va/"]) {
     await page.goto(home + "contacto/" + suffix);
@@ -98,9 +98,7 @@ test("the office toggles the TVV route without replacing the map link or moving 
     const overlay = map.locator(".campus-route");
     const opacity = () => overlay.evaluate((svg) => getComputedStyle(svg).opacity);
     const before = await map.boundingBox();
-    assert.equal(await opacity(), "0");
-    await office.click();
-    assert.equal(await office.getAttribute("aria-pressed"), "true");
+    await page.locator('#office-title button[aria-pressed="true"]').waitFor();
     assert.equal(await opacity(), "1");
     assert.equal(await overlay.evaluate((svg) => svg.getAnimations({ subtree: true }).length), 0);
     assert.equal(await map.getAttribute("href"), await page.locator(".travel a").getAttribute("href"));
@@ -108,7 +106,33 @@ test("the office toggles the TVV route without replacing the map link or moving 
     await office.press("Space");
     assert.equal(await office.getAttribute("aria-pressed"), "false");
     assert.equal(await opacity(), "0");
+    await office.click();
+    assert.equal(await opacity(), "1");
   }
+});
+
+test("the TVV route plays once on entry, then only replays on request", async (t) => {
+  const page = await localPage(t);
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.addInitScript(() => {
+    window.routeStarts = 0;
+    document.addEventListener("animationstart", (event) => {
+      if (event.animationName === "from-tvv") window.routeStarts++;
+    });
+  });
+  await page.goto(home + "contacto/");
+  await page.waitForFunction(() => window.routeStarts === 1);
+  const overlay = page.locator(".campus-route");
+  await overlay.evaluate((svg) => Promise.all(svg.getAnimations({ subtree: true }).map((a) => a.finished)));
+  assert.equal(await overlay.locator(".office-point").evaluate((el) => getComputedStyle(el).opacity), "1");
+  await page.setViewportSize({ width: 390, height: 260 });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.waitForTimeout(800);
+  assert.equal(await page.evaluate(() => window.routeStarts), 1);
+  const office = page.locator("#office-title button");
+  await office.click();
+  await office.press("Enter");
+  await page.waitForFunction(() => window.routeStarts === 2);
 });
 
 test("late figures leave the following text in place on mobile and desktop", async (t) => {

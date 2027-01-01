@@ -36,10 +36,41 @@ route.textContent = office;
 route.title = heading.dataset.route;
 route.setAttribute("aria-label", office + " · " + route.title);
 route.setAttribute("aria-pressed", "false");
+heading.replaceChildren(route);
+
+// Let the entrance transition finish and wait for the map to be on screen.
+// A manual toggle takes precedence, even if the image is still loading.
+const campus = document.querySelector(".campus img");
+let onScreen = false;
+let introTimer;
+const observer = new IntersectionObserver(([entry]) => {
+  onScreen = entry.intersectionRatio >= .5;
+  scheduleIntro();
+}, { threshold: .5 });
+
+function stopIntro() {
+  clearTimeout(introTimer);
+  observer.disconnect();
+  campus.removeEventListener("load", scheduleIntro);
+  document.removeEventListener("visibilitychange", scheduleIntro);
+}
+
+function scheduleIntro() {
+  clearTimeout(introTimer);
+  if (!onScreen || document.hidden || !campus.complete || !campus.naturalWidth) return;
+  introTimer = setTimeout(() => {
+    stopIntro();
+    route.setAttribute("aria-pressed", "true");
+  }, matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 600);
+}
+
+observer.observe(campus);
+campus.addEventListener("load", scheduleIntro);
+document.addEventListener("visibilitychange", scheduleIntro);
 route.addEventListener("click", () => {
+  stopIntro();
   route.setAttribute("aria-pressed", String(route.getAttribute("aria-pressed") !== "true"));
 });
-heading.replaceChildren(route);
 
 // Generate the vCard locally so the published files retain the split email address.
 const floor = document.querySelector(".floor").textContent.replaceAll(",", "\\,");

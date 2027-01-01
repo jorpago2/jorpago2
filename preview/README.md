@@ -64,7 +64,7 @@ Cada página anuncia el canal de su idioma en la cabecera. Los enlaces del canal
 
 La vista de la ETSE en Contacto se ha renderizado en Blender a partir de la ortofoto del PNOA, el [plano del nivel 1](https://www.uv.es/preven/Prevencio/Aforament/ETSEval.pdf#page=2) y las [fotografías de la entrada](https://www.uv.es/patrimonio/Etse/Burjassot-Etse-046.jpg). La imagen con fondo transparente está en `artwork/etse.webp`. Los rótulos, la indicación del acceso y el reflejo animado se editan en `artwork/etse.svg`. La compilación integra ambos en un único SVG autónomo para la página, el cristal de fondo y la imagen para compartir.
 
-El título del despacho activa un recorrido orientativo desde TVV hasta el edificio 2. La luz recorre la segunda planta sin señalar una puerta concreta. El trazado de [campus-route.html](templates/components/campus-route.html) comparte las coordenadas de [etse.svg](artwork/etse.svg). Si cambia la cámara, hay que alinear ambos dibujos y la máscara del perímetro. La ilustración sigue enlazando a Google Maps.
+El recorrido desde TVV se muestra una vez al entrar, cuando la ilustración está visible. Termina en la segunda planta del edificio 2, aproximadamente a tres cuartos de la fachada desde la pasarela. El título del despacho permite ocultarlo y volver a mostrarlo. Con movimiento reducido aparece directamente el trazado completo. El trazado de [campus-route.html](templates/components/campus-route.html) comparte las coordenadas de [etse.svg](artwork/etse.svg). Si cambia la cámara, hay que alinear ambos dibujos y la máscara del perímetro. La ilustración sigue enlazando a Google Maps.
 
 ## Iconos e imágenes al compartir
 
