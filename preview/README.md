@@ -19,7 +19,8 @@ El punto de entrada sigue siendo [scripts/build.mjs](../scripts/build.mjs). Solo
 | Las fuentes, el cristal o las transiciones | [styles/base/](styles/base/) |
 | Los estilos de una página | [styles/](styles/) |
 | El comportamiento en el navegador | [scripts/](scripts/) |
-| Las fuentes, los logotipos o el plano | [static/](static/) |
+| Las fuentes y los logotipos | [static/](static/) |
+| La ilustración de la ETSE y el acceso desde TVV | [artwork/](artwork/) |
 | La presentación del blog y su buscador | [blog/](blog/) |
 | Los títulos, los datos estructurados y los canales RSS | [seo/](seo/), [data/seo-titles.json](data/seo-titles.json) y [data/uv-descriptions.json](data/uv-descriptions.json) |
 | Los metadatos y las imágenes para compartir | [metadata.mjs](metadata.mjs) y [share.mjs](share.mjs) |
@@ -60,6 +61,8 @@ Cada edición usa el título editorial y una descripción de frases completas. E
 Cada página anuncia el canal de su idioma en la cabecera. Los enlaces del canal apuntan a su propio entorno. El identificador de cada edición se conserva al pasar de GitHub a la UV.
 
 ## Iconos e imágenes al compartir
+
+La vista de la ETSE en Contacto es una recreación ilustrativa generada a partir de una [vista aérea de los edificios](https://www.nbventacan.com/obras/edificio-etse-universidad-de-valencia) y orientada con el [plano de la UV](https://www.uv.es/fatwireed/userfiles/image/Planol_ETSE.jpg). El modelo está en `artwork/etse.webp`. Los rótulos, la indicación del acceso y el reflejo animado se editan en `artwork/etse.svg`. La compilación integra ambos en un único SVG autónomo para la página, el cristal de fondo y la imagen para compartir.
 
 Cada página de Firma en GitHub Pages incluye la dirección pública de su propia imagen `social.jpg` de 1200 × 630 píxeles. La compilación con `SITE_PREVIEW=true` usa Playwright y la plantilla `templates/share.html` para generarlas con las fuentes y los recursos locales. El icono vectorial `static/firma.svg` también se exporta en PNG a 32 y 180 píxeles.
 

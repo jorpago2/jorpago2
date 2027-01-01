@@ -8,7 +8,7 @@ body.frosted::after {
   --photo: url("etse.svg");
   background-size: auto, 165% auto;
   height: 100svh;
-  opacity: .87;
+  opacity: .38;
   mask-image: linear-gradient(black 10%, transparent 87%);
 }
 main {

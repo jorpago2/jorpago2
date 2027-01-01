@@ -9,7 +9,7 @@
     "tram": "Tranvía L4, parada TVV",
     "directions": "Cómo llegar",
     "mapLabel": "Abrir la ubicación de la ETSE en Google Maps",
-    "drawing": "Vista esquemática de los pabellones de la ETSE y su entrada junto a la parada TVV."
+    "drawing": "Vista aérea ilustrada de la ETSE. La entrada está en la avenida de la Universitat, junto a la parada de tranvía TVV."
   },
   "ca": {
     "copy": "Copia el correu",
@@ -21,7 +21,7 @@
     "tram": "Tramvia L4, parada TVV",
     "directions": "Com arribar-hi",
     "mapLabel": "Obri la ubicació de l’ETSE en Google Maps",
-    "drawing": "Vista esquemàtica dels pavellons de l’ETSE i de l’entrada al costat de la parada TVV."
+    "drawing": "Vista aèria il·lustrada de l’ETSE. L’entrada és a l’avinguda de la Universitat, al costat de la parada de tramvia TVV."
   },
   "en": {
     "copy": "Copy email address",
@@ -33,6 +33,6 @@
     "tram": "Tram line 4, TVV stop",
     "directions": "Get directions",
     "mapLabel": "Open the School of Engineering in Google Maps",
-    "drawing": "Schematic view of the School of Engineering and its entrance by the TVV tram stop."
+    "drawing": "Illustrated aerial view of the School of Engineering. The entrance is on Avinguda de la Universitat, next to the TVV tram stop."
   }
 }

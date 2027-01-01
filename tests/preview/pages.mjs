@@ -434,6 +434,9 @@ test("Firma uses the UV email, office hours and map on a dedicated contact page"
   if (!IS_PREVIEW) return;
   const guide = JSON.parse(await readFile("preview/data/teaching.json", "utf8"));
   const labels = JSON.parse(await readFile("preview/data/contact.json", "utf8"));
+  const campus = await readFile(path.join(OUTPUT_ROOT, "maqueta", "etse.svg"), "utf8");
+  assert.match(campus, /<image href="data:image\/webp;base64,UklGR/);
+  assert.match(campus, /prefers-reduced-motion: no-preference/);
   const profile = JSON.parse(await readFile("preview/data/profile.json", "utf8"));
   for (const [locale, folder] of [["es", ""], ["ca", "va/"], ["en", "en/"]]) {
     const html = await readAcademicPreview("contacto", locale, folder);
@@ -442,6 +445,7 @@ test("Firma uses the UV email, office hours and map on a dedicated contact page"
     assert.doesNotMatch(html, /jorge\.parra@uv\.es|student-projects|contact-topics/);
     assert.match(html, /download="Jorge-Parra-Gomez\.vcf"/);
     assert.match(html, /src="\/jorpago2\/maqueta\/etse\.svg"/);
+    assert.ok(html.includes(`alt="${labels[locale].drawing}"`));
     assert.match(html, /href="https:\/\/maps\.app\.goo\.gl\/LvbvRk8MteuCgczDA"/);
     assert.ok(html.includes(guide[locale].officeHoursUrl.replaceAll("&", "&amp;")));
     assert.ok(html.includes(profile[locale].location));
