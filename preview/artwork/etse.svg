@@ -1,7 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-50 -7 1070 810" width="920" height="696">
   <title>ETSE · Universitat de València</title>
   <desc>TVV · Av. de la Universitat, Burjassot</desc>
-  <!-- Illustrative reconstruction. Orientation and entrance references:
+  <!-- Blender model based on the PNOA orthophoto and UV entrance views:
+       https://www.uv.es/patrimonio/Etse/Burjassot-Etse-046.jpg
        https://www.uv.es/fatwireed/userfiles/image/Planol_ETSE.jpg
        https://www.uv.es/preven/Prevencio/Aforament/ETSEval.pdf
        https://www.nbventacan.com/obras/edificio-etse-universidad-de-valencia -->
@@ -12,7 +13,7 @@
       <stop offset=".78" stop-color="#53595f" stop-opacity=".72"/>
       <stop offset=".95" stop-color="#858b91" stop-opacity="0"/>
     </linearGradient>
-    <path id="curve" d="M-50 348L310 610Q350 640 405 639L593 635Q660 634 713 584L1010 297"/>
+    <path id="curve" d="M-47 222L-8 393Q20 519 142 550L1000 769"/>
     <linearGradient id="spectrum" x1="0" y1="0" x2="0" y2="1">
       <stop stop-color="#334dc0"/>
       <stop offset=".28" stop-color="#60baff"/>
@@ -34,7 +35,7 @@
     </style>
   </defs>
 
-  <image href="etse.webp" width="950" height="633.333"/>
+  <image href="etse.webp" x="-38" y="-18" width="1040" height="704.167"/>
   <g fill="none" stroke="url(#rail)">
     <use href="#curve" y="-3" stroke-width="1.7"/>
     <use href="#curve" y="3" stroke-width="1.7"/>
@@ -42,19 +43,19 @@
     <use href="#curve" y="19" stroke-width="1"/>
   </g>
 
-  <!-- The light ends at the forecourt of the short building on the avenue. -->
-  <path d="M851 451Q833 467 799 449" fill="none" stroke="#272831" stroke-width="2.5" stroke-dasharray="4 5"/>
-  <g transform="translate(720 409) rotate(27)">
+  <!-- The beam points up the ramp underneath block 0. -->
+  <path d="M142 550L157 529" fill="none" stroke="#272831" stroke-width="2.5" stroke-dasharray="4 5"/>
+  <g transform="translate(201 452) rotate(120)">
     <g clip-path="url(#beam)">
       <rect x="0" y="-14" width="90" height="28" fill="url(#spectrum)"/>
       <rect class="glint" x="-45" y="-14" width="45" height="28" fill="url(#shine)"/>
     </g>
     <path d="M0 0L23 -9L17 0L23 9Z" fill="#141822"/>
   </g>
-  <circle cx="851" cy="451" r="15" stroke="#151723" stroke-width="4" fill="#fbfbfa"/>
-  <circle cx="851" cy="451" r="7" fill="#151723"/>
+  <circle cx="142" cy="550" r="15" stroke="#151723" stroke-width="4" fill="#fbfbfa"/>
+  <circle cx="142" cy="550" r="7" fill="#151723"/>
   <g fill="#151723" font-family="Arial,sans-serif">
-    <text x="878" y="482" font-size="37">TVV</text>
-    <text transform="translate(656 722) rotate(-43.2)" fill="#414549" font-size="33">Av. de la Universitat</text>
+    <text x="83" y="614" font-size="37">TVV</text>
+    <text transform="translate(335 657) rotate(14.32)" fill="#414549" font-size="33">Av. de la Universitat</text>
   </g>
 </svg>

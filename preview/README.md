@@ -62,7 +62,7 @@ Cada página anuncia el canal de su idioma en la cabecera. Los enlaces del canal
 
 ## Iconos e imágenes al compartir
 
-La vista de la ETSE en Contacto es una recreación ilustrativa generada a partir de una [vista aérea de los edificios](https://www.nbventacan.com/obras/edificio-etse-universidad-de-valencia) y orientada con el [plano de la UV](https://www.uv.es/fatwireed/userfiles/image/Planol_ETSE.jpg). El modelo está en `artwork/etse.webp`. Los rótulos, la indicación del acceso y el reflejo animado se editan en `artwork/etse.svg`. La compilación integra ambos en un único SVG autónomo para la página, el cristal de fondo y la imagen para compartir.
+La vista de la ETSE en Contacto se ha renderizado en Blender a partir de la ortofoto del PNOA, el [plano del nivel 1](https://www.uv.es/preven/Prevencio/Aforament/ETSEval.pdf#page=2) y las [fotografías de la entrada](https://www.uv.es/patrimonio/Etse/Burjassot-Etse-046.jpg). La imagen con fondo transparente está en `artwork/etse.webp`. Los rótulos, la indicación del acceso y el reflejo animado se editan en `artwork/etse.svg`. La compilación integra ambos en un único SVG autónomo para la página, el cristal de fondo y la imagen para compartir.
 
 Cada página de Firma en GitHub Pages incluye la dirección pública de su propia imagen `social.jpg` de 1200 × 630 píxeles. La compilación con `SITE_PREVIEW=true` usa Playwright y la plantilla `templates/share.html` para generarlas con las fuentes y los recursos locales. El icono vectorial `static/firma.svg` también se exporta en PNG a 32 y 180 píxeles.
 
