@@ -14,14 +14,6 @@ main {
   grid-template-columns: subgrid;
 }
 
-/* Sample a narrower slice of the portrait in each flute, keeping the
-   reflection local and the spectrum on its original path. */
-.cover .glass i::before {
-  transform: scale(-.6, 1.04);
-  filter: grayscale(1) contrast(1.13) blur(clamp(2.5px, .675cqw, 5px));
-}
-.cover .glass i::after { opacity: .9 }
-
 /* Paint the portrait first, then the two panes with their shadows,
    then the text and links. The lower pane spans both rows. */
 @media screen and (forced-colors: none) and ((width < 48rem) or (orientation: portrait)) {
@@ -35,7 +27,13 @@ main {
     align-self: center;
     mask-image: linear-gradient(transparent, black var(--overlap), black calc(100% - var(--overlap)), transparent);
   }
-  main::before, main::after { content: ""; grid-column: 1 }
+  .cover.frosted::after { filter: blur(clamp(7px, 2vw, 26px)) saturate(150%) }
+  .cover main::before, .cover main::after {
+    content: "";
+    grid-column: 1;
+    -webkit-backdrop-filter: blur(.25rem);
+    backdrop-filter: blur(.25rem);
+  }
   main::before { grid-row: 1 }
   main::after { grid-row: 3 / -1 }
   header, .profile, .paths { grid-column: 1; z-index: 1 }
