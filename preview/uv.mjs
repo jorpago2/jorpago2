@@ -5,40 +5,28 @@ import { sourceId } from "./routes.mjs";
 // The ordinary UV build and GitHub Pages never import this module.
 const bookSlugs = { es: "libro", ca: "llibre", en: "book" };
 
-function register(bundle, entry, descriptions) {
+export function registerFirmaPage(bundle, entry) {
   const { locale, pages, pagesById, pagesBySlug } = bundle;
   const id = sourceId(entry);
   let page = pagesById.get(id);
   if (!page) {
     const parent = pagesById.get("about-me").slug;
     const slug = { cv: parent + "/cv", essay: parent + "/" + bookSlugs[locale.code], software: "software" }[id];
-    if (!slug || pagesBySlug.has(slug)) throw new Error(`Invalid or duplicate Firma route: ${entry.url}`);
-    page = { id, slug, modified: "2026-12-31" };
+    if (!slug || pagesBySlug.has(slug)) throw new Error(`Invalid or duplicate Firma route: ${entry.path}`);
+    page = { id, slug, title: entry.title };
     pages.push(page);
     pagesById.set(id, page);
     pagesBySlug.set(slug, page);
   }
-  if (descriptions[id]) {
-    page.title = entry.title;
-    page.seoTitle = entry.title + " | Jorge Parra Gómez";
-    page.description = descriptions[id];
-  }
-  return page;
 }
 
-export async function prepareFirma(entries, bundles, root, route, basePath, descriptions) {
-  const destinations = new Map();
+export async function prepareFirma(entries, root, basePath) {
   // Resolve all locales before rewriting hreflang, including custom weekly slugs.
-  for (const entry of entries) {
-    const bundle = bundles.find(({ locale }) => locale.code === entry.code);
-    const page = register(bundle, entry, descriptions[entry.code]);
-    entry.page = page;
-    destinations.set(entry.url, route(page.slug, bundle.locale));
-  }
+  const destinations = new Map(entries.map(({ url, seo }) => [url, new URL(seo.url).pathname]));
 
   const assets = new Set(["fields.js"]); // imported by software.js
   const prefix = basePath + "/";
-  for (const { page, html, url } of entries) {
+  for (const { page, html, url, seo } of entries) {
     const resolved = html.replace(/(href|src)="([^"#?]+)([^"]*)"/g, (original, attr, src, suffix) => {
       if (!src.startsWith(prefix + "maqueta/")) return original;
       let target = destinations.get(src);
@@ -58,7 +46,8 @@ export async function prepareFirma(entries, bundles, root, route, basePath, desc
     if (page.id === "research-notes") {
       styles.push(`<script defer src="${prefix}assets/firma/sections.js"></script>`);
     }
-    page.firma = { assets: styles.join("\n  "), body: resolved.slice(body) };
+    page.modified = seo.modified;
+    page.firma = { assets: styles.join("\n  "), body: resolved.slice(body), seo };
   }
 
   const destination = path.join(root, "assets", "firma");

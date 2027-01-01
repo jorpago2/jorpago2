@@ -1,7 +1,10 @@
 import { escapeHtml, externalLinksInNewTab, localized, safeExternalUrl } from "../../scripts/site/html.mjs";
 
+export function appUrl({ app }) {
+  return safeExternalUrl(`https://jorpago2.github.io/${app}/`, "software");
+}
+
 export function softwareFields(software, code) {
-  const appUrl = ({ app }) => safeExternalUrl(`https://jorpago2.github.io/${app}/`, "software");
   const links = (items) => items.map((item) =>
     `<li><a href="${appUrl(item)}">${escapeHtml(item[code])}</a></li>`
   ).join("\n");

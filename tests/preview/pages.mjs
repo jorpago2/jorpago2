@@ -323,10 +323,12 @@ test("Firma mirrors the weekly editions without changing their text, references 
       assert.match(edition, /<script defer src="\/jorpago2\/maqueta\/sections\.js/);
       assert.match(edition, /property="og:type" content="article"/);
       assert.equal(edition.match(/class="note-meta mention-reference"/g)?.length, 2);
-      assert.deepEqual(links(edition), links(source));
-      checkFigureSpace(edition, 3);
+      // The RSS discovery link and the machine-readable citations live in the head.
+      const body = edition.slice(edition.indexOf("<body"));
+      assert.deepEqual(links(body), links(source));
+      checkFigureSpace(body, 3);
       for (const [, text] of source.replace(/<p class="blog-back">.*?<\/p>/, "").matchAll(/>([^<>]+)</g)) {
-        if (text.trim()) assert.ok(edition.includes(text.trim()), `Missing ${locale} text in ${post.id}: ${text}`);
+        if (text.trim()) assert.ok(body.includes(text.trim()), `Missing ${locale} text in ${post.id}: ${text}`);
       }
       for (const other of [posts[i - 1], posts[i + 1]].filter(Boolean)) {
         assert.ok(edition.includes(`href="${url(other)}"`));

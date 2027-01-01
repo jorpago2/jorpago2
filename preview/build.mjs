@@ -1,6 +1,6 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { route, SITE_BASE_PATH } from "../scripts/site/urls.mjs";
+import { SITE_BASE_PATH } from "../scripts/site/urls.mjs";
 import { writeAssets } from "./assets.mjs";
 import { blogPages } from "./blog/pages.mjs";
 import { figureLayout } from "./blog/presentation.mjs";
@@ -9,7 +9,9 @@ import { legacyPages } from "./legacy/pages.mjs";
 import { previewMetadata, shareCard } from "./metadata.mjs";
 import { commonFields, sectionPages } from "./pages/index.mjs";
 import { bibliography } from "./pages/research.mjs";
-import { directory, previewUrl } from "./routes.mjs";
+import { directory, previewUrl, sourceId } from "./routes.mjs";
+import { writeFeed } from "./seo/feed.mjs";
+import { localeSeo } from "./seo/index.mjs";
 import { loadTemplates, readDirectory, renderPage } from "./templates.mjs";
 
 async function writePage(folder, html) {
@@ -30,7 +32,7 @@ export async function buildSitePreview(bundles, shared, { outputRoot, rehearsal 
   const papers = bibliography(shared.publications);
   const { articles } = shared.weeklyResearch;
   const sizeFigures = figureLayout(articles, data["blog-figure-sizes"]);
-  const descriptions = data["uv-descriptions"];
+  const uv = rehearsal ? await import("./uv.mjs") : null;
   const reviews = [];
   const cards = [];
   const draft = [];
@@ -46,17 +48,24 @@ export async function buildSitePreview(bundles, shared, { outputRoot, rehearsal 
       }),
     ]);
     reviews.push(...blog.reviews);
-    for (const page of [...sections, ...blog.pages]) {
+    const views = [...sections, ...blog.pages];
+    if (uv) {
+      for (const view of views) uv.registerFirmaPage(bundle, view);
+    }
+    const seo = localeSeo({ bundle, data, shared, papers, views, rehearsal });
+    await writeFeed(outputRoot, seo.blog, seo.issues);
+    for (const page of views) {
       const url = previewUrl(page.path, code);
+      const metadata = seo.metadata(page);
       if (rehearsal) {
         const html = renderPage(page, common, locales, templates);
-        draft.push({ name: page.name, postId: page.postId, code, url, title: page.title, html });
+        draft.push({ page: bundle.pagesById.get(sourceId(page)), url, html, seo: metadata });
       } else {
         const folder = path.join(root, directory(page.path, code));
-        const card = shareCard(page, bundle, common, descriptions[code], url, folder);
+        const card = shareCard(page, bundle, common, metadata.url, folder);
         cards.push(card);
-        const metadata = "\n    " + previewMetadata(card);
-        await writePage(folder, renderPage(page, common, locales, templates, metadata));
+        const head = { title: metadata.title, metadata: "\n    " + previewMetadata(card, metadata) };
+        await writePage(folder, renderPage(page, common, locales, templates, head));
       }
     }
     if (legacy) {
@@ -68,9 +77,8 @@ export async function buildSitePreview(bundles, shared, { outputRoot, rehearsal 
   }
 
   await buildBlogIndex(reviews, root);
-  if (rehearsal) {
-    const { prepareFirma } = await import("./uv.mjs");
-    await prepareFirma(draft, bundles, outputRoot, route, SITE_BASE_PATH, descriptions);
+  if (uv) {
+    await uv.prepareFirma(draft, outputRoot, SITE_BASE_PATH);
   } else {
     const { renderShareImages } = await import("./share.mjs");
     await renderShareImages(root, cards);

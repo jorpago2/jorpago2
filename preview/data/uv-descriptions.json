@@ -1,5 +1,6 @@
 {
   "es": {
+    "home": "Jorge Parra Gómez es profesor e investigador en electrónica y fotónica en la Universitat de València. Trabaja en dispositivos fotónicos integrados en silicio.",
     "cv": "Formación, puestos, docencia y publicaciones de Jorge Parra Gómez, profesor de la Universitat de València.",
     "essay": "Un ensayo de Jorge Parra Gómez sobre la docencia, la investigación y el reconocimiento del trabajo del profesorado en la universidad española.",
     "software": "Simuladores de fotónica y electrónica, herramientas de laboratorio, explorador de OpenAlex y guía de administración de la Universitat de València.",
@@ -8,6 +9,7 @@
     "new-students": "Primeros proyectos de investigación en electrónica y fotónica, preguntas sobre el doctorado en España y decisiones de carrera investigadora."
   },
   "ca": {
+    "home": "Jorge Parra Gómez és professor i investigador en electrònica i fotònica a la Universitat de València. Treballa en dispositius fotònics integrats en silici.",
     "cv": "Formació, llocs de treball, docència i publicacions de Jorge Parra Gómez, professor de la Universitat de València.",
     "essay": "Un assaig de Jorge Parra Gómez sobre la docència, la investigació i el reconeixement de la faena del professorat a la universitat espanyola.",
     "software": "Simuladors de fotònica i electrònica, eines de laboratori, explorador d’OpenAlex i guia d’administració de la Universitat de València.",
@@ -16,6 +18,7 @@
     "new-students": "Primers projectes d’investigació en electrònica i fotònica, preguntes sobre el doctorat a Espanya i decisions de carrera investigadora."
   },
   "en": {
+    "home": "Jorge Parra Gómez teaches electronics and photonics at the Universitat de València and studies integrated photonic devices on silicon.",
     "cv": "Academic appointments, education, teaching and publications of Jorge Parra Gómez at the Universitat de València.",
     "essay": "An essay by Jorge Parra Gómez on teaching, research and the recognition of academic work in Spanish universities.",
     "software": "Photonics and electronics simulators, laboratory tools, an OpenAlex topic explorer and a university administration guide.",

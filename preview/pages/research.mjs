@@ -34,7 +34,7 @@ export function bibliography(publications) {
     const items = entries.map((entry) => {
       const { doi, authors, title, journal, details, url } = readCitation(entry, year);
       if (papers.has(doi)) throw new Error(`Duplicate publication: ${doi}`);
-      papers.set(doi, { url, title, journal, year });
+      papers.set(doi, { doi, url, title, journal, year, authors });
       return `<li lang="en">
         <a class="paper" href="${url}">${paperTitle(title)}</a>
         <p class="authors">${paperAuthors(authors)}</p>
@@ -50,7 +50,7 @@ export function bibliography(publications) {
     if (!papers.has(doi)) throw new Error(`Selected paper not found in the bibliography: ${doi}`);
     return papers.get(doi);
   };
-  return { paper, years };
+  return { paper, years, records: [...papers.values()] };
 }
 
 export function paperReference({ url, journal, year }) {

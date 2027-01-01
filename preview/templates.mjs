@@ -95,8 +95,8 @@ function siblings(name, fields) {
   return join([teaching, research]);
 }
 
-export function renderPage(page, common, locales, templates, metadata = "") {
-  const { name, title } = page;
+export function renderPage(page, common, locales, templates, head = {}) {
+  const { name } = page;
   const { lang } = common;
   const { components, document, pages } = templates;
   const fields = { ...common, ...page.fields, languages: languages(page.path, lang, locales) };
@@ -114,10 +114,10 @@ export function renderPage(page, common, locales, templates, metadata = "") {
   const source = pages[name]?.replace(/<template data-locale="(\w+)">([\s\S]*?)<\/template>/g,
     (_, option, text) => option === lang ? text : "");
   return render(document, {
-    lang, metadata,
+    lang, metadata: head.metadata ?? "",
     themeColor: name === "cv" ? "" : '<meta name="theme-color" content="#fbfbfa">',
     preloads: name === "cv" ? "" : components.fonts.trim(),
-    documentTitle: (name === "firma" ? "" : escapeHtml(title) + " | ") + "Jorge Parra Gómez | Universitat de València",
+    documentTitle: escapeHtml(head.title ?? page.title),
     ...pageHead(name, components),
     pageMotion: components.navigation.trim(),
     body: render(source, fields, `${lang}.${name}`).trimEnd(),

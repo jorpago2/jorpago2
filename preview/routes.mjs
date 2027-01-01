@@ -1,6 +1,7 @@
 import { SITE_BASE_PATH } from "../scripts/site/urls.mjs";
 
 const folders = { es: "", en: "en/", ca: "va/" };
+export const previewOrigin = "https://jorpago2.github.io";
 export const previewRoot = SITE_BASE_PATH + "/maqueta/";
 
 // Paths are independent of titles. The UV rehearsal remaps these to the

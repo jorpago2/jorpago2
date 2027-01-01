@@ -21,6 +21,7 @@ El punto de entrada sigue siendo [scripts/build.mjs](../scripts/build.mjs). Solo
 | El comportamiento en el navegador | [scripts/](scripts/) |
 | Las fuentes, los logotipos o el plano | [static/](static/) |
 | La presentación del blog y su buscador | [blog/](blog/) |
+| Los títulos, los datos estructurados y los canales RSS | [seo/](seo/), [data/seo-titles.json](data/seo-titles.json) y [data/uv-descriptions.json](data/uv-descriptions.json) |
 | Los metadatos y las imágenes para compartir | [metadata.mjs](metadata.mjs) y [share.mjs](share.mjs) |
 | Las propuestas anteriores y el comparador | [legacy/](legacy/) |
 
@@ -41,6 +42,22 @@ La portada del blog, el archivo y las ediciones utilizan las mismas semanas y fi
 
 - [Pagefind](https://pagefind.app/docs/node-api/) genera el índice al compilar la maqueta. Cada resultado enlaza a una reseña de su idioma, incluida la última semana. El buscador descarga el índice al escribir y las consultas se resuelven en el navegador. El archivo por meses sigue disponible sin JavaScript.
 - La maqueta reserva el espacio de las figuras con las dimensiones de la imagen que se muestra. `data/blog-figure-sizes.json` recoge las medidas que faltaban en el archivo histórico. Las nuevas figuras sin medidas se muestran completas en un espacio de proporción 4:3. La publicación semanal no requiere actualizar este archivo ni consultar las editoriales durante la compilación.
+
+## Identidad, buscadores y RSS
+
+Firma escribe JSON-LD en la cabecera de cada documento. Las tres traducciones comparten el identificador de Jorge Parra Gómez. Trayectoria contiene su perfil. Investigación y el CV conservan la autoría y el orden de firma de cada trabajo. El blog identifica al responsable de la web como editor, acredita al asistente de IA y enlaza cada reseña con los autores del artículo original.
+
+Los registros de [publicaciones](data/publication-records.json) se contrastaron por DOI con [Crossref](https://www.crossref.org/documentation/retrieve-metadata/rest-api/) y [OpenAlex](https://openalex.org/). La fecha procede de `published-online` o, en su defecto, de `published`, con la precisión disponible. OpenAlex mezcla homónimos en la ficha de autor, por lo que se enlazan únicamente las obras verificadas. Una nueva publicación sin registro complementario conserva el año y el DOI de la bibliografía.
+
+Cada edición usa el título editorial y una descripción de frases completas. El intervalo de la semana indica qué artículos cubre. Las [fechas históricas](data/blog-releases.json) proceden del primer despliegue público verificado de cada lote. El campo `run` identifica la ejecución de [GitHub Actions](https://github.com/jorpago2/jorpago2/actions). Las semanas nuevas pueden incluir `datePublished` o `published` si se conoce el dato. Sin fecha confirmada la entrada sigue apareciendo en el canal y el sitemap usa su fecha de modificación. La fecha del archivo se calcula a partir de sus ediciones. El generador semanal sigue funcionando sin pasos nuevos ni consultas de red.
+
+| Idioma | RSS de la maqueta | Ruta en el ensayo de la UV |
+|---|---|---|
+| Castellano | [feed.xml](https://jorpago2.github.io/jorpago2/maqueta/firma/blog/feed.xml) | `/jorpago2/es/lecturas/feed.xml` |
+| Valencià | [feed.xml](https://jorpago2.github.io/jorpago2/maqueta/firma/blog/va/feed.xml) | `/jorpago2/va/lectures/feed.xml` |
+| English | [feed.xml](https://jorpago2.github.io/jorpago2/maqueta/firma/blog/en/feed.xml) | `/jorpago2/blog/feed.xml` |
+
+Cada página anuncia el canal de su idioma en la cabecera. Los enlaces del canal apuntan a su propio entorno. El identificador de cada edición se conserva al pasar de GitHub a la UV.
 
 ## Iconos e imágenes al compartir
 
@@ -76,3 +93,11 @@ El primer comando genera una copia en una carpeta temporal nueva e imprime su ru
 La copia usa el inglés en la raíz y conserva los prefijos `es/` y `va/`. El CV y el ensayo cuelgan de la página de trayectoria. El directorio de software está en `software/` en los tres idiomas. Las antiguas páginas de doctorado y carrera conducen a sus apartados en la guía para estudiantes. El blog conserva las direcciones de las ediciones y sus alias por fecha.
 
 Para verla en local, sirve la carpeta que contiene el directorio `jorpago2` generado y abre `/jorpago2/es/`. Esta copia incorpora las URL canónicas y los metadatos de la UV. La maqueta de GitHub sigue excluida de la indexación.
+
+Para comprobar los permisos de rastreo antes de un traslado, pasa al siguiente comando la ruta `jorpago2` que imprime el ensayo.
+
+```sh
+python tests/firma-crawlers.py "<ruta del ensayo>/jorpago2"
+```
+
+Es una comprobación opcional. Descarga una vez el [robots.txt de la UV](https://www.uv.es/robots.txt) y contrasta sus reglas con las direcciones locales del sitemap y los canales para Googlebot, Bingbot, OAI-SearchBot y PerplexityBot. Las reglas de rastreo se administran en la raíz del dominio. La prueba no verifica la indexación efectiva ni modifica la configuración de los rastreadores de entrenamiento.

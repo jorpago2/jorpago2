@@ -1,5 +1,6 @@
 // Optional, run against a built preview: node --test tests/preview/browser.mjs
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { after, before, test } from "node:test";
 import { openBrowser } from "../../preview/browser.mjs";
@@ -16,6 +17,30 @@ const sizes = [[390, 844], [768, 1024], [831, 600], [832, 600], [1024, 768], [12
 let browser;
 before(async () => { browser = await openBrowser(); });
 after(async () => { await browser?.close(); });
+
+test("the browser can read every RSS item and discover the feed from the blog", async (t) => {
+  const page = await localPage(t);
+  for (const [code, suffix] of [["es", ""], ["en", "en/"], ["ca", "va/"]]) {
+    await page.goto(home + "blog/" + suffix);
+    const url = await page.locator('head link[type="application/rss+xml"]').getAttribute("href");
+    const xml = await readFile(path.join(OUTPUT_ROOT, "maqueta/firma/blog", suffix, "feed.xml"), "utf8");
+    const parsed = await page.evaluate((source) => {
+      const doc = new DOMParser().parseFromString(source, "application/xml");
+      if (doc.querySelector("parsererror")) throw new Error(doc.querySelector("parsererror").textContent);
+      return {
+        self: doc.getElementsByTagNameNS("http://www.w3.org/2005/Atom", "link")[0].getAttribute("href"),
+        items: [...doc.querySelectorAll("rss > channel > item")].map((item) => ({
+          title: item.querySelector("title").textContent,
+          description: item.querySelector("description").textContent,
+        })),
+      };
+    }, xml);
+    assert.equal(parsed.self, url);
+    const posts = localizedPages.get(code).filter((post) => post.weekStart)
+      .sort((a, b) => b.weekStart.localeCompare(a.weekStart));
+    assert.deepEqual(parsed.items, posts.map(({ title, description }) => ({ title, description })));
+  }
+});
 
 async function localPage(t, external = (route) => route.fulfill({ status: 204 })) {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: "reduce" });

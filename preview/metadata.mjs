@@ -1,11 +1,10 @@
-import { conciseDescription, escapeHtml } from "../scripts/site/html.mjs";
+import { escapeHtml } from "../scripts/site/html.mjs";
 import { SITE_BASE_PATH } from "../scripts/site/urls.mjs";
-import { sourceId } from "./routes.mjs";
 
-export function previewMetadata({ url, code, name, title, description }) {
+export function previewMetadata({ code, name }, { url, title, description, head }) {
   const image = url + "social.jpg";
-  const label = escapeHtml(title + (name === "firma" ? " | Universitat de València" : " | Jorge Parra Gómez"));
-  const summary = escapeHtml(conciseDescription(description));
+  const label = escapeHtml(title);
+  const summary = escapeHtml(description);
   const locale = { es: "es_ES", en: "en_GB", ca: "ca_ES" }[code];
   return `<link rel="icon" href="${SITE_BASE_PATH}/maqueta/firma-32.png" sizes="32x32" type="image/png">
     <link rel="icon" href="${SITE_BASE_PATH}/maqueta/firma.svg" sizes="any" type="image/svg+xml">
@@ -26,17 +25,14 @@ export function previewMetadata({ url, code, name, title, description }) {
     <meta name="twitter:title" content="${label}">
     <meta name="twitter:description" content="${summary}">
     <meta name="twitter:image" content="${image}">
-    <meta name="twitter:image:alt" content="${label}">`;
+    <meta name="twitter:image:alt" content="${label}">
+    ${head}`;
 }
 
-export function shareCard(page, { locale: { code }, pagesById }, common, descriptions, url, folder) {
-  const id = sourceId(page);
-  const source = pagesById.get(id);
-  const description = page.name === "blog" ? common.credit : descriptions[id] ?? source?.description;
-  if (!description) throw new Error(`Missing description for ${code}.${id}`);
+export function shareCard(page, { locale: { code }, pagesById }, common, url, folder) {
+  const source = pagesById.get(page.postId);
   return {
-    folder, code, name: page.name, url: "https://jorpago2.github.io" + url,
-    title: page.title, description, blog: common.blog,
+    folder, code, url, name: page.name, title: page.title, blog: common.blog,
     date: page.postId
       ? new Intl.DateTimeFormat(code, { dateStyle: "long", timeZone: "UTC" }).format(new Date(source.weekStart))
       : "",

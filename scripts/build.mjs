@@ -2,7 +2,8 @@ import { cp, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { renderBlogFrontPage, renderHomeBlogCard, weeklyPosts } from "./blog-archive.mjs";
-import { SITE_BASE_PATH, SITE_ORIGIN, canonicalUrl, profiles, route } from "./site/urls.mjs";
+import { SITE_BASE_PATH, SITE_ORIGIN, canonicalUrl, route } from "./site/urls.mjs";
+import { personSchemaData, PROFILE_IMAGE_PATH } from "./site/identity.mjs";
 import { conciseDescription, escapeHtml, externalLinksInNewTab, localized, requiredArray, safeExternalUrl } from "./site/html.mjs";
 import { renderCourses, renderTheses } from "./site/teaching.mjs";
 
@@ -14,8 +15,6 @@ const OUTPUT_ROOT = FIRMA_UV
   : path.resolve("publish", "jorpago2");
 const CONTENT_ROOT = path.resolve("content");
 const LOGO_PATH = `${SITE_BASE_PATH}/assets/media/2025/07/cropped-ChatGPT-Image-13-jul-2025-19_12_48-1.png`;
-const PROFILE_IMAGE_PATH = `${SITE_BASE_PATH}/assets/github-profile.jpg`;
-const PERSON_ID = `${SITE_ORIGIN}${SITE_BASE_PATH}/about-me/#person`;
 
 const navigationIds = ["about-me", "research", "teaching", "resources", "research-notes", "contact"];
 
@@ -76,26 +75,6 @@ function schemaScript(value) {
   return `<script type="application/ld+json">
 ${JSON.stringify(value, null, 2)}
 </script>`;
-}
-
-function personSchemaData(strings) {
-  return {
-    "@type": "Person",
-    "@id": PERSON_ID,
-    name: "Jorge Parra Gómez",
-    honorificPrefix: "Dr.",
-    jobTitle: strings.person.jobTitle,
-    description: strings.person.description,
-    image: `${SITE_ORIGIN}${PROFILE_IMAGE_PATH}`,
-    url: `${SITE_ORIGIN}${SITE_BASE_PATH}/about-me/`,
-    worksFor: {
-      "@type": "CollegeOrUniversity",
-      name: "Universitat de València",
-      url: "https://www.uv.es/",
-    },
-    knowsAbout: strings.person.knowsAbout,
-    sameAs: Object.values(profiles),
-  };
 }
 
 function structuredData(page, pageTitle, description, locale, strings) {
@@ -264,14 +243,15 @@ async function loadSharedData() {
 
 function pageShell({ page, content, locale, strings, localeBundles, coverFigure }) {
   const isHome = page.id === "home";
-  const pageTitle = page.weekStart ? page.title : (page.seoTitle || `${page.title} | Dr. Jorge Parra`);
+  const seo = page.firma?.seo;
+  const pageTitle = seo?.title ?? (page.weekStart ? page.title : (page.seoTitle || `${page.title} | Dr. Jorge Parra`));
   const socialImage = coverFigure?.socialImage ?? coverFigure ?? {
     url: `${SITE_ORIGIN}${SITE_BASE_PATH}/assets/og.png`, width: 1536, height: 1024,
   };
   const imageAlt = coverFigure
     ? (coverFigure.localizedCaptions?.[locale.code] ?? coverFigure.caption)
     : strings.socialImageAlt;
-  const description = conciseDescription(page.description);
+  const description = seo?.description ?? conciseDescription(page.description);
   const mainContent = isHome
     ? content
     : `<article class="page-layout page-${page.id}">
@@ -290,7 +270,7 @@ ${content}
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${escapeHtml(pageTitle)}</title>
   <meta name="description" content="${escapeHtml(description)}">
-  <meta name="author" content="Jorge Parra Gómez">
+  ${seo?.byline === false ? "" : '<meta name="author" content="Jorge Parra Gómez">'}
   ${isHome ? '<meta name="google-site-verification" content="s-CARN0HZd9E6lBDvB6sLS076HB8eLKs8p6fHRFt-Xo">' : ""}
   <meta name="robots" content="${IS_PREVIEW ? "noindex, nofollow, noarchive" : "index, follow, max-image-preview:large"}">
   <link rel="canonical" href="${canonicalUrl(page.slug, locale)}">
@@ -312,7 +292,7 @@ ${alternateLinks(page.id, localeBundles)}
   <meta name="twitter:description" content="${escapeHtml(description)}">
   <meta name="twitter:image" content="${escapeHtml(socialImage.url)}">
   <meta name="twitter:image:alt" content="${escapeHtml(imageAlt)}">
-  ${structuredData(page, pageTitle, description, locale, strings)}
+  ${seo?.head ?? structuredData(page, pageTitle, description, locale, strings)}
 </head>`;
   if (page.firma) return head + "\n" + page.firma.body;
   return externalLinksInNewTab(`${head}

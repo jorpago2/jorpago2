@@ -10,7 +10,10 @@ import "./preview/fields.mjs";
 import "./preview/pages.mjs";
 
 // Keep the ordinary UV checks independent of the preview-only dependencies.
-if (IS_PREVIEW) await import("./preview/inputs.mjs");
+if (IS_PREVIEW) {
+  await import("./preview/inputs.mjs");
+  await import("./preview/seo.mjs");
+}
 
 const mergedRoutes = {
   publications: "/jorpago2/research/#publications",
