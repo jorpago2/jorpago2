@@ -100,11 +100,11 @@ La primera compilación prueba las páginas, los datos de entrada y las edicione
 
 ## Integración con la publicación semanal
 
-[uv-layout.json](../scripts/site/uv-layout.json) contiene la única opción que determina el diseño de la UV. El generador y las pruebas de publicación consultan [target.mjs](../scripts/site/target.mjs). Se mantiene seleccionado `classic`.
+[uv-layout.json](../scripts/site/uv-layout.json) contiene la única opción que determina el diseño de la UV. El generador y las pruebas de publicación consultan [target.mjs](../scripts/site/target.mjs). El diseño activo es `firma`.
 
 | Contexto | Salida local |
 |---|---|
-| Compilación normal con `classic` | Web actual en `publish/jorpago2/` |
+| Compilación normal con `classic` | Diseño anterior en `publish/jorpago2/` |
 | Compilación normal con `firma` | Firma con las direcciones de la UV en `publish/jorpago2/` |
 | GitHub Pages con `SITE_PREVIEW=true` | Espejo y maqueta excluidos de la indexación en `publish/jorpago2/` |
 | Ensayo explícito con `--firma-uv` | Firma en una carpeta temporal nueva, incluso si está activa la variable de GitHub |
@@ -113,7 +113,7 @@ Para comprobar la integración se ejecuta `pnpm test:uv`. En una copia temporal 
 
 El importador sigue produciendo los fragmentos y el índice de cada idioma. [site.test.mjs](../tests/site.test.mjs) comprueba los archivos que se van a publicar. Ambos diseños conservan las [comprobaciones editoriales](../tests/weekly.mjs). Para Firma se validan también las fechas de los tres idiomas, las referencias, las figuras, la última edición, el archivo, las ediciones contiguas, los alias, los canales RSS, el buscador y el sitemap.
 
-El futuro cambio de diseño se hace en el campo `layout` del fichero de configuración. Fuera de GitHub Pages, con `SITE_PREVIEW` desactivada, `pnpm test` permite revisar el resultado local antes de publicar. Una vez seleccionado `firma`, el siguiente despliegue habitual de la UV lo usará en todas las páginas. Volver a `classic` cambia la siguiente compilación. La restauración del servidor a partir de una copia de seguridad es una operación aparte.
+El publicador habitual de la UV usa el diseño seleccionado en `layout` para todas las páginas. Con `SITE_PREVIEW` desactivada, `pnpm test` permite revisar el resultado local antes de publicar. Volver a `classic` cambia la siguiente compilación. La restauración del servidor a partir de una copia de seguridad es una operación aparte.
 
 ## Ensayo local de las direcciones de la UV
 
