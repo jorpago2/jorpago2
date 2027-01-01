@@ -64,7 +64,7 @@ function pageHead(name, components) {
     resources: [style("search.css"), style("recursos.css?v=4"), sectionLinks, script("recursos.js")],
     essay: [style("libro.css?v=5")],
     blog: [
-      style("blog.css?v=7"), style("search.css"), ...(IS_PREVIEW ? [style("escarcha.css?v=2")] : []),
+      style("blog.css?v=7"), style("search.css"), ...(IS_PREVIEW ? [style("escarcha.css?v=3")] : []),
       script("blog-search.js", 'type="module"'), script("blog.js?v=3"),
     ],
     edition: [style("blog.css?v=7"), script("sections.js?v=4"), components["edition-motion"].trim(), script("blog.js?v=3")],

@@ -1,13 +1,13 @@
-/* Two diffusion fronts cross the same lettering from different origins. */
+/* Frost spreads out from a point. The thaw travels down both lines. */
 @property --cold-radius {
   syntax: "<length>";
   inherits: false;
   initial-value: 0px;
 }
-@property --warm-radius {
-  syntax: "<length>";
+@property --thaw {
+  syntax: "<percentage>";
   inherits: true;
-  initial-value: 0px;
+  initial-value: 0%;
 }
 
 .ice { display: none }
@@ -17,21 +17,21 @@
     .ice {
       display: block;
       position: absolute;
-      inset: -.28em;
+      --rim: .28em;
+      inset: calc(-1 * var(--rim));
       visibility: hidden;
       pointer-events: none;
       user-select: none;
-      --heat: 84% 29%;
       mask-image:
         radial-gradient(circle at 15% 72%, black calc(var(--cold-radius) - .8em), transparent var(--cold-radius)),
-        radial-gradient(circle at var(--heat), transparent calc(var(--warm-radius) - .9em), black var(--warm-radius));
+        linear-gradient(to bottom, transparent calc(var(--thaw) - .18em), black calc(var(--thaw) + .18em));
       mask-composite: intersect;
-      animation: freeze-title 4.8s .6s cubic-bezier(.35, .23, .53, .9);
+      animation: freeze-title 7.5s .6s linear;
     }
     .ice::before, .ice::after {
       content: attr(data-title);
       position: absolute;
-      inset: .28em;
+      inset: var(--rim);
     }
     /* Cut the rim into facets without breaking up the letterforms. */
     .ice::before {
@@ -43,18 +43,22 @@
     .ice::after {
       color: transparent;
       background:
-        radial-gradient(circle at var(--heat),
-          #b75b23 calc(var(--warm-radius) - .7em), #bd7340 calc(var(--warm-radius) - .38em), transparent var(--warm-radius)),
+        linear-gradient(to bottom, #b75b23 calc(var(--thaw) - .1em), #bd7340 var(--thaw), transparent calc(var(--thaw) + .18em))
+          center / 100% calc(100% + 2 * var(--rim)) no-repeat,
         url("escarcha.svg") 0 0 / 1.65em 1.65em,
         linear-gradient(172deg, #102743, #276494 38%, #387997 49%, #194674 53%, #0f2441 78%) 0 0 / 100% 1.02em;
       background-clip: text;
     }
     @keyframes freeze-title {
+      /* 3.6s to freeze, 1.5s at rest, 2.4s to melt. */
       from, to { visibility: visible }
-      from { --cold-radius: 0px }
-      46%, to { --cold-radius: 7.7em }
-      from, 54% { --warm-radius: 0px }
-      to { --warm-radius: 7.7em }
+      from {
+        --cold-radius: 0px;
+        animation-timing-function: cubic-bezier(.35, .23, .53, .9);
+      }
+      48%, to { --cold-radius: 7.7em }
+      from, 68% { --thaw: 0% }
+      to { --thaw: 100% }
     }
   }
 }
