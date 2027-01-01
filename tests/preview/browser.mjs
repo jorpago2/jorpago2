@@ -111,7 +111,28 @@ test("the office route is shown without motion and remains toggleable in all lan
   }
 });
 
-test("the TVV route plays once on entry, then only replays on request", async (t) => {
+test("the campus loads just the Valencia light for each time of day", async (t) => {
+  const page = await localPage(t);
+  const views = [];
+  page.on("request", (request) => {
+    const file = new URL(request.url()).pathname.split("/").pop();
+    if (/^etse.*\.svg$/.test(file)) views.push(file);
+  });
+  // Winter and summer boundaries, independent of the browser's own time zone.
+  for (const [time, view] of [
+    ["2026-01-15T06:00:00Z", "etse-morning.svg"],
+    ["2026-07-15T10:00:00Z", "etse.svg"],
+    ["2026-07-15T16:00:00Z", "etse-evening.svg"],
+    ["2026-01-15T02:00:00Z", "etse-evening.svg"],
+  ]) {
+    await page.clock.setFixedTime(new Date(time));
+    await page.goto(home + "contacto/");
+    await page.locator(".campus img").evaluate((img) => img.decode());
+    assert.deepEqual(views.splice(0), [view]);
+  }
+});
+
+test("the TVV route fades to the office windows and only replays on request", async (t) => {
   const page = await localPage(t);
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.addInitScript(() => {
@@ -123,14 +144,15 @@ test("the TVV route plays once on entry, then only replays on request", async (t
   await page.goto(home + "contacto/");
   await page.waitForFunction(() => window.routeStarts === 1);
   const overlay = page.locator(".campus-route");
-  await overlay.evaluate((svg) => Promise.all(svg.getAnimations({ subtree: true }).map((a) => a.finished)));
-  assert.equal(await overlay.locator(".office-point").evaluate((el) => getComputedStyle(el).opacity), "1");
+  await page.locator(".campus.located").waitFor();
+  assert.equal(await overlay.locator(".directions").evaluate((el) => getComputedStyle(el).opacity), "0");
+  assert.equal(await overlay.locator(".office-windows").evaluate((el) => getComputedStyle(el).opacity), "1");
+  assert.equal(await overlay.evaluate((svg) => getComputedStyle(svg).opacity), "1");
   await page.setViewportSize({ width: 390, height: 260 });
   await page.setViewportSize({ width: 390, height: 844 });
   await page.waitForTimeout(800);
   assert.equal(await page.evaluate(() => window.routeStarts), 1);
   const office = page.locator("#office-title button");
-  await office.click();
   await office.press("Enter");
   await page.waitForFunction(() => window.routeStarts === 2);
 });

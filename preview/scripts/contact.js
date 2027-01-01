@@ -38,9 +38,33 @@ route.setAttribute("aria-label", office + " · " + route.title);
 route.setAttribute("aria-pressed", "false");
 heading.replaceChildren(route);
 
+// The same local render supplies the diagram and the glass behind it.
+const map = document.querySelector(".campus");
+const campus = new Image(920, 696);
+campus.alt = map.dataset.drawing;
+campus.fetchPriority = "high";
+map.prepend(campus);
+const assets = new URL(".", document.currentScript.src);
+const clock = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Madrid", hour: "2-digit", hourCycle: "h23" });
+let lightTimer;
+
+function updateLight() {
+  const hour = Number(clock.format(new Date()));
+  const view = hour < 7 || hour >= 18 ? "etse-evening" : hour < 12 ? "etse-morning" : "etse";
+  const src = new URL(view + ".svg#interactive", assets).href;
+  if (campus.src !== src) {
+    campus.src = src;
+    document.body.style.setProperty("--campus-photo", `url("${src}")`);
+  }
+  // Valencia's clock changes on the hour, including daylight saving time.
+  clearTimeout(lightTimer);
+  lightTimer = setTimeout(updateLight, 3600000 - Date.now() % 3600000);
+}
+updateLight();
+window.addEventListener("pageshow", updateLight);
+
 // Let the entrance transition finish and wait for the map to be on screen.
 // A manual toggle takes precedence, even if the image is still loading.
-const campus = document.querySelector(".campus img");
 let onScreen = false;
 let introTimer;
 const observer = new IntersectionObserver(([entry]) => {
@@ -58,6 +82,7 @@ function stopIntro() {
 function scheduleIntro() {
   clearTimeout(introTimer);
   if (!onScreen || document.hidden || !campus.complete || !campus.naturalWidth) return;
+  map.classList.add("arriving");
   introTimer = setTimeout(() => {
     stopIntro();
     route.setAttribute("aria-pressed", "true");
@@ -69,7 +94,13 @@ campus.addEventListener("load", scheduleIntro);
 document.addEventListener("visibilitychange", scheduleIntro);
 route.addEventListener("click", () => {
   stopIntro();
+  map.classList.remove("located");
   route.setAttribute("aria-pressed", String(route.getAttribute("aria-pressed") !== "true"));
+});
+map.addEventListener("animationend", (event) => {
+  if (event.animationName !== "fade-route") return;
+  map.classList.add("located");
+  route.setAttribute("aria-pressed", "false");
 });
 
 // Generate the vCard locally so the published files retain the split email address.

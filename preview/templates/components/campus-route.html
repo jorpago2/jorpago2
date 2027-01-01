@@ -16,14 +16,21 @@
          (309,287 to 604,363), projected with the same camera as etse.svg. -->
     <path id="tvv-route" pathLength="1" d="M151 535L201 452 292 304Q303 285 318 289L530 344"/>
   </defs>
-  <g class="office-light">
-    <path d="M308 266L316 253V246L332 220 336 221 340 216 638 292 606 342Z"
-      fill="url(#sunlight)" fill-opacity=".38" stroke="#fff4cc" stroke-width="2"/>
-    <path d="M308 266L606 342 638 292V320L606 367 308 291Z" fill="#ffb152" fill-opacity=".15"/>
+  <g class="directions">
+    <g class="office-light">
+      <path d="M308 266L316 253V246L332 220 336 221 340 216 638 292 606 342Z"
+        fill="url(#sunlight)" fill-opacity=".38" stroke="#fff4cc" stroke-width="2"/>
+      <path d="M308 266L606 342 638 292V320L606 367 308 291Z" fill="#ffb152" fill-opacity=".15"/>
+    </g>
+    <g class="walk" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <use href="#tvv-route" stroke="url(#walk)" stroke-width="8"/>
+      <use href="#tvv-route" stroke="white" stroke-opacity=".78" stroke-width="2"/>
+    </g>
   </g>
-  <g class="walk" fill="none" stroke-linecap="round" stroke-linejoin="round">
-    <use href="#tvv-route" stroke="url(#walk)" stroke-width="8"/>
-    <use href="#tvv-route" stroke="white" stroke-opacity=".78" stroke-width="2"/>
+  <!-- Three adjacent panes follow the slope of the second floor. -->
+  <g class="office-windows" transform="translate(530 344) skewY(14.4)">
+    <path d="M-12 -4H12V4H-12Z" fill="#ffb331"/>
+    <path d="M-11 -3H-5V3H-11Z M-3 -3H3V3H-3Z M5 -3H11V3H5Z" fill="#fff3ba"/>
+    <path d="M-4 -4V4M4 -4V4" stroke="#91572a" stroke-width="1.2"/>
   </g>
-  <circle class="office-point" cx="530" cy="344" r="9" fill="#151723" stroke="#fbfbfa" stroke-width="4"/>
 </svg>

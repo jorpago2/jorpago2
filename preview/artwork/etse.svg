@@ -36,6 +36,8 @@
         d="M236 49L388 88 429 52 743 131 759 181 964 235 718 613 282 500 222 499 162 481 112 453Q10 426 47 357Z"/>
     </mask>
     <style>
+      /* Contact draws its own route. Keep the static one for sharing and no JS. */
+      #interactive:target { display: none }
       @media (prefers-reduced-motion: no-preference) {
         .glint { animation: pass 1.8s .25s cubic-bezier(.26,.64,.34,1) both }
         @keyframes pass { from { transform: translateX(136px) } to { transform: translateX(0) } }
@@ -52,13 +54,15 @@
   </g>
 
   <!-- The beam points up the ramp underneath block 0. -->
-  <path d="M142 550L157 529" fill="none" stroke="#272831" stroke-width="2.5" stroke-dasharray="4 5"/>
-  <g transform="translate(201 452) rotate(120)">
-    <g clip-path="url(#beam)">
-      <rect x="0" y="-14" width="90" height="28" fill="url(#spectrum)"/>
-      <rect class="glint" x="-45" y="-14" width="45" height="28" fill="url(#shine)"/>
+  <g id="interactive">
+    <path d="M142 550L157 529" fill="none" stroke="#272831" stroke-width="2.5" stroke-dasharray="4 5"/>
+    <g transform="translate(201 452) rotate(120)">
+      <g clip-path="url(#beam)">
+        <rect x="0" y="-14" width="90" height="28" fill="url(#spectrum)"/>
+        <rect class="glint" x="-45" y="-14" width="45" height="28" fill="url(#shine)"/>
+      </g>
+      <path d="M0 0L23 -9L17 0L23 9Z" fill="#141822"/>
     </g>
-    <path d="M0 0L23 -9L17 0L23 9Z" fill="#141822"/>
   </g>
   <circle cx="142" cy="550" r="15" stroke="#151723" stroke-width="4" fill="#fbfbfa"/>
   <circle cx="142" cy="550" r="7" fill="#151723"/>

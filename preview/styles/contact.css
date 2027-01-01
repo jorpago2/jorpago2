@@ -5,7 +5,7 @@ body {
   grid-template-columns: minmax(0, 1fr);
 }
 body.frosted::after {
-  --photo: url("etse.svg");
+  --photo: var(--campus-photo, var(--spectrum));
   background-size: auto, 165% auto;
   height: 100svh;
   opacity: .38;
@@ -74,6 +74,7 @@ button:not(.copied) .check, .copied .sheets { display: none }
   align-self: center;
   justify-self: center;
   width: min(100%, 33rem, max(20rem, 46svh));
+  aspect-ratio: 920 / 696;
   margin-block: .35rem .7rem;
 }
 .campus img { display: block; width: 100%; height: auto }
@@ -110,12 +111,22 @@ h2 button[aria-pressed="true"] { background-image: var(--spectrum); background-s
   pointer-events: none;
   opacity: 0;
 }
-main:has(#office-title [aria-pressed="true"]) .campus-route { opacity: 1 }
+main:has(#office-title [aria-pressed="true"]) .campus-route,
+.located .campus-route { opacity: 1 }
+.located .directions { opacity: 0 }
 .walk { filter: drop-shadow(0 1px 3px #162b69a6) }
 .office-light { filter: drop-shadow(0 0 8px #ffcb7459) }
-.office-point { filter: drop-shadow(0 0 5px #ffcd70) }
+.office-windows { filter: drop-shadow(0 0 4px #ff9a20) drop-shadow(0 0 9px #ffd879) }
 @media (prefers-reduced-motion: no-preference) {
+  .campus.arriving { animation: settle-campus .9s var(--ease) backwards }
+  @keyframes settle-campus {
+    from { transform: perspective(65rem) translateY(-2%) rotateX(7deg) scale(.96); opacity: .35 }
+    to { transform: perspective(65rem) translateY(0) rotateX(0) scale(1); opacity: 1 }
+  }
   .campus-route { transition: opacity .25s ease }
+  main:has(#office-title [aria-pressed="true"]) .directions {
+    animation: fade-route .9s 3.6s ease forwards;
+  }
   main:has(#office-title [aria-pressed="true"]) .walk {
     stroke-dasharray: 1;
     animation: from-tvv 1.8s ease-in-out;
@@ -123,9 +134,10 @@ main:has(#office-title [aria-pressed="true"]) .campus-route { opacity: 1 }
   main:has(#office-title [aria-pressed="true"]) .office-light {
     animation: light-office .65s .95s var(--ease) backwards;
   }
-  main:has(#office-title [aria-pressed="true"]) .office-point {
+  main:has(#office-title [aria-pressed="true"]) .office-windows {
     animation: light-office .4s 1.63s var(--ease) backwards;
   }
+  @keyframes fade-route { to { opacity: 0 } }
   @keyframes from-tvv { from { stroke-dashoffset: 1 } to { stroke-dashoffset: 0 } }
   @keyframes light-office { from { opacity: 0 } to { opacity: 1 } }
 }

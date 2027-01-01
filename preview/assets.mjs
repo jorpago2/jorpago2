@@ -11,14 +11,15 @@ async function writeBase(destination) {
 }
 
 // A standalone SVG used as an <img> or CSS background cannot fetch its own
-// external images. Embed the model once, keeping the labels and route editable.
+// external images. Each lighting variant shares one set of labels and rails.
+const campusViews = ["etse", "etse-morning", "etse-evening"];
 async function writeCampus(destination) {
-  const [map, model] = await Promise.all([
-    readFile("preview/artwork/etse.svg", "utf8"),
-    readFile("preview/artwork/etse.webp"),
-  ]);
-  const svg = map.replace('href="etse.webp"', `href="data:image/webp;base64,${model.toString("base64")}"`);
-  await writeFile(path.join(destination, "etse.svg"), svg);
+  const map = await readFile("preview/artwork/etse.svg", "utf8");
+  await Promise.all(campusViews.map(async (name) => {
+    const model = await readFile(`preview/artwork/${name}.webp`);
+    const svg = map.replace('href="etse.webp"', `href="data:image/webp;base64,${model.toString("base64")}"`);
+    await writeFile(path.join(destination, name + ".svg"), svg);
+  }));
 }
 
 export async function writeAssets(destination, files) {
@@ -27,7 +28,7 @@ export async function writeAssets(destination, files) {
   if (files) {
     // The local UV rehearsal includes only the assets referenced by Firma.
     for (const file of files) {
-      if (file === "firma-base.css" || file === "etse.svg") continue;
+      if (file === "firma-base.css" || campusViews.some((name) => file === name + ".svg")) continue;
       const folder = file.endsWith(".css") ? "styles" : file.endsWith(".js") ? "scripts" : "static";
       await cp(path.join("preview", folder, file), path.join(destination, file));
     }
