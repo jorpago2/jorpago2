@@ -25,30 +25,30 @@
       "doi": "10.1038/s44310-024-00038-1",
       "es": {
         "title": "Memorias fotónicas",
-        "text": "Escribimos y borramos un bit con pulsos de luz. Tras diez millones de ciclos, la memoria de silicio y dióxido de vanadio seguía funcionando sin signos de degradación."
+        "text": "Escribimos y borramos un bit con pulsos de luz. Tras más de diez millones de ciclos de escritura y borrado, la memoria de silicio y dióxido de vanadio seguía funcionando sin signos de degradación."
       },
       "ca": {
         "title": "Memòries fotòniques",
-        "text": "Vam escriure i esborrar un bit amb polsos de llum. Després de deu milions de cicles, la memòria de silici i diòxid de vanadi continuava funcionant sense signes de degradació."
+        "text": "Vam escriure i esborrar un bit amb polsos de llum. Després de més de deu milions de cicles d’escriptura i esborrament, la memòria de silici i diòxid de vanadi continuava funcionant sense signes de degradació."
       },
       "en": {
         "title": "Photonic memories",
-        "text": "We used pulses of light to write and erase a bit. After ten million cycles, the silicon and vanadium dioxide memory still showed no signs of degradation."
+        "text": "We used pulses of light to write and erase a bit. After more than ten million write–erase cycles, the silicon and vanadium dioxide memory still showed no signs of degradation."
       }
     },
     {
       "doi": "10.1088/2515-7647/ae6004",
       "es": {
         "title": "Redes neuronales ópticas",
-        "text": "En un tramo de guía de 2 µm recubierto de dióxido de vanadio, implementamos la función de activación de una neurona artificial sin convertir la luz en una señal eléctrica."
+        "text": "Recubrimos con dióxido de vanadio un tramo de guía de 2 µm de longitud. Así implementamos la función de activación de una neurona artificial sin convertir la luz en una señal eléctrica."
       },
       "ca": {
         "title": "Xarxes neuronals òptiques",
-        "text": "En un tram de guia de 2 µm recobert de diòxid de vanadi, vam implementar la funció d’activació d’una neurona artificial sense convertir la llum en un senyal elèctric."
+        "text": "Vam recobrir amb diòxid de vanadi un tram de guia de 2 µm de longitud. Així vam implementar la funció d’activació d’una neurona artificial sense convertir la llum en un senyal elèctric."
       },
       "en": {
         "title": "Optical neural networks",
-        "text": "We coated a 2 µm section of a waveguide with vanadium dioxide to implement an artificial neuron’s activation function without converting light into an electrical signal."
+        "text": "We coated a 2 µm-long section of a waveguide with vanadium dioxide to implement an artificial neuron’s activation function without converting light into an electrical signal."
       }
     },
     {

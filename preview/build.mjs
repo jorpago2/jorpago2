@@ -29,7 +29,7 @@ export async function buildSitePreview(bundles, shared, { outputRoot, rehearsal 
     rehearsal ? null : readDirectory("preview/legacy", ".html"),
   ]);
   const locales = bundles.map(({ locale }) => locale);
-  const papers = bibliography(shared.publications);
+  const papers = bibliography(shared.publications, data["publication-records"]);
   const { articles } = shared.weeklyResearch;
   const sizeFigures = figureLayout(articles, data["blog-figure-sizes"]);
   const uv = rehearsal ? await import("./uv.mjs") : null;

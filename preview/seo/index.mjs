@@ -7,6 +7,8 @@ import { academicWorks } from "./scholarship.mjs";
 
 // The new sections were written on this date. Rebuilding does not change it.
 const sectionDate = "2026-12-31";
+const editorialReview = "2027-01-01";
+const revised = new Set(["cv", "essay", "research", "teaching", "software", "resources", "contact"]);
 
 function identity(strings) {
   const person = personSchemaData(strings);
@@ -66,7 +68,8 @@ export function localeSeo({ bundle, data, shared, papers, views, rehearsal }) {
     const text = archive ? blog.description : descriptions[sourceId(view)] ?? page?.description;
     if (!text) throw new Error(`Missing description for ${code}.${sourceId(view)}`);
     const description = issue?.description ?? summary(text, code);
-    const modified = issue?.modified ?? (archive ? blog.dateModified : latestDay(sectionDate, page?.modified));
+    const revision = revised.has(name) ? editorialReview : sectionDate;
+    const modified = issue?.modified ?? (archive ? blog.dateModified : latestDay(revision, page?.modified));
     const document = {
       "@type": types[name] ?? "WebPage", "@id": url, url, name: view.title,
       description, inLanguage: code, dateModified: modified, isPartOf: { "@id": website["@id"] },

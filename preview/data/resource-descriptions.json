@@ -1,0 +1,87 @@
+{
+  "https://www.youtube.com/@BranchEducation": {
+    "es": "Animaciones en 3D sobre cómo se fabrica un chip y cómo se combinan los transistores de un procesador.",
+    "ca": "Animacions en 3D sobre com es fabrica un xip i com es combinen els transistors d’un processador.",
+    "en": "3D animations showing how chips are made and how transistors work together in a processor."
+  },
+  "https://www.aimphotonics.com/simulation-library": {
+    "es": "Cambia la geometría de una guía de onda y observa cómo varían los modos que admite. También puedes simular acopladores y resonadores de anillo.",
+    "ca": "Canvia la geometria d’una guia d’ona i observa com varien els modes que admet. També pots simular acobladors i ressonadors d’anell.",
+    "en": "Change the geometry of a waveguide to see which modes it supports. You can also simulate couplers and ring resonators."
+  },
+  "https://epoch.ai/": {
+    "es": "Compara los recursos de cálculo empleados para entrenar distintos modelos de inteligencia artificial.",
+    "ca": "Compara els recursos de càlcul emprats per a entrenar diferents models d’intel·ligència artificial.",
+    "en": "Compare the computing resources used to train different AI models."
+  },
+  "https://2d.stanford.edu/2D_Trends": {
+    "es": "Representa la corriente en conducción frente a la longitud del canal en transistores de distintos materiales bidimensionales.",
+    "ca": "Representa el corrent en conducció en funció de la longitud del canal en transistors de diferents materials bidimensionals.",
+    "en": "Plot on-state current against channel length for transistors made from different two-dimensional materials."
+  },
+  "https://www.flexcompute.com/tidy3d/": {
+    "es": "Simula la propagación de ondas electromagnéticas por el método de diferencias finitas en el dominio del tiempo (FDTD), desde el navegador o con Python.",
+    "ca": "Simula la propagació d’ones electromagnètiques amb el mètode de diferències finites en el domini del temps (FDTD), des del navegador o amb Python.",
+    "en": "Simulate electromagnetic wave propagation in a browser or with Python using the finite-difference time-domain (FDTD) method."
+  },
+  "https://refractiveindex.info/": {
+    "es": "Consulta cómo varían el índice de refracción y el coeficiente de extinción con la longitud de onda.",
+    "ca": "Consulta com varien l’índex de refracció i el coeficient d’extinció amb la longitud d’ona.",
+    "en": "Look up how a material’s refractive index and extinction coefficient vary with wavelength."
+  },
+  "https://www.prefabphotonics.com/": {
+    "es": "Compara el trazado de un circuito fotónico con la geometría que se prevé obtener tras la fabricación.",
+    "ca": "Compara el traçat d’un circuit fotònic amb la geometria que es preveu obtindre després de la fabricació.",
+    "en": "Compare a photonic circuit layout with its predicted geometry after fabrication."
+  },
+  "https://poplab.stanford.edu/links.html": {
+    "es": "Manuales de dispositivos semiconductores y tablas de propiedades físicas del silicio, el nitruro de galio y otros materiales.",
+    "ca": "Manuals de dispositius semiconductors i taules de propietats físiques del silici, el nitrur de gal·li i altres materials.",
+    "en": "Semiconductor device textbooks and tables of physical properties for silicon, gallium nitride and other materials."
+  },
+  "https://github.com/joamatab/awesome_photonics": {
+    "es": "Programas de código abierto para simular la propagación de la luz, optimizar componentes y diseñar circuitos fotónicos.",
+    "ca": "Programes de codi obert per a simular la propagació de la llum, optimitzar components i dissenyar circuits fotònics.",
+    "en": "Open-source software for simulating light propagation, optimising components and designing photonic circuits."
+  },
+  "https://github.com/kitspace/awesome-electronics": {
+    "es": "Simuladores de circuitos, programas de diseño electrónico y servicios de fabricación de placas de circuito impreso.",
+    "ca": "Simuladors de circuits, programes de disseny electrònic i serveis de fabricació de plaques de circuit imprés.",
+    "en": "Circuit simulators, electronic design software and printed circuit board manufacturing services."
+  },
+  "https://empossible.net/": {
+    "es": "Clases de electromagnetismo computacional para aprender a programar simulaciones en MATLAB con métodos como el FDTD.",
+    "ca": "Classes d’electromagnetisme computacional per a aprendre a programar simulacions en MATLAB amb mètodes com l’FDTD.",
+    "en": "Computational electromagnetics lectures on writing simulations in MATLAB using methods such as FDTD."
+  },
+  "https://nanofab-net.org/": {
+    "es": "Notas de sala blanca sobre procesos concretos, como la separación de una oblea en chips fotónicos.",
+    "ca": "Notes de sala blanca sobre processos concrets, com ara la separació d’una oblia en xips fotònics.",
+    "en": "Cleanroom notes on individual fabrication steps, such as dicing a wafer into photonic chips."
+  },
+  "https://www.fabublox.com/": {
+    "es": "Organiza las etapas de fabricación de un dispositivo y compara distintas versiones del proceso.",
+    "ca": "Organitza les etapes de fabricació d’un dispositiu i compara diferents versions del procés.",
+    "en": "Plan the fabrication steps for a device and compare versions of the process."
+  },
+  "https://www.gwoptics.org/ComponentLibrary/": {
+    "es": "Símbolos de componentes ópticos y electrónicos en formato vectorial para dibujar montajes en Inkscape o Illustrator.",
+    "ca": "Símbols de components òptics i electrònics en format vectorial per a dibuixar muntatges amb Inkscape o Illustrator.",
+    "en": "Vector drawings of optical and electronic components for illustrating experimental setups in Inkscape or Illustrator."
+  },
+  "https://www.blender.org/": {
+    "es": "Los edificios de la ETSE y el tranvía del plano de contacto se modelaron en 3D con Blender.",
+    "ca": "Els edificis de l’ETSE i el tramvia del plànol de contacte es van modelar en 3D amb Blender.",
+    "en": "The engineering school buildings and tram on the contact page were modelled in 3D with Blender."
+  },
+  "https://ryomizuta.com/resources/": {
+    "es": "Modelos 3D para descargar y tutoriales de Blender en los que Ryo Mizuta explica cómo prepara sus ilustraciones científicas.",
+    "ca": "Models 3D per a descarregar i tutorials de Blender en què Ryo Mizuta explica com prepara les seues il·lustracions científiques.",
+    "en": "Downloadable 3D models and Blender tutorials in which Ryo Mizuta explains how he creates scientific illustrations."
+  },
+  "https://zbib.org/": {
+    "es": "Pega el DOI de un artículo o el ISBN de un libro para generar la referencia en el estilo bibliográfico que elijas.",
+    "ca": "Introdueix el DOI d’un article o l’ISBN d’un llibre per a generar la referència en l’estil bibliogràfic que tries.",
+    "en": "Enter a paper’s DOI or a book’s ISBN to generate a reference in the citation style of your choice."
+  }
+}

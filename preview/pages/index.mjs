@@ -28,9 +28,9 @@ export function commonFields({ locale: { code }, strings }, data) {
 // Each section declares its own inputs. The weekly pages are built separately.
 export async function sectionPages(bundle, shared, data, bibliography, common) {
   const { localeRoot, locale: { code } } = bundle;
-  const { teaching, resources, publications } = shared;
+  const { teaching, resources } = shared;
   const [cv, contact, advice] = await Promise.all([
-    cvFields(localeRoot, teaching, publications, code),
+    cvFields(localeRoot, teaching, bibliography.citations, code),
     contactFields(localeRoot),
     adviceFields(localeRoot, data.investigar, code, bibliography),
   ]);
@@ -39,7 +39,7 @@ export async function sectionPages(bundle, shared, data, bibliography, common) {
   const records = teachingRecords(teaching, code);
   const biography = data.biography[code];
   const essay = { ...data.libro, ...data.libro[code] };
-  const catalogue = resourceFields(resources, code, data.recursos[code]);
+  const catalogue = resourceFields(resources, code, data.recursos, data["resource-descriptions"]);
   const { adviceIntro, applications, extraTools, libraryIntro } = catalogue;
   const page = (name, title, fields = {}) => ({ name, title, fields, path: paths[name] });
   return [
@@ -60,6 +60,6 @@ export async function sectionPages(bundle, shared, data, bibliography, common) {
     }),
     page("investigar", common.investigar, advice),
     page("resources", common.resources, catalogue),
-    page("essay", essay.title, { ...essay, linkedinUrl: safeExternalUrl(profiles.linkedin, "LinkedIn") }),
+    page("essay", essay.title, essay),
   ];
 }

@@ -18,7 +18,8 @@
     "awards": "Premios",
     "upv": "Premio Extraordinario de Tesis Doctoral de la Universitat Politècnica de València",
     "vigo": "Premio atlanTTic a la mejor tesis doctoral en tecnologías de telecomunicación",
-    "coit": "Premio Nacional COIT-AEIT al mejor expediente académico",
+    "huawei": "Premio HUAWEI a la Mejor Trayectoria Académica en Ingeniería de Telecomunicación",
+    "coit": "Premio COIT-AEIT al Mejor Trabajo Fin de Máster en Fundamentos y Tecnologías Básicas de la Información y las Comunicaciones, y sus Aplicaciones",
     "bookLabel": "Libro"
   },
   "ca": {
@@ -40,7 +41,8 @@
     "awards": "Premis",
     "upv": "Premi Extraordinari de Tesi Doctoral de la Universitat Politècnica de València",
     "vigo": "Premi atlanTTic a la millor tesi doctoral en tecnologies de telecomunicació",
-    "coit": "Premi Nacional COIT-AEIT al millor expedient acadèmic",
+    "huawei": "Premi HUAWEI a la millor trajectòria acadèmica en Enginyeria de Telecomunicació",
+    "coit": "Premi COIT-AEIT al millor treball de fi de màster en fonaments i tecnologies bàsiques de la informació i les comunicacions i les seues aplicacions",
     "bookLabel": "Llibre"
   },
   "en": {
@@ -62,7 +64,8 @@
     "awards": "Awards",
     "upv": "Extraordinary Doctoral Thesis Award, Universitat Politècnica de València",
     "vigo": "atlanTTic Award for Best Doctoral Thesis in Telecommunication Technologies",
-    "coit": "COIT-AEIT National Award for Best Academic Record",
+    "huawei": "HUAWEI Award for Best Academic Record in Telecommunication Engineering",
+    "coit": "COIT-AEIT Award for Best Master’s Thesis on the Foundations of Information and Communications, Core Technologies and Their Applications",
     "bookLabel": "Book"
   }
 }

@@ -22,23 +22,29 @@ export function softwareFields(software, code) {
   };
 }
 
-export function resourceFields({ tools, groups }, code, labels) {
+export function resourceFields({ tools, groups }, code, copy, descriptions) {
+  const labels = copy[code];
+  // Keep the source HTML (including any secondary links) unless Firma has its own plain text.
+  const description = (item) => descriptions[item.url]
+    ? escapeHtml(localized(descriptions[item.url], code, item.url))
+    : localized(item.descriptionHtml, code, "description");
   const links = [];
   const collections = groups.map(({ id, title, items }) => {
     const name = escapeHtml(localized(title, code, id));
     links.push(`<a href="#${id}">${name}</a>`);
     const entries = items.map((item) => `<li>
         <a href="${safeExternalUrl(item.url, "resource")}">${localized(item.labelHtml, code, "label")}</a>
-        <p>${localized(item.descriptionHtml, code, "description")}</p>
+        <p>${description(item)}</p>
       </li>`);
     return `<section class="collection" id="${id}" aria-labelledby="resources-${id}">
       <h2 id="resources-${id}">${name}</h2>
       <ul>${entries.join("\n")}</ul>
     </section>`;
   });
-  const applications = tools.filter(({ url }) => url !== "https://jorpago2.github.io/").map(({ url, title }) =>
-    `<li><a href="${safeExternalUrl(url, "application")}">${escapeHtml(title[code])}</a></li>`,
-  );
+  const applications = tools.filter(({ url }) => url !== "https://jorpago2.github.io/").map(({ url, title }) => {
+    const name = localized(copy.applicationLabels[url] ?? title, code, "application");
+    return `<li><a href="${safeExternalUrl(url, "application")}">${escapeHtml(name)}</a></li>`;
+  });
   return {
     ...labels,
     findResource: labels.findResource.replace("{count}", groups.reduce((total, { items }) => total + items.length, 0)),

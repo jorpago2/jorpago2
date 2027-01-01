@@ -28,11 +28,26 @@ export function readCitation(entry, year) {
   return { authors, title, journal: inner(journal), details, doi, url: safeExternalUrl(url, "DOI"), year };
 }
 
-export function bibliography(publications) {
+// Complete online-first references only where the shared citation lacks final issue data.
+function completeDetails(details, record) {
+  if (record?.volume && record.issue && !details.includes("vol. ")) {
+    details = `, vol. ${record.volume}, no. ${record.issue}${details}`;
+  }
+  if (record?.lastPage) {
+    details = details.replace(/, p\. (\d+),/, `, pp. $1–${record.lastPage},`);
+  }
+  return details;
+}
+
+export function bibliography(publications, records = {}) {
   const papers = new Map();
+  const citations = [];
   const years = publications.map(({ year, entries }) => {
+    const cvEntries = [];
     const items = entries.map((entry) => {
-      const { doi, authors, title, journal, details, url } = readCitation(entry, year);
+      const { doi, authors, title, journal, details: original, url } = readCitation(entry, year);
+      const details = completeDetails(original, records[doi]);
+      cvEntries.push(entry.replace("</em>" + original, "</em>" + details));
       if (papers.has(doi)) throw new Error(`Duplicate publication: ${doi}`);
       papers.set(doi, { doi, url, title, journal, year, authors });
       return `<li lang="en">
@@ -41,6 +56,7 @@ export function bibliography(publications) {
         <p><cite>${journal}</cite>${details}.</p>
       </li>`;
     });
+    citations.push({ year, entries: cvEntries });
     return `<section class="year">
       <h3>${year}</h3>
       <ul>${items.join("\n")}</ul>
@@ -50,7 +66,7 @@ export function bibliography(publications) {
     if (!papers.has(doi)) throw new Error(`Selected paper not found in the bibliography: ${doi}`);
     return papers.get(doi);
   };
-  return { paper, years, records: [...papers.values()] };
+  return { paper, years, citations, records: [...papers.values()] };
 }
 
 export function paperReference({ url, journal, year }) {

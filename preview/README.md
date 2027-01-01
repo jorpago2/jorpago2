@@ -35,7 +35,9 @@ El punto de entrada sigue siendo [scripts/build.mjs](../scripts/build.mjs). Solo
 
 - `data/investigar.json` contiene el ejemplo, las respuestas abreviadas sobre el doctorado y las cinco preguntas sobre la carrera investigadora. Los enunciados de las preguntas frecuentes y los enlaces proceden de las guías en `content/pages`.
 - `data/libro.json` contiene la ficha del ensayo y la cita de su presentación pública en LinkedIn. El manual de circuitos continúa en `content/data/teaching.json`.
-- `data/recursos.json` contiene los textos de la interfaz. Las aplicaciones y las referencias se leen de `content/data/resources.json`.
+- `data/recursos.json` contiene los textos de la interfaz y los rótulos propios de las aplicaciones. Las aplicaciones y las referencias se leen de `content/data/resources.json`. [resource-descriptions.json](data/resource-descriptions.json) recoge las descripciones revisadas para Firma por URL e idioma. Las demás conservan los textos y enlaces de la web de la UV.
+- En el CV, las dos distinciones de la edición 2020 del COIT y la AEIT figuran en 2021, año del [fallo del jurado](https://www.coit.es/sites/default/files/acta-premios_coit-aeit-xli_convocatoria_edic_2020_.pdf#page=1).
+- En Investigación y en el CV, [publication-records.json](data/publication-records.json) completa por DOI el volumen y el número de [Advanced Optical Materials](https://doi.org/10.1002/adom.71583) y la última página de [Optics Express](https://opg.optica.org/OE/issue.cfm?issue=16&volume=34). La comprobación de los ciclos de escritura y borrado corresponde a la [figura 2 y su discusión](https://www.nature.com/articles/s44310-024-00038-1#Fig2).
 
 ## Blog semanal
 

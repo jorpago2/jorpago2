@@ -33,8 +33,14 @@ export function currentProgrammes(teaching, guide, code) {
 // The CV and teaching page share the same historical courses, book and theses.
 export function teachingRecords(teaching, code) {
   const { book, thesisGroups } = teaching;
-  const theses = Object.fromEntries(thesisGroups.map(({ id, entries }) =>
-    [id, renderTheses(entries, code)]));
+  // The headings identify Jorge as co-supervisor. Each line identifies the student and degree.
+  const theses = Object.fromEntries(thesisGroups.map(({ id, entries }) => {
+    const students = entries.map((entry) => ({
+      ...entry,
+      metadata: localized(entry.metadata, code, "thesis metadata").replace(/, (?:Codirector|Co-supervisor)$/, ""),
+    }));
+    return [id, renderTheses(students, code)];
+  }));
   return {
     pastUV: renderCourses(teaching.uvCourses2025_26, code),
     pastUPV: renderCourses(teaching.previousCourses, code),

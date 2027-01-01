@@ -30,7 +30,7 @@ p { font-size: clamp(1.04rem, 1.31vw, 1.28rem); text-wrap: pretty }
   text-wrap: balance;
 }
 p + p:not(.subtitle) { margin-top: 1em }
-.back, .shop, figcaption a {
+.back, .shop {
   display: inline-flex;
   align-items: center;
   min-height: 2.75rem;

@@ -1,8 +1,8 @@
 {
   "es": {
-    "copy": "Copiar correo",
-    "copied": "Correo copiado",
-    "copyError": "No se ha podido copiar. Selecciona la dirección para copiarla.",
+    "copy": "Copiar dirección de correo",
+    "copied": "Dirección copiada",
+    "copyError": "No se ha podido copiar la dirección.",
     "save": "Guardar contacto",
     "hours": "Horario de tutorías",
     "floor": "Edificio 2, planta 2",
@@ -13,9 +13,9 @@
     "drawing": "Vista aérea ilustrada de la ETSE. La entrada está en la avenida de la Universitat, junto a la parada de tranvía À Punt."
   },
   "ca": {
-    "copy": "Copia el correu",
-    "copied": "Correu copiat",
-    "copyError": "No s’ha pogut copiar. Selecciona l’adreça per a copiar-la.",
+    "copy": "Copia l’adreça de correu",
+    "copied": "Adreça copiada",
+    "copyError": "No s’ha pogut copiar l’adreça.",
     "save": "Guarda el contacte",
     "hours": "Horari de tutories",
     "floor": "Edifici 2, planta 2",
@@ -27,8 +27,8 @@
   },
   "en": {
     "copy": "Copy email address",
-    "copied": "Email copied",
-    "copyError": "Could not copy. Select the address to copy it manually.",
+    "copied": "Email address copied",
+    "copyError": "Could not copy the email address.",
     "save": "Save contact",
     "hours": "Office hours",
     "floor": "Building 2, floor 2",

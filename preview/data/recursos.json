@@ -1,4 +1,11 @@
 {
+  "applicationLabels": {
+    "https://jorpago2.github.io/uv-administracion/": {
+      "es": "Guía personal de trámites de la UV",
+      "ca": "Guia personal de tràmits de la UV",
+      "en": "Personal guide to administrative procedures at the UV"
+    }
+  },
   "es": {
     "adviceIntro": "Del primer proyecto a la tesis y la carrera investigadora",
     "extraTools": "Otras aplicaciones",
@@ -12,9 +19,9 @@
     "adviceIntro": "Del primer projecte a la tesi i la carrera investigadora",
     "extraTools": "Altres aplicacions",
     "libraryIntro": "Fonts de dades, manuals i eines per al laboratori i la docència.",
-    "findResource": "Buscar entre {count} referències",
+    "findResource": "Cerca entre {count} referències",
     "showResults": "Resultats",
-    "clearSearch": "Esborrar la cerca",
+    "clearSearch": "Esborra la cerca",
     "noMatches": "No hi ha coincidències. Prova amb un altre terme."
   },
   "en": {

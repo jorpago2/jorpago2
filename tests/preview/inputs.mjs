@@ -45,6 +45,15 @@ test("citations identify papers by DOI link regardless of label, attributes or s
   assert.throws(() => bibliography(publications).paper("unknown"), /Selected paper not found/);
 });
 
+test("final issue details in Firma do not overwrite or duplicate published data", async () => {
+  const publications = await json("content/data/publications.json");
+  const records = await json("preview/data/publication-records.json");
+  const before = structuredClone(publications);
+  const { citations } = bibliography(publications, records);
+  assert.deepEqual(publications, before);
+  assert.deepEqual(bibliography(citations, records).citations, citations);
+});
+
 test("extra editorial attributes preserve the issue heading, anchors, sources and search metadata", async () => {
   const post = localizedPages.get("ca").find((item) => item.weekStart);
   const original = await readFile(path.join("content/pages/ca", post.id + ".html"), "utf8");

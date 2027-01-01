@@ -206,12 +206,19 @@ test("Firma links both academic sections to the three student guides with their 
 test("Firma retains every tool and resource in the right language, including secondary links", async () => {
   if (!IS_PREVIEW) return;
   const { groups, tools } = JSON.parse(await readFile("content/data/resources.json", "utf8"));
+  const { applicationLabels } = JSON.parse(await readFile("preview/data/recursos.json", "utf8"));
+  const descriptions = JSON.parse(await readFile("preview/data/resource-descriptions.json", "utf8"));
+  const urls = new Set(groups.flatMap((group) => group.items.map((item) => item.url)));
+  for (const url of Object.keys(descriptions)) assert.ok(urls.has(url), url);
   for (const [locale, folder] of firmaLocales) {
     const software = await readAcademicPreview("software", locale, folder);
     const library = await readAcademicPreview("recursos", locale, folder);
     assert.ok(software.includes(`href="/jorpago2/maqueta/firma/recursos/${folder}"`));
     assert.ok(library.includes(`href="/jorpago2/maqueta/firma/software/${folder}"`));
     for (const tool of tools) assert.ok(software.includes(`href="${tool.url}"`));
+    for (const [url, title] of Object.entries(applicationLabels)) {
+      assert.ok(software.includes(`href="${url}">${title[locale]}</a>`));
+    }
     assert.equal(library.match(/class="collection"/g)?.length, groups.length);
     assert.match(library, /<search hidden>/);
     assert.match(library, /<input type="search" aria-label="[^"]+"/);
@@ -220,7 +227,9 @@ test("Firma retains every tool and resource in the right language, including sec
       for (const item of group.items) {
         assert.ok(library.includes(`href="${item.url.replaceAll("&", "&amp;")}"`), item.url);
         assert.ok(library.includes(item.labelHtml[locale]));
-        assert.ok(library.includes(item.descriptionHtml[locale]));
+        const text = descriptions[item.url]?.[locale] ?? item.descriptionHtml[locale];
+        assert.ok(library.includes(text), item.url);
+        for (const [link] of item.descriptionHtml[locale].matchAll(/href="[^"]+"/g)) assert.ok(library.includes(link));
       }
     }
   }
@@ -236,6 +245,8 @@ test("Firma distinguishes the personal essay from the textbook and restores prof
     const textbook = await readAcademicPreview("docencia", locale, folder);
     assert.ok(bio.includes(`href="/jorpago2/maqueta/firma/trayectoria/libro/${folder}"`));
     assert.ok(essay.includes(book.title) && essay.includes(book.isbn) && essay.includes(book[locale].quoteSource));
+    assert.ok(essay.includes(`<figcaption>${book[locale].quoteSource}</figcaption>`));
+    assert.ok(essay.includes(book.quote));
     assert.match(essay, /href="https:\/\/www\.amazon\.es\/dp\/B0HPH112KS"/);
     assert.doesNotMatch(textbook, /B0HPH112KS/);
     const profiles = contact.match(/<nav class="profiles"[^>]*>([\s\S]*?)<\/nav>/)[1];
@@ -355,16 +366,33 @@ test("Firma links the biography to its sources and a printable CV in the same la
     for (const html of [page, cv]) assert.ok(html.includes('href="https://doi.org/10.4995/thesis/10251/190883"'));
     assert.ok(cv.includes(`href="/jorpago2/maqueta/firma/trayectoria/${folder}"`));
     assert.ok(cv.includes(biography[locale].print));
+    const awards = cv.split('<section id="awards">')[1].split("</section>")[0];
+    assert.equal(awards.match(/<span>2021<\/span>/g)?.length, 2);
+    for (const award of ["huawei", "coit"]) {
+      assert.ok(awards.includes(`>${biography[locale][award]}</a>`));
+    }
     const about = await readFile(`content/pages/${locale}/about-me.html`, "utf8");
     const records = [...about.matchAll(/<li><span class="trajectory-date">.*?<\/li>/g)];
     assert.ok(records.length > 0);
     for (const [record] of records) assert.ok(cv.includes(record));
     for (const { title } of teaching.currentCourses) assert.ok(cv.includes(title[locale]));
+    const teachingPage = await readAcademicPreview("docencia", locale, folder);
     for (const { entries } of teaching.thesisGroups) {
-      for (const { url } of entries) assert.ok(cv.includes(`href="${url}"`));
+      for (const { url, metadata } of entries) {
+        const student = metadata[locale].split(", ").slice(0, -1).join(", ");
+        for (const view of [cv, teachingPage]) {
+          assert.ok(view.includes(`href="${url}"`));
+          assert.ok(view.includes(`<p>${student}</p>`));
+        }
+      }
     }
     for (const { entries } of journals) {
-      for (const entry of entries) assert.ok(cv.includes(entry));
+      for (const entry of entries) {
+        const published = entry
+          .replace("Materials</em>, Art. no. e71583", "Materials</em>, vol. 14, no. 32, Art. no. e71583")
+          .replace("p. 29741, 2026", "pp. 29741–29750, 2026");
+        assert.ok(cv.includes(published), published);
+      }
     }
   }
 });
@@ -384,6 +412,8 @@ test("Firma links each research topic to a paper and retains the complete journa
     const [opening, archive] = html.split('<section id="publications"');
     assert.deepEqual(dois(opening), topics.map(({ doi }) => doi));
     assert.deepEqual(dois(archive), expected);
+    assert.ok(archive.includes("Advanced Optical Materials</cite>, vol. 14, no. 32, Art. no. e71583"));
+    assert.ok(archive.includes("Optics Express</cite>, vol. 34, no. 16, pp. 29741–29750"));
     assert.deepEqual(dois(archive.split("<details>")[0]), bibliography[0].entries.flatMap(dois));
     assert.match(archive, /<strong>J\. Parra<\/strong>/);
     assert.match(archive, /<span>4 × 4<\/span>/);
