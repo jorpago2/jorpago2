@@ -275,7 +275,7 @@ ${content}
   <meta name="robots" content="${IS_PREVIEW ? "noindex, nofollow, noarchive" : "index, follow, max-image-preview:large"}">
   <link rel="canonical" href="${canonicalUrl(page.slug, locale)}">
 ${alternateLinks(page.id, localeBundles)}
-  <link rel="icon" href="${LOGO_PATH}">
+  ${page.firma ? `${page.firma.sharing}\n  ${appearance}` : `<link rel="icon" href="${LOGO_PATH}">
   ${appearance}
   <meta property="og:type" content="${page.weekStart ? "article" : "website"}">
   <meta property="og:site_name" content="${escapeHtml(strings.siteName)}">
@@ -291,7 +291,7 @@ ${alternateLinks(page.id, localeBundles)}
   <meta name="twitter:title" content="${escapeHtml(pageTitle)}">
   <meta name="twitter:description" content="${escapeHtml(description)}">
   <meta name="twitter:image" content="${escapeHtml(socialImage.url)}">
-  <meta name="twitter:image:alt" content="${escapeHtml(imageAlt)}">
+  <meta name="twitter:image:alt" content="${escapeHtml(imageAlt)}">`}
   ${seo?.head ?? structuredData(page, pageTitle, description, locale, strings)}
 </head>`;
   if (page.firma) return head + "\n" + page.firma.body;
@@ -564,11 +564,13 @@ async function main() {
       : `User-agent: *\nAllow: /\nSitemap: ${SITE_ORIGIN}${SITE_BASE_PATH}/sitemap.xml\n`,
     "utf8",
   );
-  await writeFile(
-    path.join(OUTPUT_ROOT, "404.html"),
-    notFoundPage(defaultBundle.locale, defaultBundle.strings, localeBundles),
-    "utf8",
-  );
+  if (!IS_PREVIEW && !FIRMA_UV) {
+    await writeFile(
+      path.join(OUTPUT_ROOT, "404.html"),
+      notFoundPage(defaultBundle.locale, defaultBundle.strings, localeBundles),
+      "utf8",
+    );
+  }
   const retiredBlogRedirects = localeBundles.map(({ locale, pagesById }) => {
     const pilot = pagesById.get("post-light-memory");
     const blog = pagesById.get("research-notes");

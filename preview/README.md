@@ -72,11 +72,17 @@ Cuando la ilustración está visible, el tranvía llega a À Punt una sola vez. 
 
 ## Iconos e imágenes al compartir
 
-Cada página de Firma en GitHub Pages incluye la dirección pública de su propia imagen `social.jpg` de 1200 × 630 píxeles. La compilación con `SITE_PREVIEW=true` usa Playwright y la plantilla `templates/share.html` para generarlas con las fuentes y los recursos locales. El icono vectorial `static/firma.svg` también se exporta en PNG a 32 y 180 píxeles.
+Cada página de Firma incluye la dirección pública de su propia imagen `social.jpg` de 1200 × 630 píxeles. GitHub Pages y el ensayo de la UV usan las mismas imágenes, con direcciones de cada servidor. [share.mjs](share.mjs) usa Playwright y [templates/share.html](templates/share.html) para generarlas con las fuentes y los recursos locales. El icono vectorial `static/firma.svg` también se exporta en PNG a 32 y 180 píxeles.
 
 Las imágenes de las ediciones del blog toman el título y la fecha de cada traducción. No hay que preparar archivos adicionales al publicar una semana. Las imágenes se generan en `publish/` y no se guardan en Git.
 
-Para compilar la maqueta en un equipo sin un navegador compatible, se puede instalar Chromium con `pnpm exec playwright install chromium`. La compilación habitual de la UV y el ensayo local de sus direcciones siguen funcionando sin navegador.
+La maqueta y el ensayo local de Firma usan un navegador para generar las imágenes. Si el equipo carece de uno compatible, se puede instalar Chromium con `pnpm exec playwright install chromium`. La compilación habitual de la UV sigue funcionando sin navegador.
+
+## Accesibilidad y carga
+
+La primera pulsación de Tab muestra el acceso directo al contenido en el idioma de la página. Intro lleva el foco a `main`. El documento de error usa rutas absolutas desde la raíz para funcionar también en direcciones anidadas. Las tres versiones se pueden revisar en `maqueta/firma/404.html`, `maqueta/firma/va/404.html` y `maqueta/firma/en/404.html`. La página de error queda fuera del sitemap.
+
+[photos.mjs](photos.mjs) genera copias WebP de 384 y 768 píxeles de ancho para las fotografías y cubiertas secundarias con `sizes` de Trayectoria y Docencia. Las traducciones comparten los archivos. El navegador elige el tamaño según el espacio de la imagen y la densidad de pantalla. Se conserva el original en `src` y como opción de mayor resolución en `srcset`.
 
 ## Comprobaciones locales
 

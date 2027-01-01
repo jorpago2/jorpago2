@@ -24,9 +24,9 @@ export async function prepareFirma(entries, root, basePath) {
   // Resolve all locales before rewriting hreflang, including custom weekly slugs.
   const destinations = new Map(entries.map(({ url, seo }) => [url, new URL(seo.url).pathname]));
 
-  const assets = new Set(["fields.js"]); // imported by software.js
+  const assets = new Set(["fields.js", "firma.svg", "not-found.css"]);
   const prefix = basePath + "/";
-  for (const { page, html, url, seo } of entries) {
+  for (const { page, html, url, seo, sharing } of entries) {
     const resolved = html.replace(/(href|src)="([^"#?]+)([^"]*)"/g, (original, attr, src, suffix) => {
       if (!src.startsWith(prefix + "maqueta/")) return original;
       let target = destinations.get(src);
@@ -47,7 +47,7 @@ export async function prepareFirma(entries, root, basePath) {
       styles.push(`<script defer src="${prefix}assets/firma/sections.js"></script>`);
     }
     page.modified = seo.modified;
-    page.firma = { assets: styles.join("\n  "), body: resolved.slice(body), seo };
+    page.firma = { assets: styles.join("\n  "), body: resolved.slice(body), seo, sharing };
   }
 
   const destination = path.join(root, "assets", "firma");

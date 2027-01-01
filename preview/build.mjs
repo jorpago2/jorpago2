@@ -6,7 +6,9 @@ import { blogPages } from "./blog/pages.mjs";
 import { figureLayout } from "./blog/presentation.mjs";
 import { buildBlogIndex } from "./blog/search.mjs";
 import { legacyPages } from "./legacy/pages.mjs";
-import { previewMetadata, shareCard } from "./metadata.mjs";
+import { previewMetadata, shareCard, sharing } from "./metadata.mjs";
+import { writeNotFound } from "./not-found.mjs";
+import { responsivePhotos } from "./photos.mjs";
 import { commonFields, sectionPages } from "./pages/index.mjs";
 import { bibliography } from "./pages/research.mjs";
 import { directory, previewUrl, sourceId } from "./routes.mjs";
@@ -20,7 +22,7 @@ async function writePage(folder, html) {
 }
 
 // Two targets share the same localized views. Only GitHub Pages includes
-// earlier designs, icons and social cards. Neither target writes into content/.
+// earlier designs. Neither target writes into content/.
 export async function buildSitePreview(bundles, shared, { outputRoot, rehearsal }) {
   const root = rehearsal ? path.join(outputRoot, "assets", "firma") : path.join(outputRoot, "maqueta");
   const [templates, data, legacy] = await Promise.all([
@@ -35,6 +37,7 @@ export async function buildSitePreview(bundles, shared, { outputRoot, rehearsal 
   const uv = rehearsal ? await import("./uv.mjs") : null;
   const reviews = [];
   const cards = [];
+  const photos = new Map();
   const draft = [];
 
   if (!rehearsal) await writeAssets(root);
@@ -57,15 +60,19 @@ export async function buildSitePreview(bundles, shared, { outputRoot, rehearsal 
     for (const page of views) {
       const url = previewUrl(page.path, code);
       const metadata = seo.metadata(page);
+      const folder = rehearsal
+        ? path.join(outputRoot, new URL(metadata.url).pathname.slice(SITE_BASE_PATH.length))
+        : path.join(root, directory(page.path, code));
+      const card = shareCard(page, bundle, common, metadata.url, folder);
+      const head = rehearsal ? {} : { title: metadata.title, metadata: "\n    " + previewMetadata(card, metadata) };
+      const rendered = renderPage(page, common, locales, templates, head);
+      const html = page.name === "teaching" || page.name === "biography" ? responsivePhotos(rendered, photos) : rendered;
+      cards.push({ ...card, html });
       if (rehearsal) {
-        const html = renderPage(page, common, locales, templates);
-        draft.push({ page: bundle.pagesById.get(sourceId(page)), url, html, seo: metadata });
+        draft.push({ page: bundle.pagesById.get(sourceId(page)), url, html, seo: metadata,
+          sharing: sharing(card, metadata, "assets/firma") });
       } else {
-        const folder = path.join(root, directory(page.path, code));
-        const card = shareCard(page, bundle, common, metadata.url, folder);
-        cards.push(card);
-        const head = { title: metadata.title, metadata: "\n    " + previewMetadata(card, metadata) };
-        await writePage(folder, renderPage(page, common, locales, templates, head));
+        await writePage(folder, html);
       }
     }
     if (legacy) {
@@ -77,10 +84,8 @@ export async function buildSitePreview(bundles, shared, { outputRoot, rehearsal 
   }
 
   await buildBlogIndex(reviews, root);
-  if (uv) {
-    await uv.prepareFirma(draft, outputRoot, SITE_BASE_PATH);
-  } else {
-    const { renderShareImages } = await import("./share.mjs");
-    await renderShareImages(root, cards);
-  }
+  if (uv) await uv.prepareFirma(draft, outputRoot, SITE_BASE_PATH);
+  await writeNotFound(bundles, outputRoot, rehearsal);
+  const { renderShareImages } = await import("./share.mjs");
+  await renderShareImages(root, cards, outputRoot, photos);
 }

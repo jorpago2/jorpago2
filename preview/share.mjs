@@ -1,18 +1,18 @@
-import { readFile } from "node:fs/promises";
+import { mkdir } from "node:fs/promises";
 import path from "node:path";
 import { openBrowser } from "./browser.mjs";
+import { writePhotos } from "./photos.mjs";
 import { attribute, elements, readMarkup, required } from "./markup.mjs";
 import { SITE_BASE_PATH } from "../scripts/site/urls.mjs";
 
 // Only local artwork is used. Even an edition whose figures live on a publisher's
 // website can be rendered offline, using the same fan of pages as the blog.
-async function artwork(cards) {
+function artwork(cards) {
   const pictures = {};
   const captions = {};
   let fan;
-  for (const { name, folder, code } of cards) {
+  for (const { name, html, code } of cards) {
     if (name === "edition" || (code !== "es" && name !== "firma")) continue;
-    const html = await readFile(path.join(folder, "index.html"), "utf8");
     const { root, inner, outer } = readMarkup(html);
     const photo = elements(root, "img").map((image) => attribute(image, "src"))
       .find((src) => src?.startsWith(SITE_BASE_PATH + "/assets/media/"));
@@ -68,8 +68,8 @@ async function drawCard({ name, code, title, blog, date, photo, caption }) {
   }
 }
 
-export async function renderShareImages(root, cards) {
-  const { pictures, captions, fan } = await artwork(cards);
+export async function renderShareImages(root, cards, outputRoot, photos) {
+  const { pictures, captions, fan } = artwork(cards);
   const browser = await openBrowser();
   try {
     const page = await browser.newPage({ reducedMotion: "reduce" });
@@ -81,7 +81,10 @@ export async function renderShareImages(root, cards) {
       if (!url.startsWith(base)) return route.abort();
       const file = url.slice(base.length).split("?")[0];
       if (file === "share.html") return route.fulfill({ path: "preview/templates/share.html" });
-      return route.fulfill({ path: path.join(path.dirname(root), file.endsWith("/") ? file + "index.html" : file) });
+      if (url === software.url) return route.fulfill({ contentType: "text/html", body: software.html });
+      // The card template and simulator share this virtual directory on both hosts.
+      const source = file.startsWith("maqueta/") ? path.join(root, file.slice("maqueta/".length)) : path.join(outputRoot, file);
+      return route.fulfill({ path: source });
     });
     await page.goto(base + "maqueta/firma.svg");
     for (const size of [32, 180]) {
@@ -91,9 +94,11 @@ export async function renderShareImages(root, cards) {
     await page.setViewportSize({ width: 1200, height: 630 });
     pictures.software = await softwareField(page, software.url);
     await page.goto(base + "share.html");
+    await writePhotos(page, photos, outputRoot);
     await page.locator("#fan").evaluate((node, svg) => { node.innerHTML = svg; }, fan);
     for (const card of cards) {
       const { name, code, folder } = card;
+      await mkdir(folder, { recursive: true });
       const photo = pictures[name];
       if (!photo && name !== "blog" && name !== "edition") throw new Error(`Missing artwork for ${name}`);
       await page.evaluate(drawCard, { ...card, photo, caption: name === "firma" ? captions[code] : "" });

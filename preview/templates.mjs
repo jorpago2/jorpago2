@@ -42,7 +42,7 @@ function pageHead(name, components) {
   if (name === "firma") {
     return {
       visualAssets: join([optics, sectionLinks]),
-      pageAssets: join([style("firma.css?v=13"), script("prisma.js?v=3")]),
+      pageAssets: join([style("firma.css?v=13"), script("prisma.js?v=4")]),
       bodyAttributes: "",
     };
   }
@@ -51,7 +51,7 @@ function pageHead(name, components) {
   }
   const common = style("academic.css?v=7");
   if (academic.has(name)) {
-    const visual = name === "software" ? [script("software.js", 'type="module"')] : [optics, script("prisma.js")];
+    const visual = name === "software" ? [script("software.js", 'type="module"')] : [optics, script("prisma.js?v=4")];
     return {
       visualAssets: join([...visual, sectionLinks]),
       pageAssets: join([common, style(name + ".css?v=11")]),
@@ -115,7 +115,7 @@ export function renderPage(page, common, locales, templates, head = {}) {
   const source = pages[name]?.replace(/<template data-locale="(\w+)">([\s\S]*?)<\/template>/g,
     (_, option, text) => option === lang ? text : "");
   return render(document, {
-    lang, metadata: head.metadata ?? "",
+    lang, skipLink: common.skipLink, metadata: head.metadata ?? "",
     themeColor: name === "cv" ? "" : '<meta name="theme-color" content="#fbfbfa">',
     preloads: name === "cv" ? "" : components.fonts.trim(),
     documentTitle: escapeHtml(head.title ?? page.title),

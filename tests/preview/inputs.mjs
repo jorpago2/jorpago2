@@ -112,6 +112,8 @@ test("every Firma page has a separate banner, a single main heading and a consis
     const links = elements(languages, "a");
     const current = links.filter((item) => attribute(item, "aria-current") === "page");
     assert.equal(links.length, localeConfig.locales.length, file);
+    assert.deepEqual(links.map((link) => attribute(link, "aria-label")).sort(),
+      ["EN (English)", "ES (Español)", "VAL (Valencià)"], file);
     assert.equal(current.length, 1, file);
     assert.equal(attribute(current[0], "lang"), attribute(elements(doc, "html")[0], "lang"), file);
   }

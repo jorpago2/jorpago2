@@ -10,7 +10,7 @@ const origin = "http://127.0.0.1:48237";
 const home = origin + "/jorpago2/maqueta/firma/";
 const latest = localizedPages.get("es").map((post) => post.weekStart).filter(Boolean).sort().at(-1);
 const edition = `blog/${latest}/`;
-const routes = ["", "investigacion/", "docencia/", "software/", "investigar/", "recursos/",
+const routes = ["", "404.html", "investigacion/", "docencia/", "software/", "investigar/", "recursos/",
   "trayectoria/", "trayectoria/cv/", "trayectoria/libro/", "contacto/", "blog/", edition];
 const sizes = [[390, 844], [768, 1024], [831, 600], [832, 600], [1024, 768], [1280, 800], [1440, 900]];
 
@@ -59,6 +59,21 @@ async function localPage(t, external = (route) => route.fulfill({ status: 204 })
   });
   return page;
 }
+
+test("keyboard users can skip the banner, then continue inside the main content", async (t) => {
+  const page = await localPage(t);
+  for (const route of ["", "404.html", "docencia/va/", "blog/en/", edition]) {
+    await page.goto(home + route);
+    await page.keyboard.press("Tab");
+    const skip = page.locator(".skip-link:focus");
+    assert.equal(await skip.count(), 1, route);
+    assert.equal(await skip.evaluate((el) => getComputedStyle(el).clipPath), "none");
+    await page.keyboard.press("Enter");
+    await page.locator("main:focus").waitFor({ timeout: 2500 });
+    await page.keyboard.press("Tab");
+    assert.ok(await page.evaluate(() => document.activeElement.closest("main") !== null), route);
+  }
+});
 
 test("all Firma layouts keep the banner clickable and the heading below it", async (t) => {
   const page = await localPage(t);

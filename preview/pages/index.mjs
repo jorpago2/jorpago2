@@ -13,6 +13,7 @@ export function commonFields({ locale: { code }, strings }, data) {
     ...data.profile[code],
     ...pageLinks(code),
     lang: code,
+    skipLink: strings.skipLink,
     primaryNavigation: strings.primaryNavigation,
     languageNavigation: strings.languageNavigation,
     professionalProfiles: strings.professionalProfiles,

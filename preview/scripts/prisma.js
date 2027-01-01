@@ -12,13 +12,21 @@ if (!motion.matches) glass.classList.add("enter");
 
 // Let a tap linger briefly, then clear the portrait even if the pointer stays over it.
 let timer;
+let frame;
 function rest() {
   clearTimeout(timer);
+  cancelAnimationFrame(frame);
   scene.classList.remove("lit");
 }
 
 function illuminate(event) {
   if (motion.matches || !event.isPrimary) return;
+  // Only measure the scene and update its glass once per painted frame.
+  cancelAnimationFrame(frame);
+  frame = requestAnimationFrame(() => pointAt(event));
+}
+
+function pointAt(event) {
   const box = scene.getBoundingClientRect();
   const x = (event.clientX - box.left) / box.width;
   const y = (event.clientY - box.top) / box.height;

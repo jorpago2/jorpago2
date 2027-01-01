@@ -11,7 +11,7 @@ const origin = "https://www.uv.es";
 const prefix = "/jorpago2/";
 const json = async (file) => JSON.parse(await readFile(file, "utf8"));
 
-test("the optional UV rehearsal preserves permalinks, translations, section targets and weekly social cards", async (t) => {
+test("the UV rehearsal preserves permalinks, translations and section targets with local Firma cards", async (t) => {
   const temp = await mkdtemp(path.join(tmpdir(), "test-firma-"));
   t.after(() => rm(temp, { recursive: true, force: true }));
   await promisify(execFile)(process.execPath, ["scripts/build.mjs", "--firma-uv"], {
@@ -23,6 +23,20 @@ test("the optional UV rehearsal preserves permalinks, translations, section targ
   const file = (name) => readFile(path.join(root, name), "utf8");
   const sitemap = await file("sitemap.xml");
   assert.doesNotMatch(sitemap, /maqueta/);
+  assert.doesNotMatch(sitemap, /404\.html/);
+  for (const [lang, folder] of [["en", ""], ["es", "es/"], ["ca", "va/"]]) {
+    const error = await file(folder + "404.html");
+    assert.ok(error.includes(`<html lang="${lang}">`));
+    assert.match(error, /name="robots" content="noindex/);
+    assert.doesNotMatch(error, /\/maqueta\/|rel="canonical"/);
+    assert.ok(error.includes(`href="${prefix}${folder}"`));
+    assert.ok(error.includes(`href="${prefix}assets/firma/not-found.css"`));
+  }
+  await access(path.join(root, "assets/firma/not-found.css"));
+  for (const size of [32, 180]) {
+    const png = await readFile(path.join(root, "assets/firma", `firma-${size}.png`));
+    assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [size, size]);
+  }
   assert.ok(!(await readdir(root)).includes("maqueta"));
   const documents = new Map();
   for (const name of await readdir(root, { recursive: true })) {
@@ -38,7 +52,16 @@ test("the optional UV rehearsal preserves permalinks, translations, section targ
     assert.ok(url.startsWith(origin + prefix));
     const pathname = new URL(url).pathname;
     assert.ok(!indexed.has(pathname));
-    const { document, feed } = checkHead(documents.get(pathname), url, false);
+    const html = documents.get(pathname);
+    const { document, feed } = checkHead(html, url, false);
+    assert.match(html, /rel="icon" href="\/jorpago2\/assets\/firma\/firma\.svg"/);
+    assert.match(html, /rel="apple-touch-icon" href="\/jorpago2\/assets\/firma\/firma-180\.png"/);
+    assert.ok(html.includes(`property="og:image" content="${url}social.jpg"`));
+    assert.ok(html.includes(`name="twitter:image" content="${url}social.jpg"`));
+    const jpg = await readFile(path.join(root, pathname.slice(prefix.length), "social.jpg"));
+    const frame = jpg.indexOf(Buffer.from([0xff, 0xc0]));
+    assert.ok(frame > 0);
+    assert.deepEqual([jpg.readUInt16BE(frame + 7), jpg.readUInt16BE(frame + 5)], [1200, 630]);
     assert.equal(document.dateModified, lastmod);
     indexed.set(pathname, { document, feed });
   }
@@ -58,7 +81,6 @@ test("the optional UV rehearsal preserves permalinks, translations, section targ
     }
   }
   for (const asset of assets) await access(path.join(root, asset));
-  const { articles } = await json("content/data/weekly-research-2026.json");
   const { locales } = await json("content/locales.json");
   for (const locale of locales) {
     const pages = await json(`content/pages/${locale.code}/pages.json`);
@@ -91,11 +113,7 @@ test("the optional UV rehearsal preserves permalinks, translations, section targ
       if (!page.weekStart) continue;
       assert.equal(indexed.get(address).feed, feedUrl);
       assert.equal(indexed.get(address).document.mainEntity.isPartOf["@id"], blog["@id"]);
-      const { figure } = articles[page.coverDoi];
-      const image = figure.socialImage ?? figure;
       assert.ok(html.includes(`<link rel="canonical" href="${origin}${address}">`));
-      assert.ok(html.includes(`<meta property="og:image" content="${image.url}">`));
-      assert.ok(html.includes(`<meta name="twitter:image" content="${image.url}">`));
       assert.ok(sitemap.includes(`<loc>${origin}${address}</loc>`));
       assert.equal(documents.get(url("blog-" + page.weekStart)), html);
       assert.ok(documents.get(byId("research-notes")).includes(`href="${address}"`));

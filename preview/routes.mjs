@@ -35,10 +35,17 @@ export function previewUrl(path, code) {
 }
 
 export function languages(path, code, locales) {
+  return languageLinks(code, locales, (option) => previewUrl(path, option.code));
+}
+
+// Keep the short labels on screen and announce the language in its own voice.
+const languageNames = { en: "English", ca: "Valencià", es: "Español" };
+
+export function languageLinks(code, locales, destination) {
   return locales.map((option) => {
-    const url = previewUrl(path, option.code);
     const current = option.code === code ? ' aria-current="page"' : "";
-    return `<a href="${url}" lang="${option.code}" hreflang="${option.code}"${current}>${option.label}</a>`;
+    const label = `${option.label} (${languageNames[option.code]})`;
+    return `<a href="${destination(option)}" lang="${option.code}" hreflang="${option.code}" aria-label="${label}"${current}>${option.label}</a>`;
   }).join("");
 }
 

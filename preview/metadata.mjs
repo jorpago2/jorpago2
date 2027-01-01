@@ -1,15 +1,19 @@
 import { escapeHtml } from "../scripts/site/html.mjs";
 import { SITE_BASE_PATH } from "../scripts/site/urls.mjs";
 
-export function previewMetadata({ code, name }, { url, title, description, head }) {
+export function icons(directory) {
+  const root = SITE_BASE_PATH + "/" + directory + "/";
+  return `<link rel="icon" href="${root}firma-32.png" sizes="32x32" type="image/png">
+    <link rel="icon" href="${root}firma.svg" sizes="any" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="${root}firma-180.png" sizes="180x180">`;
+}
+
+export function sharing({ code, name }, { url, title, description }, directory) {
   const image = url + "social.jpg";
   const label = escapeHtml(title);
   const summary = escapeHtml(description);
   const locale = { es: "es_ES", en: "en_GB", ca: "ca_ES" }[code];
-  return `<link rel="icon" href="${SITE_BASE_PATH}/maqueta/firma-32.png" sizes="32x32" type="image/png">
-    <link rel="icon" href="${SITE_BASE_PATH}/maqueta/firma.svg" sizes="any" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="${SITE_BASE_PATH}/maqueta/firma-180.png" sizes="180x180">
-    <meta name="description" content="${summary}">
+  return `${icons(directory)}
     <meta property="og:type" content="${name === "edition" ? "article" : "website"}">
     <meta property="og:locale" content="${locale}">
     <meta property="og:site_name" content="Jorge Parra Gómez">
@@ -25,8 +29,13 @@ export function previewMetadata({ code, name }, { url, title, description, head 
     <meta name="twitter:title" content="${label}">
     <meta name="twitter:description" content="${summary}">
     <meta name="twitter:image" content="${image}">
-    <meta name="twitter:image:alt" content="${label}">
-    ${head}`;
+    <meta name="twitter:image:alt" content="${label}">`;
+}
+
+export function previewMetadata(card, metadata) {
+  return `<meta name="description" content="${escapeHtml(metadata.description)}">
+    ${sharing(card, metadata, "maqueta")}
+    ${metadata.head}`;
 }
 
 export function shareCard(page, { locale: { code }, pagesById }, common, url, folder) {

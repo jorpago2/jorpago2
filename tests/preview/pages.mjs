@@ -127,6 +127,38 @@ async function readAcademicPreview(section, locale, folder) {
 
 const firmaLocales = [["es", ""], ["ca", "va/"], ["en", "en/"]];
 
+test("Firma serves a localized, unindexed error page with absolute home links", async () => {
+  if (!IS_PREVIEW) return;
+  const root = path.join(OUTPUT_ROOT, "maqueta", "firma");
+  assert.equal(await readFile(path.join(OUTPUT_ROOT, "404.html"), "utf8"), await readFile(path.join(root, "404.html"), "utf8"));
+  for (const [locale, folder] of firmaLocales) {
+    const html = await readFile(path.join(root, folder, "404.html"), "utf8");
+    const { notFound } = JSON.parse(await readFile("content/i18n/" + locale + ".json", "utf8"));
+    assert.ok(html.includes(`<html lang="${locale}">`));
+    assert.match(html, /name="robots" content="noindex/);
+    assert.ok(html.includes(`href="/jorpago2/maqueta/firma/${folder}">${notFound.action}</a>`));
+    for (const [, suffix] of firmaLocales) assert.ok(html.includes(`href="/jorpago2/maqueta/firma/${suffix}404.html"`));
+    assert.doesNotMatch(html, /WordPress|rel="canonical"/);
+  }
+});
+
+test("small secondary photos offer lighter local files and the original source", async () => {
+  if (!IS_PREVIEW) return;
+  for (const section of ["docencia", "trayectoria"]) {
+    const html = await readFile(path.join(OUTPUT_ROOT, "maqueta", "firma", section, "index.html"), "utf8");
+    const sets = [...html.matchAll(/srcset="([^"]+)"/g)];
+    assert.equal(sets.length, section === "docencia" ? 1 : 3);
+    for (const [, set] of sets) {
+      const [small, medium, original] = await Promise.all(set.split(", ").map((candidate) =>
+        readFile(outputFileForUrl(candidate.split(" ")[0]))));
+      for (const file of [small, medium]) {
+        assert.equal(file.toString("ascii", 8, 12), "WEBP");
+        assert.ok(file.length < original.length);
+      }
+    }
+  }
+});
+
 test("Firma gives every localized page and weekly edition its own share image and prism icons", async () => {
   if (!IS_PREVIEW) return;
   const root = path.join(OUTPUT_ROOT, "maqueta");
@@ -140,6 +172,8 @@ test("Firma gives every localized page and weekly edition its own share image an
     const html = await readFile(path.join(root, "firma", file), "utf8");
     const suffix = file.split(path.sep).join("/").slice(0, -"index.html".length);
     const url = "https://jorpago2.github.io/jorpago2/maqueta/firma/" + suffix;
+    assert.match(html, /class="skip-link" href="#main-content" tabindex="0">[^<]+<\/a>/);
+    assert.match(html, /<main id="main-content" tabindex="-1"/);
     assert.match(html, /rel="icon" href="\/jorpago2\/maqueta\/firma\.svg"/);
     assert.match(html, /rel="apple-touch-icon" href="\/jorpago2\/maqueta\/firma-180.png"/);
     assert.ok(html.includes(`property="og:url" content="${url}"`), file);
