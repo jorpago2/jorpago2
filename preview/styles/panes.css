@@ -1,0 +1,23 @@
+/* The cover and section openings use the same glass edges. Each layout
+   creates its panes only when the artwork sits between two rows of text. */
+.cover, .academic {
+  --pane-radius: 6px;
+  --pane-fade: 2.75rem;
+}
+.cover main::before, .cover main::after,
+.academic > header::before, .opening > .intro::before {
+  pointer-events: none;
+  background: linear-gradient(var(--direction), color-mix(in srgb, var(--paper) 92%, transparent), transparent var(--pane-fade));
+  -webkit-backdrop-filter: blur(.5rem);
+  backdrop-filter: blur(.5rem);
+}
+.cover main::before, .academic > header::before {
+  --direction: to top;
+  border-radius: 0 0 var(--pane-radius) var(--pane-radius);
+  box-shadow: 0 .5rem 1.25rem -.25rem #10192757, 0 .125rem .375rem #1119261e;
+}
+.cover main::after, .opening > .intro::before {
+  --direction: to bottom;
+  border-radius: var(--pane-radius) var(--pane-radius) 0 0;
+  box-shadow: 0 -.625rem 1.5rem -.25rem #10192757, 0 -.125rem .375rem #1119261e;
+}

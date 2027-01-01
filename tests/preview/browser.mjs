@@ -68,6 +68,10 @@ test("keyboard users can skip the banner, then continue inside the main content"
     const skip = page.locator(".skip-link:focus");
     assert.equal(await skip.count(), 1, route);
     assert.equal(await skip.evaluate((el) => getComputedStyle(el).clipPath), "none");
+    assert.ok(await skip.evaluate((el) => {
+      const { left, top, width, height } = el.getBoundingClientRect();
+      return el.contains(document.elementFromPoint(left + width / 2, top + height / 2));
+    }), `covered skip link: ${route}`);
     await page.keyboard.press("Enter");
     await page.locator("main:focus").waitFor({ timeout: 2500 });
     await page.keyboard.press("Tab");

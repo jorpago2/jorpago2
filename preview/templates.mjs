@@ -39,10 +39,11 @@ const join = (tags) => tags.join("\n    ");
 function pageHead(name, components) {
   const sectionLinks = script("sections.js?v=3");
   const optics = style("optics.css?v=5");
+  const panes = style("panes.css?v=1");
   if (name === "firma") {
     return {
-      visualAssets: join([optics, sectionLinks]),
-      pageAssets: join([style("firma.css?v=18"), script("prisma.js?v=4")]),
+      visualAssets: join([optics, panes, sectionLinks]),
+      pageAssets: join([style("firma.css?v=19"), script("prisma.js?v=4")]),
       bodyAttributes: "",
     };
   }
@@ -52,8 +53,8 @@ function pageHead(name, components) {
   if (academic.has(name)) {
     const visual = name === "software" ? [script("software.js", 'type="module"')] : [optics, script("prisma.js?v=4")];
     return {
-      visualAssets: join([...visual, sectionLinks]),
-      pageAssets: join([style("academic.css?v=8"), style(name + ".css?v=" + (name === "research" ? 13 : 12))]),
+      visualAssets: join([...visual, panes, sectionLinks]),
+      pageAssets: join([style("academic.css?v=9"), style(name + ".css?v=" + (name === "research" ? 13 : 12))]),
       bodyAttributes: ' id="top" class="academic"',
     };
   }

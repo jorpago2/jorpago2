@@ -27,27 +27,9 @@ main {
     align-self: center;
     mask-image: linear-gradient(transparent, black var(--overlap), black calc(100% - var(--overlap)), transparent);
   }
-  main::before, main::after {
-    --radius: 6px;
-    content: "";
-    grid-column: 1;
-    pointer-events: none;
-    background: linear-gradient(var(--direction), color-mix(in srgb, var(--paper) 92%, transparent), transparent 2.75rem);
-    -webkit-backdrop-filter: blur(.5rem);
-    backdrop-filter: blur(.5rem);
-  }
-  main::before {
-    grid-row: 1;
-    --direction: to top;
-    border-radius: 0 0 var(--radius) var(--radius);
-    box-shadow: 0 .5rem 1.25rem -.25rem #10192757, 0 .125rem .375rem #1119261e;
-  }
-  main::after {
-    grid-row: 3 / -1;
-    --direction: to bottom;
-    border-radius: var(--radius) var(--radius) 0 0;
-    box-shadow: 0 -.625rem 1.5rem -.25rem #10192757, 0 -.125rem .375rem #1119261e;
-  }
+  main::before, main::after { content: ""; grid-column: 1 }
+  main::before { grid-row: 1 }
+  main::after { grid-row: 3 / -1 }
   header, .profile, .paths { grid-column: 1; z-index: 1 }
 }
 

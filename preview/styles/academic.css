@@ -59,7 +59,28 @@ header, .intro { padding-inline: var(--gutter); container-type: inline-size }
   .opening > * { grid-column: 1 }
   .opening > .field { grid-row: 2 }
   .opening > .intro { grid-row: 3 }
-  .opening > figure { box-shadow: 0 -1px #fffe, 0 1px #fffe, 0 4px 12px -10px #1120344a }
+}
+@media screen and (forced-colors: none) and (width < 52rem) {
+  /* Let the glass overlap the artwork without resizing the photo or canvas. */
+  .opening > :is(figure, .field) {
+    mask-image: linear-gradient(transparent, black var(--pane-radius), black calc(100% - var(--pane-radius)), transparent);
+  }
+  /* Keep the banner above the artwork and below the keyboard skip link. */
+  .academic > main { z-index: -1 }
+  .academic > header, .opening > .intro { position: relative; isolation: isolate }
+  .academic > header::before, .opening > .intro::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+  }
+  .academic > header::before { bottom: calc(-1 * var(--pane-radius)) }
+  .opening > .intro::before {
+    top: calc(-1 * var(--pane-radius));
+    /* Cast the shadow towards the image only, away from the first section. */
+    clip-path: inset(calc(-1 * var(--pane-fade)) 0 0);
+  }
+  .academic:has(.field[hidden]) :is(header, .intro)::before { content: none }
 }
 .home {
   display: inline-flex;
