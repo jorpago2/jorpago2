@@ -13,7 +13,37 @@ main {
   grid-template-rows: subgrid;
   grid-template-columns: subgrid;
 }
-figure { box-shadow: 0 -1px #fffe, 0 1px #fffe, 0 4px 12px -10px #1120344a }
+
+/* In the stacked layout the portrait continues under both frosted panels.
+   Soften just the overlap and cast the shadows onto the photograph. */
+@media screen and (forced-colors: none) and ((width < 48rem) or (orientation: portrait)) {
+  figure {
+    --overlap: min(1.3svh, .875rem);
+    --top: 4%;
+    height: calc(100% + 2 * var(--overlap));
+    align-self: center;
+    mask-image: linear-gradient(transparent, black var(--overlap), black calc(100% - var(--overlap)), transparent);
+  }
+  figure::before, figure::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    height: var(--overlap);
+    z-index: 1;
+    pointer-events: none;
+    background: color-mix(in srgb, var(--paper) 60%, transparent);
+    -webkit-backdrop-filter: blur(.75rem);
+    backdrop-filter: blur(.75rem);
+  }
+  figure::before {
+    top: 0;
+    box-shadow: 0 .5rem 1rem #11192652, 0 .125rem .3rem #1119261e;
+  }
+  figure::after {
+    bottom: 0;
+    box-shadow: 0 -.5rem 1rem #11192652, 0 -.125rem .3rem #1119261e;
+  }
+}
 
 header, .profile, .paths {
   container-type: inline-size;
@@ -80,7 +110,6 @@ p a:is(:hover, :focus-visible) { text-decoration-color: currentColor }
   .cover.frosted::after { background-size: auto, 138% auto; background-position: left 41% }
   header { padding-block: var(--edge) 0 }
   figure {
-    box-shadow: none;
     grid-column: 2;
     grid-row: 1 / -1;
     --edge-light: .35;
