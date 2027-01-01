@@ -1,0 +1,29 @@
+/* The ice stays still inside the glyphs. Only the edge of the ink moves. */
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  @media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+    .nameplate h1 {
+      -webkit-background-clip: text;
+      background-clip: text;
+      background-size: 480% 100%, 1.65em 1.65em, 100% 1.02em;
+      background-repeat: no-repeat, repeat, repeat;
+      animation: freeze-title 3.6s .6s ease-in-out;
+    }
+
+    @keyframes freeze-title {
+      from, to {
+        background-color: #163758;
+        background-image:
+          linear-gradient(43deg, transparent 30%, #83d2f477 31%, #265b86 33%, var(--ink) 39%),
+          url("escarcha.svg"),
+          linear-gradient(172deg, #102743, #276494 38%, #387997 49%, #194674 53%, #0f2441 78%);
+      }
+      from {
+        background-position: 55% 0, 0 0, 0 0;
+        animation-timing-function: cubic-bezier(.36, .2, .55, .88);
+      }
+      from, 64% { color: transparent }
+      50%, to { background-position: 0 0, 0 0, 0 0 }
+      to { color: var(--ink) }
+    }
+  }
+}

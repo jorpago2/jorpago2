@@ -1,6 +1,7 @@
 import { readFile, readdir } from "node:fs/promises";
 import path from "node:path";
 import { escapeHtml } from "../scripts/site/html.mjs";
+import { IS_PREVIEW } from "../scripts/site/target.mjs";
 import { languages, previewRoot } from "./routes.mjs";
 
 export async function readDirectory(directory, extension) {
@@ -62,7 +63,10 @@ function pageHead(name, components) {
     contact: [style("contact.css?v=9"), script("contact.js?v=5"), script("sections.js")],
     resources: [style("search.css"), style("recursos.css?v=4"), sectionLinks, script("recursos.js")],
     essay: [style("libro.css?v=5")],
-    blog: [style("blog.css?v=7"), style("search.css"), script("blog-search.js", 'type="module"'), script("blog.js?v=3")],
+    blog: [
+      style("blog.css?v=7"), style("search.css"), ...(IS_PREVIEW ? [style("escarcha.css?v=1")] : []),
+      script("blog-search.js", 'type="module"'), script("blog.js?v=3"),
+    ],
     edition: [style("blog.css?v=7"), script("sections.js?v=4"), components["edition-motion"].trim(), script("blog.js?v=3")],
   };
   const body = {

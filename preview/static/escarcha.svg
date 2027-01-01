@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <defs>
+    <path id="branch" d="M0 0V-40 M0-7l-10-6m10 6 14-8 M0-13l-15-9m15 9 10-6 M0-19l-9-5m9 5 12-7 M0-26l-7-4m7 4 7-4 M0-32l-4-2m4 2 4-2 M-8-18v-6m13 8v-6m-10 0v-4m12 3v-6"/>
+  </defs>
+  <path fill="#bbf5ff" opacity=".21" d="M0 0h46L18 37z M18 37l52 23-63 2z M70 60l39-48-7 32z M70 60l17 48-38-25z M7 62l23 32L0 120z M87 108l33-35v8z"/>
+  <path fill="#071d44" opacity=".38" d="M18 37L46 0l24 60z M7 62l63-2-40 34z M70 60l50 13-33 35z M30 94l57 14-22 12z"/>
+  <g stroke="#d7faff" stroke-width=".8" opacity=".65">
+    <path d="M0 53l18-16L46 0M18 37l52 23 32-16 7-32M7 62l23 32 40-34 17 48 33-35M87 108l-22 12" opacity=".56"/>
+    <g transform="translate(40 43) rotate(24)">
+      <use href="#branch"/><use href="#branch" transform="rotate(60) scale(.8)"/>
+      <use href="#branch" transform="rotate(120) scale(.65)"/><use href="#branch" transform="rotate(180)"/>
+      <use href="#branch" transform="rotate(240) scale(.7)"/><use href="#branch" transform="rotate(300)"/>
+    </g>
+    <g transform="translate(91 93) rotate(-13) scale(.72)">
+      <use href="#branch"/><use href="#branch" transform="rotate(60)"/>
+      <use href="#branch" transform="rotate(120)"/><use href="#branch" transform="rotate(180)"/>
+      <use href="#branch" transform="rotate(240)"/><use href="#branch" transform="rotate(300)"/>
+    </g>
+  </g>
+</svg>
