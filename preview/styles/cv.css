@@ -39,22 +39,32 @@ main a:not(nav a), button, nav:not(.languages) a:hover, header > a:hover {
   text-decoration-color: var(--line);
   text-underline-offset: .21em;
 }
-a:hover, button:hover { color: #174483 }
-button:focus-visible { outline: 2px solid currentColor; outline-offset: 3px }
+a:hover, button:hover, summary:hover { color: #174483 }
+button:focus-visible, summary:focus-visible { outline: 2px solid currentColor; outline-offset: 3px }
 .contents { padding-block: .45em; margin-top: 1.2em; font-weight: 530; border-block: 1px solid var(--line) }
 main > section, footer { margin-block: var(--gap) }
 [id] { scroll-margin-block-start: 1.3rem }
 ul { padding: 0; margin: 0; list-style: none }
 li + li { margin-top: 1.08em }
+p + ul { margin-top: .85em }
 .trajectory-list li, .dated li { display: grid; gap: .24em 1em }
 li > span, li p { display: block; color: var(--muted); font-size: .93em }
-#publications li { font-size: .95em }
+#publications li, #conferences li { font-size: .95em }
+details { border-top: 1px solid var(--line) }
+details:last-of-type { border-bottom: 1px solid var(--line) }
+summary { cursor: pointer; padding-block: .8em; font-weight: 590 }
+summary::marker { color: var(--muted); font-size: .76em }
+summary span { color: var(--muted); font-size: .9em; margin-inline-start: .65em; font-weight: 415 }
+details ul { margin-block: .45em 1.65em }
 footer { border-top: 1px solid var(--line); padding-top: 1.4em }
 footer nav { justify-content: space-between }
 
-@media (max-width: 39.99rem) {
-  .contents { display: grid; grid-template-columns: repeat(2, 1fr); column-gap: .5em }
+@media (max-width: 51.99rem) {
+  .contents { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: .5em }
   .contents a { justify-content: start }
+}
+@media (max-width: 39.99rem) {
+  .contents { grid-template-columns: repeat(2, 1fr) }
 }
 @media (min-width: 40rem) {
   .trajectory-list li { grid-template-columns: 9em 1fr }
@@ -79,17 +89,22 @@ footer nav { justify-content: space-between }
   h1 { font-size: 30pt }
   h2 { font-size: 19pt }
   h3 { margin: 1.15em 0 .65em }
-  h2, h3 { break-after: avoid }
+  h2, h3, summary { break-after: avoid }
   li { break-inside: avoid }
   li + li { margin-top: .64em }
   .trajectory-list li { grid-template-columns: 9em 1fr }
   .dated li { grid-template-columns: 3em 1fr }
-  #courses, #publications { break-before: page }
-  #courses { font-size: 9.25pt; line-height: 1.25 }
-  #courses li + li { margin-top: .38em }
-  #courses h3 { margin: .95em 0 .45em }
-  #courses li > span:not(.supervision-year) { display: inline }
-  #courses li > strong::after { content: " · " }
+  #awards, #publications, #conferences { break-before: page }
+  #courses, #conferences { font-size: 9.5pt; line-height: 1.28 }
+  #courses li + li, #conferences li + li { margin-top: .5em }
+  #courses h3, summary { margin: .95em 0 .45em }
+  #courses li > strong + span { display: inline }
+  #courses li > strong:has(+ span)::after { content: " · " }
+  details, details:last-of-type { border: 0 }
+  details::details-content { content-visibility: visible; display: block }
+  details ul { margin: 0 }
+  summary { display: block; font-size: 1.16em; padding: 0 }
+  summary span { display: none }
   main a:not(nav a) { text-decoration: none }
   #publications a { white-space: nowrap }
 }

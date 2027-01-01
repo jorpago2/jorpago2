@@ -412,6 +412,7 @@ test("Firma links the biography to its sources and a printable CV in the same la
     assert.ok(cv.includes(`href="/jorpago2/maqueta/firma/trayectoria/${folder}"`));
     assert.ok(cv.includes(biography[locale].print));
     const awards = cv.split('<section id="awards">')[1].split("</section>")[0];
+    assert.ok(awards.includes(`<span>2024</span><div><a href="https://www.upv.es/entidades/edoctorado/download/32417">${biography[locale].upv}</a>`));
     assert.equal(awards.match(/<span>2021<\/span>/g)?.length, 2);
     for (const award of ["huawei", "coit"]) {
       assert.ok(awards.includes(`>${biography[locale][award]}</a>`));
@@ -422,6 +423,10 @@ test("Firma links the biography to its sources and a printable CV in the same la
     for (const [record] of records) assert.ok(cv.includes(record));
     for (const { title } of teaching.currentCourses) assert.ok(cv.includes(title[locale]));
     const teachingPage = await readAcademicPreview("docencia", locale, folder);
+    for (const view of [cv, teachingPage]) {
+      assert.match(view, /class="supervision-year">2025<\/span><div><strong><a href="https:\/\/riunet\.upv\.es\/handle\/10251\/226830">/);
+      assert.match(view, /class="supervision-year">2020<\/span><div><strong><a href="https:\/\/riunet\.upv\.es\/handle\/10251\/165143">/);
+    }
     for (const { entries } of teaching.thesisGroups) {
       for (const { url, metadata } of entries) {
         const student = metadata[locale].split(", ").slice(0, -1).join(", ");
@@ -439,6 +444,34 @@ test("Firma links the biography to its sources and a printable CV in the same la
         assert.ok(cv.includes(published), published);
       }
     }
+  }
+});
+
+test("Firma keeps conference proceedings separate from journal articles in every CV", async () => {
+  if (!IS_PREVIEW) return;
+  const { labels, led, team } = JSON.parse(await readFile("preview/data/cv.json", "utf8"));
+  const { research, workshops, education } = JSON.parse(await readFile("preview/data/conferences.json", "utf8"));
+  const proceedings = [...research, ...workshops, ...education].map((r) => r.doi).filter(Boolean);
+  assert.equal(new Set(proceedings.map((doi) => doi.toLowerCase())).size, proceedings.length);
+  for (const [locale, folder] of [["es", ""], ["ca", "va/"], ["en", "en/"]]) {
+    const cv = await readAcademicPreview("trayectoria/cv", locale, folder);
+    const [before, after] = cv.split('<section id="conferences">');
+    const articles = before.split('<section id="publications">')[1];
+    const congresses = after.split("</section>")[0];
+    assert.ok(congresses.includes(labels[locale].conferencesTitle));
+    assert.ok(articles.includes(labels[locale].articlesTitle));
+    for (const doi of ["10.1364/ECEOC.2026.We4_P22", "10.1109/PSC70689.2026.11805423"]) {
+      assert.ok(congresses.includes(`href="https://doi.org/${doi}"`));
+    }
+    for (const doi of proceedings) assert.ok(!articles.includes(doi), doi);
+    for (const record of [...research, ...workshops]) assert.ok(congresses.includes(escapeHtml(record.title)));
+    for (const record of education) assert.ok(before.includes(escapeHtml(record.title)));
+    const projects = before.split('<section id="projects">')[1].split("</section>")[0];
+    const [direction, participation] = projects.split(`<h3>${labels[locale].teamTitle}</h3>`);
+    for (const project of led) assert.ok(direction.includes(project.detail));
+    for (const project of team) assert.ok(participation.includes(project.detail));
+    assert.ok(direction.includes("CIGE/2026/54"));
+    assert.ok(projects.includes("P202130999"));
   }
 });
 

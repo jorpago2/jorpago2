@@ -1,5 +1,31 @@
 {
   "academicYear": 2027,
+  "supervision": {
+    "defenceYears": {
+      "223245": 2025,
+      "195573": 2023,
+      "186957": 2022,
+      "174345": 2021,
+      "174426": 2021,
+      "165143": 2020,
+      "223450": 2025,
+      "223237": 2025,
+      "195567": 2023,
+      "152399": 2020
+    },
+    "bachelors": [
+      {
+        "year": 2025,
+        "url": "https://riunet.upv.es/handle/10251/226830",
+        "titleHtml": "Design of Key Components for the Lithium Tantalate Photonic Circuit Platform",
+        "metadata": {
+          "es": "Adrià Alberola Escrivà, Ingeniería Física",
+          "ca": "Adrià Alberola Escrivà, Enginyeria Física",
+          "en": "Adrià Alberola Escrivà, Engineering Physics"
+        }
+      }
+    ]
+  },
   "simulators": [
     {
       "url": "https://jorpago2.github.io/rf-web-simulator/",

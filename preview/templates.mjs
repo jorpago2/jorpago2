@@ -47,7 +47,7 @@ function pageHead(name, components) {
     };
   }
   if (name === "cv") {
-    return { visualAssets: "", pageAssets: style("cv.css?v=2"), bodyAttributes: ' id="top" class="frosted"' };
+    return { visualAssets: "", pageAssets: style("cv.css?v=3"), bodyAttributes: ' id="top" class="frosted"' };
   }
   if (academic.has(name)) {
     const visual = name === "software" ? [script("software.js", 'type="module"')] : [optics, script("prisma.js?v=4")];

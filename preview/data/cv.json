@@ -1,0 +1,339 @@
+{
+  "labels": {
+    "es": {
+      "projectsLink": "Proyectos",
+      "articlesLink": "Artículos",
+      "conferencesLink": "Congresos",
+      "credentialsTitle": "Acreditaciones y tramos reconocidos",
+      "grantsTitle": "Contratos, becas y ayudas",
+      "projectsTitle": "Proyectos de investigación",
+      "ledTitle": "Investigador principal",
+      "teamTitle": "Miembro del equipo de investigación",
+      "patentTitle": "Solicitud de patente",
+      "articlesTitle": "Artículos en revistas",
+      "editorialTitle": "Actividad editorial",
+      "reviewsTitle": "Reseñas en Spotlight on Optics",
+      "reviewsText": "Revisión por pares para Optica Publishing Group y para las revistas Laser & Photonics Reviews, Plasmonics y Scientific Reports.",
+      "doctoralTitle": "Tesis doctorales en curso",
+      "doctoralText": "Codirección de dos tesis con Pablo Sanchis en la Universitat Politècnica de València. Ambas estudian la integración de materiales en circuitos fotónicos de silicio, una con calcogenuros de bajas pérdidas y otra con óxidos conductores transparentes.",
+      "innovationTitle": "Innovación docente",
+      "innovationText": "Miembro del Grupo de Innovación Docente en Aprendizaje por Proyectos de Electrónica (GIDAPE) de la Universitat de València.",
+      "conferencesTitle": "Contribuciones a congresos",
+      "workshopsTitle": "Jornadas y talleres",
+      "educationEventsTitle": "Congresos y jornadas de docencia",
+      "contribution": "contribución",
+      "contributions": "contribuciones",
+      "groupsTitle": "Grupos y colaboraciones",
+      "posterAward": "Premio al mejor póster de la European Conference on Integrated Optics (ECIO)",
+      "posterCredit": "Con Juan Navarro-Arenas y Pablo Sanchis",
+      "currentProjectsTitle": "TFG en curso",
+      "currentProjectsText": "Codirección de tres trabajos en la Universitat de València durante el curso 2026–2027 sobre modulación de diodos láser, acondicionamiento de señal para microbolómetros y control de temperatura en la caracterización de dispositivos optoelectrónicos."
+    },
+    "ca": {
+      "projectsLink": "Projectes",
+      "articlesLink": "Articles",
+      "conferencesLink": "Congressos",
+      "credentialsTitle": "Acreditacions i trams reconeguts",
+      "grantsTitle": "Contractes, beques i ajudes",
+      "projectsTitle": "Projectes d’investigació",
+      "ledTitle": "Investigador principal",
+      "teamTitle": "Membre de l’equip d’investigació",
+      "patentTitle": "Sol·licitud de patent",
+      "articlesTitle": "Articles en revistes",
+      "editorialTitle": "Activitat editorial",
+      "reviewsTitle": "Ressenyes en Spotlight on Optics",
+      "reviewsText": "Revisió per parells per a Optica Publishing Group i per a les revistes Laser & Photonics Reviews, Plasmonics i Scientific Reports.",
+      "doctoralTitle": "Tesis doctorals en curs",
+      "doctoralText": "Codirecció de dues tesis amb Pablo Sanchis a la Universitat Politècnica de València. Totes dues estudien la integració de materials en circuits fotònics de silici, una amb calcogenurs de baixes pèrdues i l’altra amb òxids conductors transparents.",
+      "innovationTitle": "Innovació docent",
+      "innovationText": "Membre del Grup d’Innovació Docent en Aprenentatge per Projectes d’Electrònica (GIDAPE) de la Universitat de València.",
+      "conferencesTitle": "Contribucions a congressos",
+      "workshopsTitle": "Jornades i tallers",
+      "educationEventsTitle": "Congressos i jornades de docència",
+      "contribution": "contribució",
+      "contributions": "contribucions",
+      "groupsTitle": "Grups i col·laboracions",
+      "posterAward": "Premi al millor pòster de la European Conference on Integrated Optics (ECIO)",
+      "posterCredit": "Amb Juan Navarro-Arenas i Pablo Sanchis",
+      "currentProjectsTitle": "TFG en curs",
+      "currentProjectsText": "Codirecció de tres treballs a la Universitat de València durant el curs 2026–2027 sobre modulació de díodes làser, condicionament de senyal per a microbolòmetres i control de temperatura en la caracterització de dispositius optoelectrònics."
+    },
+    "en": {
+      "projectsLink": "Projects",
+      "articlesLink": "Articles",
+      "conferencesLink": "Conferences",
+      "credentialsTitle": "Accreditations and service assessments",
+      "grantsTitle": "Fellowships and grants",
+      "projectsTitle": "Research projects",
+      "ledTitle": "Principal investigator",
+      "teamTitle": "Research team member",
+      "patentTitle": "Patent application",
+      "articlesTitle": "Journal articles",
+      "editorialTitle": "Editorial work",
+      "reviewsTitle": "Commentaries in Spotlight on Optics",
+      "reviewsText": "Peer reviewer for Optica Publishing Group and for Laser & Photonics Reviews, Plasmonics and Scientific Reports.",
+      "doctoralTitle": "Ongoing PhD supervision",
+      "doctoralText": "Co-supervision of two PhD theses with Pablo Sanchis at the Universitat Politècnica de València. Both explore the integration of materials into silicon photonic circuits. One focuses on low-loss chalcogenides and the other on transparent conducting oxides.",
+      "innovationTitle": "Teaching innovation",
+      "innovationText": "Member of GIDAPE, the Universitat de València teaching innovation group for project-based learning in electronics.",
+      "conferencesTitle": "Conference contributions",
+      "workshopsTitle": "Workshops and meetings",
+      "educationEventsTitle": "Teaching conferences and meetings",
+      "contribution": "contribution",
+      "contributions": "contributions",
+      "groupsTitle": "Research groups and collaborations",
+      "posterAward": "Best Poster Award, European Conference on Integrated Optics (ECIO)",
+      "posterCredit": "With Juan Navarro-Arenas and Pablo Sanchis",
+      "currentProjectsTitle": "Ongoing BSc projects",
+      "currentProjectsText": "Co-supervision of three projects at the Universitat de València in 2026–2027 on laser diode modulation, signal conditioning for microbolometers and temperature control for optoelectronic device characterisation."
+    }
+  },
+  "credentials": [
+    {
+      "year": "2026",
+      "title": {
+        "es": "Acreditación de la ANECA a Profesor Titular de Universidad",
+        "ca": "Acreditació de l’ANECA a professor titular d’universitat",
+        "en": "ANECA accreditation for the rank of Profesor Titular de Universidad"
+      }
+    },
+    {
+      "year": "2026",
+      "title": {
+        "es": "Quinquenio docente reconocido por la Universitat de València",
+        "ca": "Quinquenni docent reconegut per la Universitat de València",
+        "en": "Five-year teaching period recognised by the Universitat de València"
+      }
+    },
+    {
+      "year": "2025",
+      "title": {
+        "es": "Sexenio de investigación 2019–2024, evaluado favorablemente por la CNEAI",
+        "ca": "Sexenni d’investigació 2019–2024, avaluat favorablement per la CNEAI",
+        "en": "Positive CNEAI assessment for the 2019–2024 six-year research period"
+      }
+    },
+    {
+      "year": "2023",
+      "title": {
+        "es": "Evaluación positiva de la ANECA para Profesor Ayudante Doctor, Profesor Contratado Doctor y Profesor de Universidad Privada",
+        "ca": "Avaluació positiva de l’ANECA per a professor ajudant doctor, professor contractat doctor i professor d’universitat privada",
+        "en": "Positive ANECA assessments for Profesor Ayudante Doctor, Profesor Contratado Doctor and Profesor de Universidad Privada"
+      }
+    }
+  ],
+  "otherAwards": [
+    {
+      "year": "2019",
+      "title": {
+        "es": "Premio al mejor póster de la XXXVII Reunión Bienal de la Real Sociedad Española de Física",
+        "ca": "Premi al millor pòster de la XXXVII Reunió Biennal de la Reial Societat Espanyola de Física",
+        "en": "Best Poster Award, 37th Biennial Meeting of the Spanish Royal Society of Physics"
+      },
+      "detail": "Indium tin oxide for a new generation of photonic devices"
+    },
+    {
+      "year": "2019",
+      "title": {
+        "es": "Premio al mejor expediente del Máster Universitario en Tecnologías, Sistemas y Redes de Comunicación de la UPV",
+        "ca": "Premi al millor expedient del màster universitari en Tecnologies, Sistemes i Xarxes de Comunicació de la UPV",
+        "en": "Best Academic Record Award, Master’s Degree in Communication Technologies, Systems and Networks, UPV"
+      }
+    }
+  ],
+  "grants": [
+    {
+      "year": "2024–2025",
+      "title": {
+        "es": "Contrato de acceso de personal investigador doctor, subprograma 1",
+        "ca": "Contracte d’accés de personal investigador doctor, subprograma 1",
+        "en": "Postdoctoral research contract, subprogramme 1"
+      },
+      "detail": "Universitat Politècnica de València"
+    },
+    {
+      "year": "2023–2024",
+      "title": {
+        "es": "Contrato de acceso de personal investigador doctor, subprograma 2",
+        "ca": "Contracte d’accés de personal investigador doctor, subprograma 2",
+        "en": "Postdoctoral research contract, subprogramme 2"
+      },
+      "detail": "Universitat Politècnica de València"
+    },
+    {
+      "year": "2021",
+      "title": {
+        "es": "Ayuda para publicación en abierto durante el doctorado",
+        "ca": "Ajuda per a publicació en obert durant el doctorat",
+        "en": "Open access publication grant for doctoral researchers"
+      },
+      "detail": "Universitat Politècnica de València · PAID-12-21"
+    },
+    {
+      "year": "2020",
+      "title": {
+        "es": "Ayuda de movilidad FPU para una estancia en la Universidad de Münster",
+        "ca": "Ajuda de mobilitat FPU per a una estada a la Universitat de Münster",
+        "en": "FPU mobility grant for a research stay at the University of Münster"
+      },
+      "detail": "Ministerio de Universidades · EST19/00108"
+    },
+    {
+      "year": "2019–2022",
+      "title": {
+        "es": "Contrato predoctoral de Formación de Profesorado Universitario (FPU)",
+        "ca": "Contracte predoctoral de formació de professorat universitari (FPU)",
+        "en": "FPU doctoral fellowship"
+      },
+      "detail": "Ministerio de Ciencia e Innovación · FPU17/04224"
+    },
+    {
+      "year": "2018–2019",
+      "title": {
+        "es": "Contrato predoctoral ACIF",
+        "ca": "Contracte predoctoral ACIF",
+        "en": "ACIF doctoral fellowship"
+      },
+      "detail": "Generalitat Valenciana · ACIF/2018/172"
+    },
+    {
+      "year": "2015–2016",
+      "title": {
+        "es": "Beca de colaboración en el Centro de Tecnología Nanofotónica",
+        "ca": "Beca de col·laboració al Centre de Tecnologia Nanofotònica",
+        "en": "Undergraduate research scholarship at the Nanophotonics Technology Center"
+      },
+      "detail": "Universitat Politècnica de València"
+    }
+  ],
+  "led": [
+    {
+      "year": "2026–2028",
+      "title": "NIGHT · Neuromorphic Imaging Sensor for Low Light with Mott Insulator Technology",
+      "lang": "en",
+      "detail": "Universitat de València · Generalitat Valenciana · CIGE/2026/54"
+    },
+    {
+      "year": "2024–2025",
+      "title": {
+        "es": "Dispositivos fotónicos integrados en silicio mejorados con materiales de cambio de fase para computación neuromórfica y cuántica",
+        "ca": "Dispositius fotònics integrats en silici millorats amb materials de canvi de fase per a computació neuromòrfica i quàntica",
+        "en": "Integrated silicon photonic devices enhanced with phase-change materials for neuromorphic and quantum computing"
+      },
+      "detail": "Universitat Politècnica de València · PAID-06-23"
+    }
+  ],
+  "team": [
+    {
+      "year": "2023–2025",
+      "title": {
+        "es": "Hardware fotónico para inteligencia artificial",
+        "ca": "Maquinari fotònic per a intel·ligència artificial",
+        "en": "Photonic hardware for artificial intelligence"
+      },
+      "detail": "Agencia Estatal de Investigación · PID2022-137787OB-I00"
+    },
+    {
+      "year": "2023–2025",
+      "title": {
+        "es": "Conmutadores fotónicos de bajo consumo y ultracompactos para centros de datos energéticamente sostenibles",
+        "ca": "Commutadors fotònics de baix consum i ultracompactes per a centres de dades energèticament sostenibles",
+        "en": "Low-power, ultracompact photonic switches for energy-efficient data centres"
+      },
+      "detail": "Agencia Estatal de Investigación · TED2021-132211B-I00"
+    },
+    {
+      "year": "2022–2025",
+      "title": {
+        "es": "PHOENIX · Fotónica ferroeléctrica para circuitos integrados de nueva generación",
+        "ca": "PHOENIX · Fotònica ferroelèctrica per a circuits integrats de nova generació",
+        "en": "PHOENIX · Ferroelectric photonics for next-generation photonic integrated circuits"
+      },
+      "url": "https://cordis.europa.eu/project/id/101070690",
+      "detail": "Horizon Europe · 101070690"
+    },
+    {
+      "year": "2021–2023",
+      "title": {
+        "es": "Hacia dispositivos fotónicos no volátiles",
+        "ca": "Cap a dispositius fotònics no volàtils",
+        "en": "Towards non-volatile photonic devices"
+      },
+      "detail": "Agencia Estatal de Investigación · PID2019-111460GB-I00"
+    },
+    {
+      "year": "2018–2019",
+      "title": {
+        "es": "Desarrollo de óxidos metálicos de transición con tecnología de silicio para aplicaciones de conmutación e interconexión ópticas eficientes y respetuosas con el medio ambiente",
+        "ca": "Desenvolupament d’òxids metàl·lics de transició amb tecnologia de silici per a aplicacions de commutació i interconnexió òptiques eficients i respectuoses amb el medi ambient",
+        "en": "Transition metal oxides in silicon technology for energy-efficient and environmentally friendly optical switching and interconnects"
+      },
+      "detail": "Agencia Estatal de Investigación · TEC2016-76849-C2-2-R"
+    }
+  ],
+  "patents": [
+    {
+      "year": "2021",
+      "title": {
+        "es": "Dispositivo fotónico con biestabilidad electro-óptica y comportamiento no volátil a potencia ultrabaja",
+        "ca": "Dispositiu fotònic amb biestabilitat electroòptica i comportament no volàtil a potència ultrabaixa",
+        "en": "Photonic device with electro-optical bistability and non-volatile operation at ultralow power"
+      },
+      "url": "https://producciocientifica.uv.es/patentes/P202130999",
+      "detail": "P202130999 · Universitat Politècnica de València · Universitat de València"
+    }
+  ],
+  "reviews": [
+    {
+      "year": "2025",
+      "title": "Inverse-designed broadband meta-coupler with high efficiency on thin-film lithium niobate",
+      "lang": "en"
+    },
+    {
+      "year": "2024",
+      "title": "Topology optimization framework for designing efficient thermo-optical phase shifters",
+      "lang": "en"
+    },
+    {
+      "year": "2022",
+      "title": "Mid-infrared Ge-based thermo-optic phase shifters with an improved figure of merit",
+      "lang": "en"
+    }
+  ],
+  "innovation": [
+    {
+      "year": "2026–2027",
+      "title": {
+        "es": "PCBot · Diseño de una plataforma electrónica modular basada en PCB para el aprendizaje multidisciplinar en robótica móvil",
+        "ca": "PCBot · Disseny d’una plataforma electrònica modular basada en PCB per a l’aprenentatge multidisciplinari en robòtica mòbil",
+        "en": "PCBot · Design of a modular circuit board platform for multidisciplinary learning in mobile robotics"
+      },
+      "detail": {
+        "es": "Miembro del equipo · Universitat de València · PIEC-4424374",
+        "ca": "Membre de l’equip · Universitat de València · PIEC-4424374",
+        "en": "Team member · Universitat de València · PIEC-4424374"
+      }
+    }
+  ],
+  "groups": [
+    {
+      "year": "2025",
+      "title": {
+        "es": "Incorporación a la Unidad de Materiales Cuánticos y Dispositivos para la Fotónica y la Energía (UMDO+)",
+        "ca": "Incorporació a la Unitat de Materials Quàntics i Dispositius per a la Fotònica i l’Energia (UMDO+)",
+        "en": "Joined the Unit of Quantum Materials and Devices for Photonics and Energy (UMDO+)"
+      },
+      "detail": "Universitat de València · GIUV2023-581",
+      "url": "https://www.uv.es/umdoplus/"
+    },
+    {
+      "year": "2015",
+      "title": {
+        "es": "Inicio de la colaboración con el grupo Photonic Integrated Devices",
+        "ca": "Inici de la col·laboració amb el grup Photonic Integrated Devices",
+        "en": "Began collaborating with the Photonic Integrated Devices group"
+      },
+      "detail": "Universitat Politècnica de València"
+    }
+  ]
+}

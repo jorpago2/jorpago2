@@ -75,6 +75,26 @@ test("keyboard users can skip the banner, then continue inside the main content"
   }
 });
 
+test("the CV shows the latest conference year and restores keyboard choices after printing", async (t) => {
+  const page = await localPage(t);
+  for (const suffix of ["", "va/", "en/"]) {
+    await page.goto(home + "trayectoria/cv/" + suffix);
+    await page.locator('.contents a[href="#conferences"]').press("Enter");
+    const years = page.locator("#conferences details");
+    const state = () => years.evaluateAll((items) => items.map((item) => item.open));
+    const first = await state();
+    assert.ok(first[0] && first.slice(1).every((open) => !open));
+    await years.first().locator("summary").press("Enter");
+    await years.last().locator("summary").press("Space");
+    const changed = await state();
+    assert.ok(!changed[0] && changed.at(-1));
+    await page.evaluate(() => window.dispatchEvent(new Event("beforeprint")));
+    assert.ok((await state()).every(Boolean));
+    await page.evaluate(() => window.dispatchEvent(new Event("afterprint")));
+    assert.deepEqual(await state(), changed);
+  }
+});
+
 test("all Firma layouts keep the banner clickable and the heading below it", async (t) => {
   const page = await localPage(t);
   for (const route of routes) {

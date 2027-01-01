@@ -13,22 +13,45 @@
   <nav class="contents" aria-label="{{cv}}">
     <a href="#academic-trajectory-title">{{bio}}</a>
     <a href="#awards">{{awards}}</a>
+    <a href="#projects">{{projectsLink}}</a>
     <a href="#courses">{{teaching}}</a>
-    <a href="#publications">{{publications}}</a>
+    <a href="#publications">{{articlesLink}}</a>
+    <a href="#conferences">{{conferencesLink}}</a>
   </nav>
   {{academicHistory}}
   <section>
     <h2>{{thesisLabel}}</h2>
     <p lang="en">Toward a new generation of photonic devices based on the integration of metal oxides in silicon technology. <a href="https://doi.org/10.4995/thesis/10251/190883">doi.org/10.4995/thesis/10251/190883</a></p>
   </section>
+  <section id="accreditations">
+    <h2>{{credentialsTitle}}</h2>
+    <ul class="dated">{{credentials}}</ul>
+  </section>
   <section id="awards">
     <h2>{{awards}}</h2>
     <ul class="dated">
-      <li><span>2025</span><div>{{upv}}</div></li>
+      <li><span>2024</span><div><a href="https://www.upv.es/entidades/edoctorado/download/32417">{{upv}}</a></div></li>
       <li><span>2024</span><div><a href="https://vigotecnoloxico.uvigo.es/primer-premio-atlanttic-tesis-doctoral/">{{vigo}}</a></div></li>
+      <li><span>2022</span><div>{{posterAward}}<p>{{posterCredit}}</p></div></li>
       <li><span>2021</span><div><a href="https://www.coit.es/premios-huawei-la-mejor-trayectoria-academica-en-ingenieria-de-telecomunicacion">{{huawei}}</a></div></li>
       <li><span>2021</span><div><a href="https://www.coit.es/premios-coit-aeit-al-mejor-trabajo-fin-de-master-en-fundamentos-y-tecnologias-basicas-de-la">{{coit}}</a></div></li>
+      {{otherAwards}}
     </ul>
+  </section>
+  <section id="grants">
+    <h2>{{grantsTitle}}</h2>
+    <ul class="trajectory-list">{{grants}}</ul>
+  </section>
+  <section id="projects">
+    <h2>{{projectsTitle}}</h2>
+    <h3>{{ledTitle}}</h3>
+    <ul class="trajectory-list">{{led}}</ul>
+    <h3>{{teamTitle}}</h3>
+    <ul class="trajectory-list">{{team}}</ul>
+    <h3>{{groupsTitle}}</h3>
+    <ul class="dated">{{groups}}</ul>
+    <h3>{{patentTitle}}</h3>
+    <ul class="dated">{{patents}}</ul>
   </section>
   <section id="courses">
     <h2>{{teaching}}</h2>
@@ -40,14 +63,35 @@
     <ul>{{pastUPV}}</ul>
     <h3>{{bookLabel}}</h3>
     <p><a href="{{bookUrl}}" lang="es">{{bookTitle}}</a><br>{{bookAuthors}}</p>
+    <h3>{{doctoralTitle}}</h3>
+    <p>{{doctoralText}}</p>
+    <h3>{{currentProjectsTitle}}</h3>
+    <p>{{currentProjectsText}}</p>
     <h3>{{undergraduate}}</h3>
     <ul class="dated">{{bachelors}}</ul>
     <h3>{{postgraduate}}</h3>
     <ul class="dated">{{masters}}</ul>
+    <h3>{{innovationTitle}}</h3>
+    <p>{{innovationText}}</p>
+    <ul class="trajectory-list">{{innovation}}</ul>
+    <h3>{{educationEventsTitle}}</h3>
+    <ul>{{educationEvents}}</ul>
   </section>
   <section id="publications">
-    <h2>{{publications}}</h2>
+    <h2>{{articlesTitle}}</h2>
     {{journals}}
+  </section>
+  <section id="conferences">
+    <h2>{{conferencesTitle}}</h2>
+    {{conferenceYears}}
+    <h3>{{workshopsTitle}}</h3>
+    <ul>{{workshops}}</ul>
+  </section>
+  <section id="editorial">
+    <h2>{{editorialTitle}}</h2>
+    <p>{{reviewsText}}</p>
+    <h3>{{reviewsTitle}}</h3>
+    <ul class="dated">{{reviews}}</ul>
   </section>
 </main>
 <footer>
@@ -60,4 +104,15 @@
   const printButton = document.querySelector("button");
   printButton.addEventListener("click", () => window.print());
   printButton.hidden = false;
+  const folded = new Set();
+  window.addEventListener("beforeprint", () => {
+    for (const year of document.querySelectorAll("#conferences details:not([open])")) {
+      folded.add(year);
+      year.open = true;
+    }
+  });
+  window.addEventListener("afterprint", () => {
+    for (const year of folded) year.open = false;
+    folded.clear();
+  });
 </script>

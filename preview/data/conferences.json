@@ -1,0 +1,401 @@
+{
+  "research": [
+    {
+      "year": 2026,
+      "venue": "ECOC · Málaga · We4_P22",
+      "title": "High-Baud-Rate Data Transmission Through a Non-Volatile Sb₂Se₃ Phase-Change Switch on Silicon Nitride",
+      "authors": "I. López-Mulet, H. Liu, X. Yu, I. Chakraborty, T. D. Bucio, I. Johnson, J. Parra, P. Sanchis, F. Gardes, P. Petropoulos",
+      "doi": "10.1364/ECEOC.2026.We4_P22"
+    },
+    {
+      "year": 2026,
+      "venue": "Photonics in Switching and Computing (PSC) · València",
+      "title": "Non-volatile phase trimming method based on laser-induced Sb₂Se₃ switching",
+      "authors": "I. López-Mulet, J. Parra, J. García, P. Sanchis",
+      "doi": "10.1109/PSC70689.2026.11805423"
+    },
+    {
+      "year": 2026,
+      "venue": "META",
+      "title": "Single-Particle Study of Spin Crossover Compounds for Reconfigurable Photonic Integration",
+      "authors": "L. Mascaró-Burguera, R. Torres-Cavanillas, A. Regueiro, J. I. Echevarría, E. Coronado, J. Parra, P. Sanchis, J. Hernández-Rueda, E. Pinilla-Cienfuegos"
+    },
+    {
+      "year": 2026,
+      "venue": "AOP",
+      "title": "Phase-Change Materials as an Enabling Platform for Memory-Enabled Silicon Photonics",
+      "authors": "B. Rajeswaran, I. López-Mulet, P. Cerdán, J. Parra, P. Sanchis"
+    },
+    {
+      "year": 2026,
+      "venue": "AOP",
+      "title": "Reconfigurable Optical Switching using Sb₂Se₃ Phase-Change Material",
+      "authors": "I. López-Mulet, P. Cerdán, J. Parra, P. Sanchis"
+    },
+    {
+      "year": 2026,
+      "venue": "Artificial Intelligence Photonics",
+      "title": "Phase-change materials for optical trimming in scalable photonic integrated circuits",
+      "authors": "I. López-Mulet, J. Parra, P. Cerdán, P. Sanchis"
+    },
+    {
+      "year": 2026,
+      "venue": "ECIO · P22.7",
+      "title": "VO₂ technology integration on Si₃N₄/BTO photonic platform",
+      "authors": "B. Rajeswaran, J. Parra, K. Schouteden, J. W. Seo, J.-P. Locquet, J. Fompeyrine, P. Sanchis",
+      "url": "https://opg.optica.org/abstract.cfm?uri=ECIO-2026-P22.7"
+    },
+    {
+      "year": 2026,
+      "venue": "IEEE SiPhotonics",
+      "title": "Hydrogen-doped indium oxide thermo-optic phase shifter for the silicon-nitride platform",
+      "authors": "J. Caso, J. Parra, B. Rajeswaran, P. Sanchis",
+      "doi": "10.1109/SiPhotonics68911.2026.11520748"
+    },
+    {
+      "year": 2026,
+      "venue": "IEEE SiPhotonics",
+      "title": "Scalable and energy-efficient nonlinear activation function using VO₂-silicon integrated photonics",
+      "authors": "J. Parra, K. Schouteden, J.-P. Locquet, P. Sanchis",
+      "doi": "10.1109/SiPhotonics68911.2026.11520732"
+    },
+    {
+      "year": 2025,
+      "venue": "META",
+      "title": "Development of a New Reconfigurable Nanophotonic Platform Based on Spin Modulation",
+      "authors": "L. Mascaró-Burguera, J. Parra, R. Torres-Cavanillas, T. Mengual, L. M. Máñez-Espina, P. Sanchis, A. Díaz-Rubio, E. Pinilla-Cienfuegos"
+    },
+    {
+      "year": 2025,
+      "venue": "OPTOEL",
+      "title": "Next-generation photonic devices enabled by functional materials in silicon photonics",
+      "authors": "J. Parra, I. López-Mulet, J. Caso, J. F. Morcillo, P. Sanchis"
+    },
+    {
+      "year": 2025,
+      "venue": "NanoSeries",
+      "title": "Advanced Reconfigurable Nanophotonic Devices based on Spin Modulation",
+      "authors": "E. Pinilla-Cienfuegos, L. Mascaró-Burguera, L. Mercadé, R. Torres-Cavanillas, J. Parra, P. Sanchis, T. Mengual, A. Díaz-Rubio, J. Hernández-Rueda"
+    },
+    {
+      "year": 2025,
+      "venue": "CEN",
+      "title": "A new approach to reconfigurable photonics based on spin transition compounds",
+      "authors": "L. Mascaró-Burguera, L. M. Máñez-Espina, J. Hernández-Rueda, R. Torres-Cavanillas, J. Parra, P. Sanchis, T. Mengual, A. Díaz-Rubio, E. Pinilla-Cienfuegos"
+    },
+    {
+      "year": 2025,
+      "venue": "ECIO",
+      "title": "All-optical activation function with sub-nanojoule activation energy using VO₂-silicon technology",
+      "authors": "J. Parra, J. F. Morcillo, K. Schouteden, J.-P. Locquet, P. Sanchis",
+      "doi": "10.1007/978-3-032-29673-3_12"
+    },
+    {
+      "year": 2025,
+      "venue": "IEEE SiPhotonics",
+      "title": "Observation of a spiking response in ITO/silicon waveguides",
+      "authors": "J. Caso, J. Parra, P. Sanchis",
+      "doi": "10.1109/SiPhotonics64386.2025.10985734"
+    },
+    {
+      "year": 2025,
+      "venue": "IEEE SiPhotonics",
+      "title": "Sb₂Se₃-based reconfigurable 4×4 Benes switch matrix",
+      "authors": "I. López-Mulet, J. Parra, P. Sanchis",
+      "doi": "10.1109/SiPhotonics64386.2025.10984976"
+    },
+    {
+      "year": 2025,
+      "venue": "SPIE Optics + Optoelectronics",
+      "title": "Phase-change materials for chip-integrated photonics",
+      "authors": "I. López-Mulet, J. F. Morcillo, J. Caso, J. Parra, P. Sanchis",
+      "doi": "10.1117/12.3056665"
+    },
+    {
+      "year": 2024,
+      "venue": "IEEE-NANO",
+      "title": "Enhancing capabilities of silicon photonic integrated devices using transparent conducting oxides",
+      "authors": "P. Sanchis, J. Navarro-Arenas, J. Caso, J. Parra"
+    },
+    {
+      "year": 2024,
+      "venue": "ECIO",
+      "title": "Reconfigurable Silicon Polarization Rotator in the O-Band Using Sb₂Se₃ on the Silicon-on-Insulator Platform",
+      "authors": "J. Parra, J. Navarro-Arenas, A. Griol, P. Sanchis",
+      "doi": "10.1007/978-3-031-63378-2_41"
+    },
+    {
+      "year": 2024,
+      "venue": "ECIO",
+      "title": "Thermo-optical Robustness of Crystalline Sb₂Se₃/Si Waveguides at 1310 nm",
+      "authors": "I. López-Mulet, J. Parra, M. Kovylina, P. Sanchis",
+      "doi": "10.1007/978-3-031-63378-2_71"
+    },
+    {
+      "year": 2024,
+      "venue": "IEEE SiPhotonics",
+      "title": "2-μm-long VO₂/Si device with multilevel-memory response",
+      "authors": "J. J. Seoane, J. Parra, J. Navarro-Arenas, M. Recamán, J.-P. Locquet, P. Sanchis",
+      "doi": "10.1109/SiPhotonics60897.2024.10543830"
+    },
+    {
+      "year": 2024,
+      "venue": "IEEE SiPhotonics",
+      "title": "TCO/Si arrayed modulator device with expanded response in the complex plane",
+      "authors": "J. Navarro-Arenas, N. Salom-Meló, J. J. Seoane, J. Parra, P. Sanchis",
+      "doi": "10.1109/SiPhotonics60897.2024.10543312"
+    },
+    {
+      "year": 2024,
+      "venue": "APS March Meeting",
+      "title": "Novel nanomaterials for reconfigurable photonic devices",
+      "authors": "E. Pinilla-Cienfuegos, Á. Giménez, R. Torres-Cavanillas, J. Navarro-Arenas, J. Parra, P. Sanchis, T. Mengual, A. Díaz-Rubio"
+    },
+    {
+      "year": 2024,
+      "venue": "SPIE OPTO",
+      "title": "Phase change materials for integrated photonics",
+      "authors": "J. Parra, J. J. Seoane, J. Navarro-Arenas, P. Sanchis",
+      "doi": "10.1117/12.3002442"
+    },
+    {
+      "year": 2024,
+      "venue": "SPIE OPTO",
+      "title": "Reconfigurable photonics enabled by functional oxides",
+      "authors": "P. Sanchis, J. Navarro-Arenas, J. J. Seoane, J. Parra",
+      "doi": "10.1117/12.3002429"
+    },
+    {
+      "year": 2023,
+      "venue": "MMM",
+      "title": "Low-power On chip Optical Devices Based on the Integration of Tunable Magnetic Nanomaterials",
+      "authors": "E. Pinilla-Cienfuegos, M. Martí-Carrascosa, J. Navarro-Arenas, R. Torres-Cavanillas, A. García-Regueiro, A. Forment-Aliaga, J. Parra, T. Mengual, P. Sanchis"
+    },
+    {
+      "year": 2023,
+      "venue": "CEN",
+      "title": "Enhanced BTO/SiN platform with VO₂ technology for μm-length amplitude switching",
+      "authors": "J. J. Seoane, J. Parra, J. Navarro-Arenas, P. Sanchis",
+      "url": "https://www.heu-phoenix.eu/results/"
+    },
+    {
+      "year": 2023,
+      "venue": "CEN",
+      "title": "Hybrid Vanadium Dioxide-Silicon Waveguides for Photonic Neural Networks",
+      "authors": "J. Parra, J. F. Morcillo, J. J. Seoane, J. Navarro-Arenas, P. Sanchis"
+    },
+    {
+      "year": 2023,
+      "venue": "CEN",
+      "title": "Multi-Length Array of Complex-Valued Modulators Based on a ITO/Silicon Hybrid Waveguide Electro-optic Configuration",
+      "authors": "J. Navarro-Arenas, N. Salom-Meló, J. Parra, P. Sanchis"
+    },
+    {
+      "year": 2023,
+      "venue": "CEN",
+      "title": "Sb₂Se₃-Silicon Waveguides for Ultra-Low Power Datacom Switches",
+      "authors": "C. Benacloche, J. Parra, J. Navarro-Arenas, P. Sanchis"
+    },
+    {
+      "year": 2023,
+      "venue": "E-MRS Spring Meeting",
+      "title": "New functionalities enabled by phase change materials in silicon devices",
+      "authors": "P. Sanchis, J. Parra, J. Navarro-Arenas"
+    },
+    {
+      "year": 2023,
+      "venue": "ECIO",
+      "title": "Dual phase-amplitude silicon modulator driven by an ENZ transparent conducting oxide",
+      "authors": "J. Navarro-Arenas, J. Parra, P. Sanchis"
+    },
+    {
+      "year": 2023,
+      "venue": "ECIO",
+      "title": "Photonic memory based on VO₂/Si technology",
+      "authors": "J. Parra, J. J. Seoane, J. Navarro-Arenas, M. Recamán, J.-P. Locquet, P. Sanchis"
+    },
+    {
+      "year": 2023,
+      "venue": "IEEE SiPhotonics",
+      "title": "Sb₂Se₃/Si tunable rotator with ultra-compact footprint",
+      "authors": "J. Parra, J. Navarro-Arenas, P. Sanchis",
+      "doi": "10.1109/SiPhotonics55903.2023.10141924"
+    },
+    {
+      "year": 2023,
+      "venue": "GEFES",
+      "title": "Optical bistability based on the integration of a molecular nanomaterial in Silicon Photonics",
+      "authors": "E. Pinilla-Cienfuegos, A. Vicente, J. Parra, J. Navarro-Arenas, P. Sanchis, R. Sanchis-Gual, R. Torres-Cavanillas, M. Giménez-Marqués, E. Coronado"
+    },
+    {
+      "year": 2022,
+      "venue": "MNE Eurosensors",
+      "title": "Enhancing Si₃N₄ grating couplers on an ultralow-loss photonic platform with self-aligned amorphous Si",
+      "authors": "S. Suckow, B. Chmielak, J. Parra, V. Duarte, T. Mengual, M. Á. Piqueras, A. L. Giesecke, M. C. Lemme, P. Sanchis"
+    },
+    {
+      "year": 2022,
+      "venue": "XXXVIII Reunión Bienal de la RSEF",
+      "title": "Optical bistability based on the integration of a molecular nanomaterial in silicon photonics",
+      "authors": "E. Pinilla-Cienfuegos, A. Vicente, J. Parra, J. Navarro-Arenas, P. Sanchis, R. Sanchis-Gual, R. Torres-Cavanillas, M. Giménez-Marqués, E. Coronado"
+    },
+    {
+      "year": 2022,
+      "venue": "ECIO",
+      "title": "Comparative performance evaluation of transparent conducting oxides with moderate mobility for all-optical switching in silicon",
+      "authors": "J. Navarro-Arenas, J. Parra, P. Sanchis"
+    },
+    {
+      "year": 2022,
+      "venue": "ECIO",
+      "title": "Sub-milliwatt and tunable optical power limiters using vanadium dioxide in ultra-compact silicon waveguides",
+      "authors": "J. Parra, J. Navarro-Arenas, J.-P. Locquet, P. Sanchis"
+    },
+    {
+      "year": 2022,
+      "venue": "APS March Meeting",
+      "title": "Optical bistability based on the integration of a molecular nanomaterial in silicon photonics",
+      "authors": "E. Pinilla-Cienfuegos, A. Vicente, J. Parra, J. Navarro-Arenas, P. Sanchis, R. Sanchis-Gual, R. Torres-Cavanillas, M. Giménez-Marqués, E. Coronado"
+    },
+    {
+      "year": 2021,
+      "venue": "IEEE Group IV Photonics",
+      "title": "Fast volatile response in GST/Si waveguides for all-optical modulation",
+      "authors": "J. Parra, A. Santomé, J. Navarro-Arenas, P. Sanchis",
+      "doi": "10.1109/GFP51802.2021.9673955"
+    },
+    {
+      "year": 2021,
+      "venue": "IEEE Group IV Photonics",
+      "title": "Ultrafast all-optical phase switch based on a CdO/Si waveguide",
+      "authors": "J. Navarro-Arenas, M. Ribera, J. Parra, P. Sanchis",
+      "doi": "10.1109/GFP51802.2021.9674017"
+    },
+    {
+      "year": 2021,
+      "venue": "SPPM",
+      "title": "High-performance optical switches based on GST/Si waveguides",
+      "authors": "A. Santomé, H. Urgelles, J. Parra, P. Sanchis"
+    },
+    {
+      "year": 2021,
+      "venue": "SPPM",
+      "title": "Optical switching on silicon photonics with phase change materials",
+      "authors": "P. Sanchis, J. Parra, A. Santomé, M. Ribera, J. Navarro-Arenas"
+    },
+    {
+      "year": 2020,
+      "venue": "IEEE Photonics Conference",
+      "title": "Integrated all-optical VO₂/Si waveguide switch",
+      "authors": "J. Parra, T. Angelova, M. Menghini, P. Homm, J.-P. Locquet, P. Sanchis",
+      "doi": "10.1109/IPC47351.2020.9252428"
+    },
+    {
+      "year": 2020,
+      "venue": "ECIO",
+      "title": "Fabrication of Silicon Nitride PIC by Laser Direct Writing",
+      "authors": "M. Tosi, J. Martínez, R. Peyton, A. Fascizewki, G. Torchia, N. Abadía, J. Parra, P. Sanchis, L. Bulus Rossini, P. A. Costanzo Caso"
+    },
+    {
+      "year": 2020,
+      "venue": "ECIO",
+      "title": "Ultra-compact low-power hybrid VO₂/Si waveguide switch",
+      "authors": "J. Parra, T. Angelova, M. Menghini, P. Homm, J.-P. Locquet, P. Sanchis"
+    },
+    {
+      "year": 2019,
+      "venue": "E-MRS Fall Meeting",
+      "title": "Integration of transparent conducting oxides in photonic circuits for enabling high performance functionalities",
+      "authors": "J. Parra, S. Hernández, B. Garrido, P. Sanchis"
+    },
+    {
+      "year": 2019,
+      "venue": "IEEE Group IV Photonics",
+      "title": "Non-volatile indium tin oxide electro-optic switch",
+      "authors": "J. Parra, I. Olivares, A. Brimont, P. Sanchis",
+      "doi": "10.1109/GROUP4.2019.8853921"
+    },
+    {
+      "year": 2019,
+      "venue": "XXXVII Reunión Bienal de la RSEF",
+      "title": "Indium tin oxide for a new generation of photonic devices",
+      "authors": "J. Parra, P. Sanchis"
+    },
+    {
+      "year": 2019,
+      "venue": "ICTON",
+      "title": "New Molecular-Based Materials for Enabling Electro-Optical Bistability in the Silicon Photonics Platform",
+      "authors": "E. Pinilla-Cienfuegos, J. Parra, A. Brimont, I. Olivares, R. Sanchis-Gual, R. Torres-Cavanillas, P. Sanchis",
+      "doi": "10.1109/ICTON.2019.8840509"
+    },
+    {
+      "year": 2019,
+      "venue": "ECIO",
+      "title": "Non-Volatile and Ultra-Compact Photonic Memory",
+      "authors": "J. Parra, I. Olivares, A. Brimont, J. L. Frieiro, O. Blázquez, S. Hernández, B. Garrido, P. Sanchis"
+    },
+    {
+      "year": 2018,
+      "venue": "ICTON",
+      "title": "Transparent Conducting Oxides for Optoelectronics and Biosensing Applications",
+      "authors": "J. Parra, I. Olivares, J. L. Frieiro, O. Blázquez, S. Hernández, B. Garrido, P. Sanchis",
+      "doi": "10.1109/ICTON.2018.8473979"
+    },
+    {
+      "year": 2018,
+      "venue": "ECIO",
+      "title": "Indium tin oxide heaters for thermo-optic tuning of silicon photonics circuits",
+      "authors": "J. Parra, I. Olivares, J. Hurtado, P. Sanchis"
+    },
+    {
+      "year": 2017,
+      "venue": "ECIO",
+      "title": "Particle Swarm Optimization for Polarization-Independent and Low Loss Grating Couplers",
+      "authors": "J. Parra, P. Sanchis"
+    }
+  ],
+  "workshops": [
+    {
+      "year": 2026,
+      "venue": "Photonic Forge II",
+      "title": "Hydrogen-Doped Indium Oxide Thermo-Optic Phase Shifter for the Silicon-Nitride Platform",
+      "authors": "J. Caso, P. Sanchis, J. Parra",
+      "url": "https://poliphotonics.webs.upv.es/wp-content/uploads/2026/02/Book_of_Abstracts.pdf#page=8"
+    },
+    {
+      "year": 2026,
+      "venue": "Photonic Forge II",
+      "title": "Sb₂Se₃-based reconfigurable 4×4 Benes switch matrix",
+      "authors": "I. López-Mulet, J. Parra, P. Sanchis",
+      "url": "https://poliphotonics.webs.upv.es/wp-content/uploads/2026/02/Book_of_Abstracts.pdf#page=8"
+    },
+    {
+      "year": 2025,
+      "venue": "9th Spanish Workshop in Nanolithography",
+      "title": "Advanced reconfigurable nanophotonic devices based on spin crossover nanomaterials",
+      "authors": "E. Pinilla-Cienfuegos, L. Mascaró-Burguera, L. Mercadé, R. Torres-Cavanillas, J. Parra, P. Sanchis, T. Mengual, A. Díaz-Rubio, J. Hernández-Rueda"
+    }
+  ],
+  "education": [
+    {
+      "year": 2026,
+      "venue": "XII Jornada de Innovación Educativa de la Universitat de València",
+      "title": "Del Bit al link: los proyectos como herramientas de cambio y sus retos educativos",
+      "lang": "es"
+    },
+    {
+      "year": 2024,
+      "venue": "INTED",
+      "title": "Development of a ChatGPT web-based educational chatbot for circuit theory teaching",
+      "authors": "J. Parra, P. Sanchis",
+      "doi": "10.21125/inted.2024.0823"
+    },
+    {
+      "year": 2024,
+      "venue": "INTED",
+      "title": "Integrated evaluation of motivation and learning in circuit theory laboratory: a qualitative and quantitative study",
+      "authors": "J. Parra, P. Sanchis",
+      "doi": "10.21125/inted.2024.0826"
+    }
+  ]
+}

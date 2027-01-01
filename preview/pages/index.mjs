@@ -2,7 +2,8 @@ import { safeExternalUrl } from "../../scripts/site/html.mjs";
 import { profiles } from "../../scripts/site/urls.mjs";
 import { pageLinks, paths } from "../routes.mjs";
 import { adviceFields } from "./advice.mjs";
-import { cvFields, contactFields } from "./profile.mjs";
+import { cvFields } from "./cv.mjs";
+import { contactFields } from "./profile.mjs";
 import { researchFields } from "./research.mjs";
 import { resourceFields, softwareFields } from "./resources.mjs";
 import { teachingFields, teachingRecords } from "./teaching.mjs";
@@ -31,13 +32,13 @@ export async function sectionPages(bundle, shared, data, bibliography, common) {
   const { localeRoot, locale: { code } } = bundle;
   const { teaching, resources } = shared;
   const [cv, contact, advice] = await Promise.all([
-    cvFields(localeRoot, teaching, bibliography.citations, code),
+    cvFields(localeRoot, teaching, bibliography.citations, data.cv, data.conferences, code),
     contactFields(localeRoot),
     adviceFields(localeRoot, data.investigar, code),
   ]);
   const { proposedTopics, ...visit } = contact;
   const guide = teachingFields(teaching, data.teaching, code);
-  const records = teachingRecords(teaching, code);
+  const records = teachingRecords(teaching, data.teaching.supervision, code);
   const biography = data.biography[code];
   const essay = { ...data.libro, ...data.libro[code] };
   const catalogue = resourceFields(resources, code, data.recursos, data["resource-descriptions"]);

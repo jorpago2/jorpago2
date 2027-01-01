@@ -31,14 +31,16 @@ export function currentProgrammes(teaching, guide, code) {
 }
 
 // The CV and teaching page share the same historical courses, book and theses.
-export function teachingRecords(teaching, code) {
+export function teachingRecords(teaching, supervision, code) {
   const { book, thesisGroups } = teaching;
   // The headings identify Jorge as co-supervisor. Each line identifies the student and degree.
   const theses = Object.fromEntries(thesisGroups.map(({ id, entries }) => {
-    const students = entries.map((entry) => ({
+    // The classic records use the first year of the academic session. Firma lists defences.
+    const students = [...(supervision[id] ?? []), ...entries].map((entry) => ({
       ...entry,
+      year: supervision.defenceYears[entry.url.split("/").at(-1)] ?? entry.year,
       metadata: localized(entry.metadata, code, "thesis metadata").replace(/, (?:Codirector|Co-supervisor)$/, ""),
-    }));
+    })).sort((a, b) => b.year - a.year);
     return [id, renderTheses(students, code)];
   }));
   return {
