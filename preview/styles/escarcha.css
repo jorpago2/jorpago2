@@ -42,11 +42,12 @@
     }
     .ice::after {
       color: transparent;
+      -webkit-text-stroke: .004em #073f9c;
       background:
         linear-gradient(to bottom, #b75b23 calc(var(--thaw) - .1em), #bd7340 var(--thaw), transparent calc(var(--thaw) + .18em))
           center / 100% calc(100% + 2 * var(--rim)) no-repeat,
         url("escarcha.svg") 0 0 / 1.65em 1.65em,
-        linear-gradient(172deg, #102743, #276494 38%, #387997 49%, #194674 53%, #0f2441 78%) 0 0 / 100% 1.02em;
+        linear-gradient(180deg, #143492, #035fcd 27%, #007fc7 45%, #0058c6 58%, #142f90 79%) 0 0 / 100% 1.02em;
       background-clip: text;
     }
     @keyframes freeze-title {
