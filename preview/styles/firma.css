@@ -14,6 +14,14 @@ main {
   grid-template-columns: subgrid;
 }
 
+/* Sample a narrower slice of the portrait in each flute, keeping the
+   reflection local and the spectrum on its original path. */
+.cover .glass i::before {
+  transform: scale(-.6, 1.04);
+  filter: grayscale(1) contrast(1.13) blur(clamp(2.5px, .675cqw, 5px));
+}
+.cover .glass i::after { opacity: .9 }
+
 /* Paint the portrait first, then the two panes with their shadows,
    then the text and links. The lower pane spans both rows. */
 @media screen and (forced-colors: none) and ((width < 48rem) or (orientation: portrait)) {

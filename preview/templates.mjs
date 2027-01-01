@@ -43,7 +43,7 @@ function pageHead(name, components) {
   if (name === "firma") {
     return {
       visualAssets: join([optics, panes, sectionLinks]),
-      pageAssets: join([style("firma.css?v=19"), script("prisma.js?v=4")]),
+      pageAssets: join([style("firma.css?v=20"), script("prisma.js?v=4")]),
       bodyAttributes: "",
     };
   }
