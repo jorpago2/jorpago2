@@ -17,7 +17,6 @@ main {
 /* Paint the portrait first, then the two panes with their shadows,
    then the text and links. The lower pane spans both rows. */
 @media screen and (forced-colors: none) and ((width < 48rem) or (orientation: portrait)) {
-  .cover { --paper: #fdefeb }
   main { isolation: isolate }
   figure {
     --overlap: min(1.75svh, .875rem);
