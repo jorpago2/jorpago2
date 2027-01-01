@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-50 -7 1070 810" width="920" height="696">
   <title>ETSE · Universitat de València</title>
-  <desc>TVV · Av. de la Universitat, Burjassot</desc>
+  <desc>L4 · À Punt · Av. de la Universitat, Burjassot</desc>
   <!-- Blender model based on the PNOA orthophoto and UV entrance views:
        https://www.uv.es/patrimonio/Etse/Burjassot-Etse-046.jpg
        https://www.uv.es/fatwireed/userfiles/image/Planol_ETSE.jpg
@@ -14,6 +14,9 @@
       <stop offset=".95" stop-color="#858b91" stop-opacity="0"/>
     </linearGradient>
     <path id="curve" d="M-47 222L-8 393Q20 519 142 550L1000 769"/>
+    <filter id="tram-shadow" y="-75%" height="250%">
+      <feGaussianBlur stdDeviation="3"/>
+    </filter>
     <linearGradient id="spectrum" x1="0" y1="0" x2="0" y2="1">
       <stop stop-color="#334dc0"/>
       <stop offset=".28" stop-color="#60baff"/>
@@ -53,6 +56,11 @@
     <use href="#curve" y="19" stroke-width="1"/>
   </g>
 
+  <!-- The render is centred at ground level, on the straight section of the tracks. -->
+  <rect transform="translate(272 583.2) rotate(14.32)" x="-97" y="-6" width="194" height="16" rx="6"
+        fill="#151723" opacity=".27" filter="url(#tram-shadow)"/>
+  <image href="tram.webp" x="158.1" y="522.9" width="227.8" height="120.6"/>
+
   <!-- The beam points up the ramp underneath block 0. -->
   <g id="interactive">
     <path d="M142 550L157 529" fill="none" stroke="#272831" stroke-width="2.5" stroke-dasharray="4 5"/>
@@ -67,7 +75,7 @@
   <circle cx="142" cy="550" r="15" stroke="#151723" stroke-width="4" fill="#fbfbfa"/>
   <circle cx="142" cy="550" r="7" fill="#151723"/>
   <g fill="#151723" font-family="Arial,sans-serif">
-    <text x="83" y="614" font-size="37">TVV</text>
+    <text x="142" y="614" text-anchor="middle" font-size="37">À Punt</text>
     <text transform="translate(335 657) rotate(14.32)" fill="#414549" font-size="33">Av. de la Universitat</text>
   </g>
 </svg>

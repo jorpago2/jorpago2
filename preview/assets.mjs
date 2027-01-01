@@ -16,8 +16,12 @@ const campusViews = ["etse", "etse-morning", "etse-evening"];
 async function writeCampus(destination) {
   const map = await readFile("preview/artwork/etse.svg", "utf8");
   await Promise.all(campusViews.map(async (name) => {
-    const model = await readFile(`preview/artwork/${name}.webp`);
-    const svg = map.replace('href="etse.webp"', `href="data:image/webp;base64,${model.toString("base64")}"`);
+    const lighting = name.slice("etse".length);
+    let svg = map;
+    for (const model of ["etse", "tram"]) {
+      const image = await readFile(`preview/artwork/${model}${lighting}.webp`);
+      svg = svg.replace(`href="${model}.webp"`, `href="data:image/webp;base64,${image.toString("base64")}"`);
+    }
     await writeFile(path.join(destination, name + ".svg"), svg);
   }));
 }

@@ -132,13 +132,13 @@ test("the campus loads just the Valencia light for each time of day", async (t) 
   }
 });
 
-test("the TVV route fades to the office windows and only replays on request", async (t) => {
+test("the À Punt route fades to the office windows and only replays on request", async (t) => {
   const page = await localPage(t);
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.addInitScript(() => {
     window.routeStarts = 0;
     document.addEventListener("animationstart", (event) => {
-      if (event.animationName === "from-tvv") window.routeStarts++;
+      if (event.animationName === "from-tram") window.routeStarts++;
     });
   });
   await page.goto(home + "contacto/");

@@ -6,11 +6,11 @@
     "save": "Guardar contacto",
     "hours": "Horario de tutorías",
     "floor": "Edificio 2, planta 2",
-    "officeRoute": "Recorrido desde TVV hasta la ubicación aproximada del despacho",
-    "tram": "Tranvía L4, parada TVV",
+    "officeRoute": "Recorrido desde la parada À Punt hasta la ubicación aproximada del despacho",
+    "tram": "Tranvía L4, parada À Punt",
     "directions": "Cómo llegar",
     "mapLabel": "Abrir la ubicación de la ETSE en Google Maps",
-    "drawing": "Vista aérea ilustrada de la ETSE. La entrada está en la avenida de la Universitat, junto a la parada de tranvía TVV."
+    "drawing": "Vista aérea ilustrada de la ETSE. La entrada está en la avenida de la Universitat, junto a la parada de tranvía À Punt."
   },
   "ca": {
     "copy": "Copia el correu",
@@ -19,11 +19,11 @@
     "save": "Guarda el contacte",
     "hours": "Horari de tutories",
     "floor": "Edifici 2, planta 2",
-    "officeRoute": "Recorregut des de TVV fins a la ubicació aproximada del despatx",
-    "tram": "Tramvia L4, parada TVV",
+    "officeRoute": "Recorregut des de la parada À Punt fins a la ubicació aproximada del despatx",
+    "tram": "Tramvia L4, parada À Punt",
     "directions": "Com arribar-hi",
     "mapLabel": "Obri la ubicació de l’ETSE en Google Maps",
-    "drawing": "Vista aèria il·lustrada de l’ETSE. L’entrada és a l’avinguda de la Universitat, al costat de la parada de tramvia TVV."
+    "drawing": "Vista aèria il·lustrada de l’ETSE. L’entrada és a l’avinguda de la Universitat, al costat de la parada de tramvia À Punt."
   },
   "en": {
     "copy": "Copy email address",
@@ -32,10 +32,10 @@
     "save": "Save contact",
     "hours": "Office hours",
     "floor": "Building 2, floor 2",
-    "officeRoute": "Route from TVV to the approximate office location",
-    "tram": "Tram line 4, TVV stop",
+    "officeRoute": "Route from À Punt to the approximate office location",
+    "tram": "Tram line 4, À Punt stop",
     "directions": "Get directions",
     "mapLabel": "Open the School of Engineering in Google Maps",
-    "drawing": "Illustrated aerial view of the School of Engineering. The entrance is on Avinguda de la Universitat, next to the TVV tram stop."
+    "drawing": "Illustrated aerial view of the School of Engineering. The entrance is on Avinguda de la Universitat, next to the À Punt tram stop."
   }
 }
