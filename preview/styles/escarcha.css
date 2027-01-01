@@ -1,29 +1,60 @@
-/* The ice stays still inside the glyphs. Only the edge of the ink moves. */
-@supports (background-clip: text) or (-webkit-background-clip: text) {
-  @media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
-    .nameplate h1 {
-      -webkit-background-clip: text;
-      background-clip: text;
-      background-size: 480% 100%, 1.65em 1.65em, 100% 1.02em;
-      background-repeat: no-repeat, repeat, repeat;
-      animation: freeze-title 3.6s .6s ease-in-out;
-    }
+/* Two diffusion fronts cross the same lettering from different origins. */
+@property --cold-radius {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --warm-radius {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
 
+.ice { display: none }
+@supports (mask-composite: intersect) and (background-clip: text) {
+  @media screen and (forced-colors: none) and (prefers-reduced-motion: no-preference) {
+    .nameplate h1 { position: relative }
+    .ice {
+      display: block;
+      position: absolute;
+      inset: -.28em;
+      visibility: hidden;
+      pointer-events: none;
+      user-select: none;
+      --heat: 84% 29%;
+      mask-image:
+        radial-gradient(circle at 15% 72%, black calc(var(--cold-radius) - .8em), transparent var(--cold-radius)),
+        radial-gradient(circle at var(--heat), transparent calc(var(--warm-radius) - .9em), black var(--warm-radius));
+      mask-composite: intersect;
+      animation: freeze-title 4.8s .6s cubic-bezier(.35, .23, .53, .9);
+    }
+    .ice::before, .ice::after {
+      content: attr(data-title);
+      position: absolute;
+      inset: .28em;
+    }
+    /* Cut the rim into facets without breaking up the letterforms. */
+    .ice::before {
+      color: white;
+      -webkit-text-stroke: .052em #c1eafa;
+      text-shadow: .04em -.065em .035em #84caec, -.05em .043em .028em #61b6e3, 0 .025em .096em #4f9dd2;
+      mask: url("rime.svg") 0 0 / .65em .65em;
+    }
+    .ice::after {
+      color: transparent;
+      background:
+        radial-gradient(circle at var(--heat),
+          #b75b23 calc(var(--warm-radius) - .7em), #bd7340 calc(var(--warm-radius) - .38em), transparent var(--warm-radius)),
+        url("escarcha.svg") 0 0 / 1.65em 1.65em,
+        linear-gradient(172deg, #102743, #276494 38%, #387997 49%, #194674 53%, #0f2441 78%) 0 0 / 100% 1.02em;
+      background-clip: text;
+    }
     @keyframes freeze-title {
-      from, to {
-        background-color: #163758;
-        background-image:
-          linear-gradient(43deg, transparent 30%, #83d2f477 31%, #265b86 33%, var(--ink) 39%),
-          url("escarcha.svg"),
-          linear-gradient(172deg, #102743, #276494 38%, #387997 49%, #194674 53%, #0f2441 78%);
-      }
-      from {
-        background-position: 55% 0, 0 0, 0 0;
-        animation-timing-function: cubic-bezier(.36, .2, .55, .88);
-      }
-      from, 64% { color: transparent }
-      50%, to { background-position: 0 0, 0 0, 0 0 }
-      to { color: var(--ink) }
+      from, to { visibility: visible }
+      from { --cold-radius: 0px }
+      46%, to { --cold-radius: 7.7em }
+      from, 54% { --warm-radius: 0px }
+      to { --warm-radius: 7.7em }
     }
   }
 }
