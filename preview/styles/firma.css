@@ -27,13 +27,7 @@ main {
     align-self: center;
     mask-image: linear-gradient(transparent, black var(--overlap), black calc(100% - var(--overlap)), transparent);
   }
-  .cover.frosted::after { filter: blur(clamp(7px, 2vw, 26px)) saturate(150%) }
-  .cover main::before, .cover main::after {
-    content: "";
-    grid-column: 1;
-    -webkit-backdrop-filter: blur(.25rem);
-    backdrop-filter: blur(.25rem);
-  }
+  main::before, main::after { content: ""; grid-column: 1 }
   main::before { grid-row: 1 }
   main::after { grid-row: 3 / -1 }
   header, .profile, .paths { grid-column: 1; z-index: 1 }
