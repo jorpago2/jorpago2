@@ -8,7 +8,7 @@ La cabecera de la portada usa el [logotipo en una línea sin xano](https://www.u
 
 ## Organización
 
-El punto de entrada sigue siendo [scripts/build.mjs](../scripts/build.mjs). Solo carga [preview/build.mjs](build.mjs) para GitHub Pages y el ensayo local de la UV. El generador escribe HTML estático para los tres idiomas.
+El punto de entrada sigue siendo [scripts/build.mjs](../scripts/build.mjs). Carga [preview/build.mjs](build.mjs) para GitHub Pages, para el ensayo local y cuando la UV tenga seleccionado el diseño Firma. El generador escribe HTML estático para los tres idiomas.
 
 | Para cambiar | Archivo o directorio |
 |---|---|
@@ -76,7 +76,7 @@ Cada página de Firma incluye la dirección pública de su propia imagen `social
 
 Las imágenes de las ediciones del blog toman el título y la fecha de cada traducción. No hay que preparar archivos adicionales al publicar una semana. Las imágenes se generan en `publish/` y no se guardan en Git.
 
-La maqueta y el ensayo local de Firma usan un navegador para generar las imágenes. Si el equipo carece de uno compatible, se puede instalar Chromium con `pnpm exec playwright install chromium`. La compilación habitual de la UV sigue funcionando sin navegador.
+Firma usa un navegador para generar las imágenes. Si el equipo carece de uno compatible, se puede instalar Chromium con `pnpm exec playwright install chromium`. La compilación clásica de la UV sigue funcionando sin navegador.
 
 ## Accesibilidad y carga
 
@@ -97,6 +97,23 @@ pnpm test
 ```
 
 La primera compilación prueba las páginas, los datos de entrada y las ediciones del blog. La prueba opcional con Playwright revisa el diseño a distintos anchos, la navegación con teclado y la estabilidad del texto cuando las figuras tardan en llegar. Utiliza archivos locales y simula la respuesta de las editoriales. La última compilación vuelve a dejar en `publish/jorpago2/` la versión habitual de la UV. Estos comandos no suben archivos a ningún servidor.
+
+## Integración con la publicación semanal
+
+[uv-layout.json](../scripts/site/uv-layout.json) contiene la única opción que determina el diseño de la UV. El generador y las pruebas de publicación consultan [target.mjs](../scripts/site/target.mjs). Se mantiene seleccionado `classic`.
+
+| Contexto | Salida local |
+|---|---|
+| Compilación normal con `classic` | Web actual en `publish/jorpago2/` |
+| Compilación normal con `firma` | Firma con las direcciones de la UV en `publish/jorpago2/` |
+| GitHub Pages con `SITE_PREVIEW=true` | Espejo y maqueta excluidos de la indexación en `publish/jorpago2/` |
+| Ensayo explícito con `--firma-uv` | Firma en una carpeta temporal nueva, incluso si está activa la variable de GitHub |
+
+Para comprobar la integración se ejecuta `pnpm test:uv`. En una copia temporal se simula la llegada de una semana en los tres idiomas, se construye Firma, se comprueba que la validación detecta una reseña dañada y una traducción ausente, y se reconstruye el diseño clásico con esa misma semana. La prueba utiliza las dos órdenes locales del publicador y prescinde de credenciales, SFTP y borradores privados.
+
+El importador sigue produciendo los fragmentos y el índice de cada idioma. [site.test.mjs](../tests/site.test.mjs) comprueba los archivos que se van a publicar. Ambos diseños conservan las [comprobaciones editoriales](../tests/weekly.mjs). Para Firma se validan también las fechas de los tres idiomas, las referencias, las figuras, la última edición, el archivo, las ediciones contiguas, los alias, los canales RSS, el buscador y el sitemap.
+
+El futuro cambio de diseño se hace en el campo `layout` del fichero de configuración. Fuera de GitHub Pages, con `SITE_PREVIEW` desactivada, `pnpm test` permite revisar el resultado local antes de publicar. Una vez seleccionado `firma`, el siguiente despliegue habitual de la UV lo usará en todas las páginas. Volver a `classic` cambia la siguiente compilación. La restauración del servidor a partir de una copia de seguridad es una operación aparte.
 
 ## Ensayo local de las direcciones de la UV
 

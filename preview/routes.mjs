@@ -4,7 +4,7 @@ const folders = { es: "", en: "en/", ca: "va/" };
 export const previewOrigin = "https://jorpago2.github.io";
 export const previewRoot = SITE_BASE_PATH + "/maqueta/";
 
-// Paths are independent of titles. The UV rehearsal remaps these to the
+// Paths are independent of titles. The UV build remaps these to the
 // existing localized slugs, including the original URLs of weekly editions.
 export const paths = {
   firma: "firma/",

@@ -23,31 +23,31 @@ async function writePage(folder, html) {
 
 // Two targets share the same localized views. Only GitHub Pages includes
 // earlier designs. Neither target writes into content/.
-export async function buildSitePreview(bundles, shared, { outputRoot, rehearsal }) {
-  const root = rehearsal ? path.join(outputRoot, "assets", "firma") : path.join(outputRoot, "maqueta");
+export async function buildFirma(bundles, shared, { outputRoot, forUV }) {
+  const root = forUV ? path.join(outputRoot, "assets", "firma") : path.join(outputRoot, "maqueta");
   const [templates, data, legacy] = await Promise.all([
     loadTemplates(),
     readDirectory("preview/data", ".json"),
-    rehearsal ? null : readDirectory("preview/legacy", ".html"),
+    forUV ? null : readDirectory("preview/legacy", ".html"),
   ]);
   const locales = bundles.map(({ locale }) => locale);
   const papers = bibliography(shared.publications, data["publication-records"]);
   const { articles } = shared.weeklyResearch;
   const sizeFigures = figureLayout(articles, data["blog-figure-sizes"]);
-  const uv = rehearsal ? await import("./uv.mjs") : null;
+  const uv = forUV ? await import("./uv.mjs") : null;
   const reviews = [];
   const cards = [];
   const photos = new Map();
   const draft = [];
 
-  if (!rehearsal) await writeAssets(root);
+  if (!forUV) await writeAssets(root);
   for (const bundle of bundles) {
     const { code } = bundle.locale;
     const common = commonFields(bundle, data);
     const [sections, blog] = await Promise.all([
       sectionPages(bundle, shared, data, papers, common),
       blogPages(bundle, {
-        labels: data.blog[code], search: data.recursos[code], articles, sizeFigures, rehearsal, blogTitle: common.blog,
+        labels: data.blog[code], search: data.recursos[code], articles, sizeFigures, forUV, blogTitle: common.blog,
       }),
     ]);
     reviews.push(...blog.reviews);
@@ -55,20 +55,20 @@ export async function buildSitePreview(bundles, shared, { outputRoot, rehearsal 
     if (uv) {
       for (const view of views) uv.registerFirmaPage(bundle, view);
     }
-    const seo = localeSeo({ bundle, data, shared, papers, views, rehearsal });
+    const seo = localeSeo({ bundle, data, shared, papers, views, forUV });
     await writeFeed(outputRoot, seo.blog, seo.issues);
     for (const page of views) {
       const url = previewUrl(page.path, code);
       const metadata = seo.metadata(page);
-      const folder = rehearsal
+      const folder = forUV
         ? path.join(outputRoot, new URL(metadata.url).pathname.slice(SITE_BASE_PATH.length))
         : path.join(root, directory(page.path, code));
       const card = shareCard(page, bundle, common, metadata.url, folder);
-      const head = rehearsal ? {} : { title: metadata.title, metadata: "\n    " + previewMetadata(card, metadata) };
+      const head = forUV ? {} : { title: metadata.title, metadata: "\n    " + previewMetadata(card, metadata) };
       const rendered = renderPage(page, common, locales, templates, head);
       const html = page.name === "teaching" || page.name === "biography" ? responsivePhotos(rendered, photos) : rendered;
       cards.push({ ...card, html });
-      if (rehearsal) {
+      if (forUV) {
         draft.push({ page: bundle.pagesById.get(sourceId(page)), url, html, seo: metadata,
           sharing: sharing(card, metadata, "assets/firma") });
       } else {
@@ -85,7 +85,7 @@ export async function buildSitePreview(bundles, shared, { outputRoot, rehearsal 
 
   await buildBlogIndex(reviews, root);
   if (uv) await uv.prepareFirma(draft, outputRoot, SITE_BASE_PATH);
-  await writeNotFound(bundles, outputRoot, rehearsal);
+  await writeNotFound(bundles, outputRoot, forUV);
   const { renderShareImages } = await import("./share.mjs");
   await renderShareImages(root, cards, outputRoot, photos);
 }

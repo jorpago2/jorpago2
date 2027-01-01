@@ -30,13 +30,13 @@ const types = {
   resources: "CollectionPage", software: "CollectionPage", blog: "CollectionPage",
 };
 
-export function localeSeo({ bundle, data, shared, papers, views, rehearsal }) {
+export function localeSeo({ bundle, data, shared, papers, views, forUV }) {
   const { locale, strings, pagesById } = bundle;
   const { code } = locale;
   const profile = data.profile[code];
   const descriptions = data["uv-descriptions"][code];
   const source = (view) => pagesById.get(sourceId(view));
-  const address = (view) => rehearsal
+  const address = (view) => forUV
     ? canonicalUrl(source(view).slug, locale)
     : previewOrigin + previewUrl(view.path, code);
   const section = (name) => address({ name, path: paths[name] });

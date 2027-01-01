@@ -30,7 +30,7 @@ export async function writeAssets(destination, files) {
   await mkdir(destination, { recursive: true });
   await Promise.all([writeBase(destination), writeCampus(destination)]);
   if (files) {
-    // The local UV rehearsal includes only the assets referenced by Firma.
+    // The UV version includes only the assets referenced by Firma.
     for (const file of files) {
       if (file === "firma-base.css" || campusViews.some((name) => file === name + ".svg")) continue;
       const folder = file.endsWith(".css") ? "styles" : file.endsWith(".js") ? "scripts" : "static";

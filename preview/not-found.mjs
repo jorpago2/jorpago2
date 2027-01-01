@@ -8,12 +8,12 @@ import { render } from "./templates.mjs";
 
 // Error documents also load at arbitrary nested addresses. Use absolute paths,
 // keep the failed address in the browser and never redirect to a successful page.
-export async function writeNotFound(bundles, outputRoot, rehearsal) {
+export async function writeNotFound(bundles, outputRoot, forUV) {
   const source = await readFile("preview/templates/not-found.html", "utf8");
-  const assets = rehearsal ? "assets/firma" : "maqueta";
+  const assets = forUV ? "assets/firma" : "maqueta";
   const root = SITE_BASE_PATH + "/";
   const targets = bundles.map(({ locale, strings }) => {
-    const folder = rehearsal
+    const folder = forUV
       ? (locale.path ? locale.path + "/" : "")
       : "maqueta/" + directory(paths.firma, locale.code);
     return { ...locale, strings, folder, home: root + folder };
@@ -27,6 +27,6 @@ export async function writeNotFound(bundles, outputRoot, rehearsal) {
     }, "404");
     await mkdir(path.join(outputRoot, folder), { recursive: true });
     await writeFile(path.join(outputRoot, folder, "404.html"), html);
-    if (!rehearsal && code === "es") await writeFile(path.join(outputRoot, "404.html"), html);
+    if (!forUV && code === "es") await writeFile(path.join(outputRoot, "404.html"), html);
   }
 }

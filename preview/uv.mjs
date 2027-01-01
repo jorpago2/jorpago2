@@ -2,7 +2,7 @@ import path from "node:path";
 import { writeAssets } from "./assets.mjs";
 import { sourceId } from "./routes.mjs";
 
-// The ordinary UV build and GitHub Pages never import this module.
+// Only the Firma version for UV and its local rehearsal use this module.
 const bookSlugs = { es: "libro", ca: "llibre", en: "book" };
 
 export function registerFirmaPage(bundle, entry) {

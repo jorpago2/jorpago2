@@ -3,7 +3,7 @@ import path from "node:path";
 
 export const SITE_BASE_PATH = "/jorpago2";
 export const SITE_ORIGIN = "https://www.uv.es";
-export const IS_PREVIEW = process.env.SITE_PREVIEW === "true";
+export { IS_PREVIEW } from "../scripts/site/target.mjs";
 export const OUTPUT_ROOT = path.resolve("publish", "jorpago2");
 export const localeConfig = JSON.parse(await readFile(path.resolve("content", "locales.json"), "utf8"));
 export const defaultLocale = localeConfig.locales.find(

@@ -7,7 +7,7 @@ import { paths, previewUrl } from "../routes.mjs";
 import { editionContent, featuredCard } from "./presentation.mjs";
 import { blogReviews } from "./search.mjs";
 
-function archiveByMonth(posts, code, editionUrl, rehearsal) {
+function archiveByMonth(posts, code, editionUrl, forUV) {
   const format = (options) => new Intl.DateTimeFormat(code, { ...options, timeZone: "UTC" });
   const month = format({ month: "long", year: "numeric" });
   const date = format({ day: "numeric", month: "short" });
@@ -23,7 +23,7 @@ function archiveByMonth(posts, code, editionUrl, rehearsal) {
     </a></li>`);
   }
   return [...months].map(([key, { label, links }], index) => {
-    const anchor = rehearsal ? ` id="archive-${key}"` : "";
+    const anchor = forUV ? ` id="archive-${key}"` : "";
     return `<details${anchor}${index === 0 ? " open" : ""}><summary><span>${label}</span></summary><ul>${links.join("")}</ul></details>`;
   }).join("\n");
 }
@@ -41,7 +41,7 @@ function leaves(count) {
 }
 
 // Consume the published posts and the shared archive's credited card, read-only.
-export async function blogPages(bundle, { labels, search, articles, sizeFigures, rehearsal, blogTitle }) {
+export async function blogPages(bundle, { labels, search, articles, sizeFigures, forUV, blogTitle }) {
   const { locale, localeRoot, pages, strings } = bundle;
   const { code } = locale;
   const posts = weeklyPosts(pages);
@@ -68,7 +68,7 @@ export async function blogPages(bundle, { labels, search, articles, sizeFigures,
   }));
   const reviews = editions.flatMap(({ fields }, i) => {
     const post = posts[i];
-    const url = rehearsal ? route(post.slug, locale) : editionUrl(post);
+    const url = forUV ? route(post.slug, locale) : editionUrl(post);
     return blogReviews(fields.edition, url, code, post.weekStart);
   });
   const archive = {
@@ -81,7 +81,7 @@ export async function blogPages(bundle, { labels, search, articles, sizeFigures,
       clearSearch: search.clearSearch,
       showResults: search.showResults,
       noMatches: search.noMatches,
-      archive: archiveByMonth(older, code, editionUrl, rehearsal),
+      archive: archiveByMonth(older, code, editionUrl, forUV),
     },
   };
   return { pages: [archive, ...editions], reviews };

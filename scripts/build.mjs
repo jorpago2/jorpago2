@@ -6,11 +6,10 @@ import { SITE_BASE_PATH, SITE_ORIGIN, canonicalUrl, route } from "./site/urls.mj
 import { personSchemaData, PROFILE_IMAGE_PATH } from "./site/identity.mjs";
 import { conciseDescription, escapeHtml, externalLinksInNewTab, localized, requiredArray, safeExternalUrl } from "./site/html.mjs";
 import { renderCourses, renderTheses } from "./site/teaching.mjs";
+import { FIRMA_UV, IS_PREVIEW, IS_REHEARSAL } from "./site/target.mjs";
 
 // An explicit rehearsal always goes to a new temporary directory, never publish/.
-const FIRMA_UV = process.argv.includes("--firma-uv");
-const IS_PREVIEW = !FIRMA_UV && process.env.SITE_PREVIEW === "true";
-const OUTPUT_ROOT = FIRMA_UV
+const OUTPUT_ROOT = IS_REHEARSAL
   ? path.join(await mkdtemp(path.join(tmpdir(), "firma-uv-")), "jorpago2")
   : path.resolve("publish", "jorpago2");
 const CONTENT_ROOT = path.resolve("content");
@@ -442,7 +441,7 @@ async function main() {
   const [localeBundles, sharedData] = await Promise.all([loadLocaleBundles(), loadSharedData()]);
   const socialImagePath = path.join(CONTENT_ROOT, "og.png");
 
-  if (!FIRMA_UV) await rm(OUTPUT_ROOT, { recursive: true, force: true });
+  if (!IS_REHEARSAL) await rm(OUTPUT_ROOT, { recursive: true, force: true });
   await mkdir(path.join(OUTPUT_ROOT, "assets"), { recursive: true });
   await cp(path.join(CONTENT_ROOT, "media"), path.join(OUTPUT_ROOT, "assets", "media"), {
     recursive: true,
@@ -452,10 +451,10 @@ async function main() {
   await cp(path.join(CONTENT_ROOT, "github-profile.jpg"), path.join(OUTPUT_ROOT, "assets", "github-profile.jpg"));
   await cp(socialImagePath, path.join(OUTPUT_ROOT, "assets", "og.png"));
 
-  // The weekly and ordinary UV builds do not load Firma, Pagefind or Playwright.
+  // The classic UV build stays independent of Pagefind and Playwright.
   if (IS_PREVIEW || FIRMA_UV) {
-    const { buildSitePreview } = await import("../preview/build.mjs");
-    await buildSitePreview(localeBundles, sharedData, { outputRoot: OUTPUT_ROOT, rehearsal: FIRMA_UV });
+    const { buildFirma } = await import("../preview/build.mjs");
+    await buildFirma(localeBundles, sharedData, { outputRoot: OUTPUT_ROOT, forUV: FIRMA_UV });
   }
 
   for (const bundle of localeBundles) {
