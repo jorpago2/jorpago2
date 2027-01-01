@@ -28,7 +28,7 @@ main {
     mask-image: linear-gradient(transparent, black var(--overlap), black calc(100% - var(--overlap)), transparent);
   }
   main::before, main::after {
-    --radius: .25rem;
+    --radius: 6px;
     content: "";
     grid-column: 1;
     pointer-events: none;
