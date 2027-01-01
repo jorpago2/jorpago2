@@ -27,6 +27,14 @@
       <stop offset="1" stop-color="#fff" stop-opacity="0"/>
     </linearGradient>
     <clipPath id="beam"><path d="M0 -3L90 -14V14L0 3Z"/></clipPath>
+    <!-- Feather the edge of the site only. Keep the ramp, rails and type crisp. -->
+    <filter id="soft-edge" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="15"/>
+    </filter>
+    <mask id="site" maskUnits="userSpaceOnUse" x="-50" y="-7" width="1070" height="810">
+      <path fill="white" filter="url(#soft-edge)"
+        d="M236 49L388 88 429 52 743 131 759 181 964 235 718 613 282 500 222 499 162 481 112 453Q10 426 47 357Z"/>
+    </mask>
     <style>
       @media (prefers-reduced-motion: no-preference) {
         .glint { animation: pass 1.8s .25s cubic-bezier(.26,.64,.34,1) both }
@@ -35,7 +43,7 @@
     </style>
   </defs>
 
-  <image href="etse.webp" x="-38" y="-18" width="1040" height="704.167"/>
+  <image href="etse.webp" x="-38" y="-18" width="1040" height="704.167" mask="url(#site)"/>
   <g fill="none" stroke="url(#rail)">
     <use href="#curve" y="-3" stroke-width="1.7"/>
     <use href="#curve" y="3" stroke-width="1.7"/>

@@ -27,8 +27,21 @@ if (navigator.clipboard?.writeText) {
   });
 }
 
+// Keep the heading as ordinary text until the map control is available.
+const heading = document.querySelector("#office-title");
+const office = heading.textContent;
+const route = document.createElement("button");
+route.type = "button";
+route.textContent = office;
+route.title = heading.dataset.route;
+route.setAttribute("aria-label", office + " · " + route.title);
+route.setAttribute("aria-pressed", "false");
+route.addEventListener("click", () => {
+  route.setAttribute("aria-pressed", String(route.getAttribute("aria-pressed") !== "true"));
+});
+heading.replaceChildren(route);
+
 // Generate the vCard locally so the published files retain the split email address.
-const office = document.querySelector("#office-title").textContent;
 const floor = document.querySelector(".floor").textContent.replaceAll(",", "\\,");
 const card = [
   "BEGIN:VCARD",

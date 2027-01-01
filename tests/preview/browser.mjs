@@ -88,6 +88,29 @@ test("all Firma layouts keep the banner clickable and the heading below it", asy
   }
 });
 
+test("the office toggles the TVV route without replacing the map link or moving the page", async (t) => {
+  const page = await localPage(t);
+  for (const suffix of ["", "en/", "va/"]) {
+    await page.goto(home + "contacto/" + suffix);
+    await page.evaluate(() => document.fonts.ready);
+    const office = page.locator("#office-title button");
+    const map = page.locator(".campus");
+    const overlay = map.locator(".campus-route");
+    const opacity = () => overlay.evaluate((svg) => getComputedStyle(svg).opacity);
+    const before = await map.boundingBox();
+    assert.equal(await opacity(), "0");
+    await office.click();
+    assert.equal(await office.getAttribute("aria-pressed"), "true");
+    assert.equal(await opacity(), "1");
+    assert.equal(await overlay.evaluate((svg) => svg.getAnimations({ subtree: true }).length), 0);
+    assert.equal(await map.getAttribute("href"), await page.locator(".travel a").getAttribute("href"));
+    assert.deepEqual(await map.boundingBox(), before);
+    await office.press("Space");
+    assert.equal(await office.getAttribute("aria-pressed"), "false");
+    assert.equal(await opacity(), "0");
+  }
+});
+
 test("late figures leave the following text in place on mobile and desktop", async (t) => {
   const { promise, resolve } = Promise.withResolvers();
   const page = await localPage(t, async (route) => {

@@ -59,7 +59,7 @@ function pageHead(name, components) {
     };
   }
   const assets = {
-    contact: [style("contact.css?v=4"), script("contact.js"), script("sections.js")],
+    contact: [style("contact.css?v=5"), script("contact.js?v=2"), script("sections.js")],
     resources: [style("search.css"), style("recursos.css?v=4"), sectionLinks, script("recursos.js")],
     essay: [style("libro.css?v=5")],
     blog: [style("blog.css?v=7"), style("search.css"), script("blog-search.js", 'type="module"'), script("blog.js?v=3")],
@@ -110,6 +110,7 @@ export function renderPage(page, common, locales, templates, head = {}) {
     fields.siblings = siblings(name, fields);
     fields.academicFooter = component("academic-footer");
   }
+  if (name === "contact") fields.campusRoute = component("campus-route");
   if (name === "blog" || name === "edition") fields.blogFooter = component("blog-footer");
   const source = pages[name]?.replace(/<template data-locale="(\w+)">([\s\S]*?)<\/template>/g,
     (_, option, text) => option === lang ? text : "");

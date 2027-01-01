@@ -60,9 +60,13 @@ Cada edición usa el título editorial y una descripción de frases completas. E
 
 Cada página anuncia el canal de su idioma en la cabecera. Los enlaces del canal apuntan a su propio entorno. El identificador de cada edición se conserva al pasar de GitHub a la UV.
 
-## Iconos e imágenes al compartir
+## Contacto
 
 La vista de la ETSE en Contacto se ha renderizado en Blender a partir de la ortofoto del PNOA, el [plano del nivel 1](https://www.uv.es/preven/Prevencio/Aforament/ETSEval.pdf#page=2) y las [fotografías de la entrada](https://www.uv.es/patrimonio/Etse/Burjassot-Etse-046.jpg). La imagen con fondo transparente está en `artwork/etse.webp`. Los rótulos, la indicación del acceso y el reflejo animado se editan en `artwork/etse.svg`. La compilación integra ambos en un único SVG autónomo para la página, el cristal de fondo y la imagen para compartir.
+
+El título del despacho activa un recorrido orientativo desde TVV hasta el edificio 2. La luz recorre la segunda planta sin señalar una puerta concreta. El trazado de [campus-route.html](templates/components/campus-route.html) comparte las coordenadas de [etse.svg](artwork/etse.svg). Si cambia la cámara, hay que alinear ambos dibujos y la máscara del perímetro. La ilustración sigue enlazando a Google Maps.
+
+## Iconos e imágenes al compartir
 
 Cada página de Firma en GitHub Pages incluye la dirección pública de su propia imagen `social.jpg` de 1200 × 630 píxeles. La compilación con `SITE_PREVIEW=true` usa Playwright y la plantilla `templates/share.html` para generarlas con las fuentes y los recursos locales. El icono vectorial `static/firma.svg` también se exporta en PNG a 32 y 180 píxeles.
 
