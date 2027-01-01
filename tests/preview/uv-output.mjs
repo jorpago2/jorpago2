@@ -97,6 +97,7 @@ export async function checkFirmaOutput(root) {
     }
   }
   for (const asset of assets) await access(path.join(root, asset));
+  for (const texture of ["escarcha.svg", "rime.svg"]) await access(path.join(root, "assets/firma", texture));
   const { locales } = await json("content/locales.json");
   const search = JSON.parse(await file("assets/firma/pagefind/pagefind-entry.json"));
   const { articles } = await json("content/data/weekly-research-2026.json");
@@ -116,6 +117,8 @@ export async function checkFirmaOutput(root) {
     schedule ??= dates;
     assert.deepEqual(dates, schedule, `Weekly translations differ for ${locale.code}`);
     const archive = documents.get(blogUrl);
+    assert.ok(archive.includes(`href="${prefix}assets/firma/escarcha.css`));
+    assert.match(archive, /<h1>([^<]+)<span class="ice" aria-hidden="true" data-title="\1"><\/span><\/h1>/);
     const latest = archive.split('<section class="archive"')[0];
     assert.ok(documents.get(byId("home")).includes(`href="${blogUrl}"`));
     assert.deepEqual([...archive.matchAll(/<time datetime="([^"]+)"/g)].map(([, date]) => date),
