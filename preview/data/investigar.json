@@ -1,164 +1,149 @@
 {
   "es": {
-    "title": "Investigar",
+    "title": "Formación investigadora",
     "sitePhoto": "Parc Científic de la Universitat de València, en Paterna",
-    "intro": "Una fibra lleva la luz del láser hasta un chip. Hoy el detector marca la mitad que ayer. ¿Qué comprobarías primero?",
-    "first": "Empezar",
+    "intro": "El trabajo de fin de grado o de máster puede ser el primer contacto con la investigación.",
+    "first": "Iniciación",
     "phd": "Doctorado",
     "career": "Carrera",
-    "startTitle": "La primera medida",
-    "startA": "Yo dejaría la fibra quieta. Imagina que la mueves un poco y recuperas la señal.",
-    "startB": "¿Cómo sabes que la señal no habría vuelto sola?",
-    "startC": "Repetiría la medida sin tocar el montaje. Durante una hora registraría a la vez la potencia a la salida del láser y la que llega al detector. ¿Se parecen las dos curvas?",
-    "invitation": "Una pregunta así puede ser el punto de partida de un TFG o un TFM.",
-    "projectsLink": "Ver temas de TFG y TFM",
-    "reading": "Una lectura",
-    "phdTitle": "Hacer la tesis",
-    "phdIntro": "Antes de elegir grupo, hablaría con alguien que esté haciendo la tesis allí. Le preguntaría qué ocurrió la última vez que un experimento salió mal y con quién pudo comentarlo.",
-    "phdNote": "Estas respuestas recogen mi experiencia en España. Para las condiciones de una plaza, consulta la convocatoria, el contrato y el convenio aplicable.",
-    "answers": [
-      "Mira las ofertas de trabajo que te interesan y fíjate en qué tareas describen. Diseñar experimentos, interpretar resultados ambiguos o desarrollar un método de medida son parte del trabajo diario en muchos equipos de I+D. Durante la tesis puedes aprender a hacerlo y guardar ejemplos concretos para una entrevista.",
-      "Pregunta qué intentarías medir los primeros meses, con qué equipos contarías y con quién revisarías los resultados. Averigua también cómo se acuerdan las autorías, con qué frecuencia os reuniréis y qué han hecho después quienes ya terminaron.",
-      "Hay contratos asociados a proyectos y convocatorias estatales, autonómicas y de las propias universidades. Si estás en el máster, empieza a hablar con los grupos con tiempo. Averigua qué financiación tienen concedida, cuándo podrías incorporarte y qué ocurriría si la ayuda que solicitas tarda en resolverse. La convocatoria FPU de 2025 se incluye como ejemplo.",
-      "En un contrato predoctoral, revisa la jornada, los permisos y las vacaciones en el convenio aplicable. Pregunta al grupo cómo se organizan los turnos de laboratorio, las estancias y la docencia. Es más fácil aclararlo antes de aceptar la plaza.",
-      "Explicar a otra persona qué has hecho y qué te falta por entender. Un buen cuaderno de laboratorio permite repetir una medida meses después, incluso si quien la hizo ya se ha ido del grupo. Ese mismo hábito ayuda a escribir y a trabajar en equipo."
+    "startTitle": "Iniciación a la investigación",
+    "startA": "Un primer proyecto puede consistir en reproducir un resultado publicado, comparar dos métodos de medida o contrastar una simulación con datos de laboratorio.",
+    "startB": "La bibliografía ayuda a delimitar el problema. El informe describe el método y las condiciones del estudio con suficiente detalle para que otro equipo pueda repetirlo. La discusión de los resultados incluye las incertidumbres y los límites de las conclusiones.",
+    "projectsLink": "Temas de TFG y TFM",
+    "reading": "Lectura",
+    "phdTitle": "Doctorado",
+    "phdIntro": "La tesis doctoral recoge una investigación original. El plan de investigación define los objetivos, los métodos y el calendario de trabajo.",
+    "phdTopics": [
+      {
+        "title": "Tema y dirección de tesis",
+        "text": "El alcance del proyecto, la experiencia del grupo y el acceso a datos o equipos condicionan la elección del tema. Con la dirección de tesis se acuerdan el ritmo de las reuniones y la forma de revisar los resultados."
+      },
+      {
+        "title": "Financiación",
+        "text": "En España hay contratos predoctorales vinculados a proyectos y ayudas de universidades, comunidades autónomas y organismos estatales. Las ayudas de Formación de Profesorado Universitario (FPU) son un ejemplo."
+      },
+      {
+        "title": "Condiciones de trabajo",
+        "text": "La convocatoria, el contrato y el convenio aplicable precisan las condiciones de cada plaza. Entre ellas figuran la duración del contrato, la retribución y la jornada."
+      },
+      {
+        "title": "Documentación y autoría",
+        "text": "El registro de los datos, el código y los procedimientos permite revisar un análisis meses después. En los trabajos en colaboración, la autoría refleja la contribución de cada participante."
+      }
     ],
-    "careerTitle": "La carrera investigadora",
-    "careerIntro": "En 2019, durante la tesis, propusimos una memoria que se escribía con electricidad y se leía con luz. Cinco años después usamos luz para las dos cosas.",
-    "examples": "Ejemplos de criterios y convocatorias",
-    "moreResearch": "Mis líneas de investigación"
+    "careerTitle": "Carrera investigadora",
+    "careerNotes": [
+      {
+        "title": "Universidades y centros de investigación",
+        "text": "Los contratos posdoctorales permiten profundizar en una línea de trabajo o iniciar otra. En la universidad, la investigación suele combinarse con la docencia y la dirección de trabajos académicos."
+      },
+      {
+        "title": "Empresas y centros tecnológicos",
+        "text": "En un equipo de I+D, la investigación puede abarcar desde el estudio de un material hasta el diseño de un prototipo o la evaluación de su fiabilidad."
+      },
+      {
+        "title": "Otras salidas profesionales",
+        "text": "La formación científica también tiene aplicación en la gestión de proyectos, la transferencia de tecnología y la evaluación de propuestas de investigación."
+      }
+    ],
+    "examples": "Documentación y ejemplos de convocatorias"
   },
   "ca": {
-    "title": "Investigar",
+    "title": "Formació investigadora",
     "sitePhoto": "Parc Científic de la Universitat de València, a Paterna",
-    "intro": "Una fibra porta la llum del làser fins a un xip. Hui el detector marca la meitat que ahir. Què comprovaries primer?",
-    "first": "Començar",
+    "intro": "El treball de fi de grau o de màster pot ser el primer contacte amb la investigació.",
+    "first": "Iniciació",
     "phd": "Doctorat",
     "career": "Carrera",
-    "startTitle": "La primera mesura",
-    "startA": "Jo deixaria la fibra quieta. Imagina que la mous un poc i recuperes el senyal.",
-    "startB": "Com saps que el senyal no hauria tornat tot sol?",
-    "startC": "Repetiria la mesura sense tocar el muntatge. Durant una hora registraria alhora la potència a l’eixida del làser i la que arriba al detector. S’assemblen les dues corbes?",
-    "invitation": "Una pregunta així pot ser el punt de partida d’un TFG o d’un TFM.",
-    "projectsLink": "Veure temes de TFG i TFM",
-    "reading": "Una lectura",
-    "phdTitle": "Fer la tesi",
-    "phdIntro": "Abans de triar grup, parlaria amb algú que hi estiga fent la tesi. Li preguntaria què va passar l’última vegada que un experiment va eixir malament i amb qui ho va poder comentar.",
-    "phdNote": "Aquestes respostes recullen la meua experiència a Espanya. Per a conéixer les condicions d’una plaça, consulta la convocatòria, el contracte i el conveni aplicable.",
-    "answers": [
-      "Mira les ofertes de treball que t’interessen i fixa’t en les tasques que descriuen. Dissenyar experiments, interpretar resultats ambigus o desenvolupar un mètode de mesura són tasques habituals en molts equips d’R+D. Durant la tesi pots aprendre a fer-les i guardar exemples concrets per a una entrevista.",
-      "Pregunta què intentaries mesurar els primers mesos, de quins equips disposaries i amb qui revisaries els resultats. Informa’t també de com s’acorden les autories, amb quina freqüència vos reunireu i què han fet després els qui ja han acabat.",
-      "Hi ha contractes associats a projectes i convocatòries estatals, autonòmiques i de les universitats. Si estàs fent el màster, comença a parlar amb els grups amb temps. Informa’t del finançament que ja tenen concedit, de quan t’hi podries incorporar i de què passaria si l’ajuda que demanes tardara a resoldre’s. La convocatòria FPU de 2025 s’inclou com a exemple.",
-      "Si tens un contracte predoctoral, revisa la jornada, els permisos i les vacances en el conveni aplicable. Pregunta al grup com s’organitzen els torns de laboratori, les estades i la docència. És més fàcil aclarir-ho abans d’acceptar la plaça.",
-      "Explicar a una altra persona què has fet i què et falta per entendre. Un bon quadern de laboratori permet repetir una mesura mesos després, fins i tot si qui la va fer ja se n’ha anat del grup. El mateix hàbit ajuda a escriure i a treballar en equip."
+    "startTitle": "Iniciació a la investigació",
+    "startA": "Un primer projecte pot consistir a reproduir un resultat publicat, comparar dos mètodes de mesura o contrastar una simulació amb dades de laboratori.",
+    "startB": "La bibliografia ajuda a delimitar el problema. L’informe descriu el mètode i les condicions de l’estudi amb prou detall perquè un altre equip puga repetir-lo. La discussió dels resultats inclou les incerteses i els límits de les conclusions.",
+    "projectsLink": "Temes de TFG i TFM",
+    "reading": "Lectura",
+    "phdTitle": "Doctorat",
+    "phdIntro": "La tesi doctoral recull una investigació original. El pla d’investigació defineix els objectius, els mètodes i el calendari de treball.",
+    "phdTopics": [
+      {
+        "title": "Tema i direcció de tesi",
+        "text": "L’abast del projecte, l’experiència del grup i l’accés a dades o equips condicionen la tria del tema. Amb la direcció de la tesi s’acorden la freqüència de les reunions i la manera de revisar els resultats."
+      },
+      {
+        "title": "Finançament",
+        "text": "A Espanya hi ha contractes predoctorals vinculats a projectes i ajudes d’universitats, comunitats autònomes i organismes estatals. Les ajudes de Formació de Professorat Universitari (FPU) en són un exemple."
+      },
+      {
+        "title": "Condicions de treball",
+        "text": "La convocatòria, el contracte i el conveni aplicable precisen les condicions de cada plaça. Entre aquestes figuren la duració del contracte, la retribució i la jornada."
+      },
+      {
+        "title": "Documentació i autoria",
+        "text": "El registre de les dades, el codi i els procediments permet revisar una anàlisi mesos després. En els treballs en col·laboració, l’autoria reflecteix la contribució de cada participant."
+      }
     ],
-    "careerTitle": "La carrera investigadora",
-    "careerIntro": "El 2019, durant la tesi, vam proposar una memòria que s’escrivia amb electricitat i es llegia amb llum. Cinc anys després vam usar llum per a les dues coses.",
-    "examples": "Exemples de criteris i convocatòries",
-    "moreResearch": "Les meues línies d’investigació"
+    "careerTitle": "Carrera investigadora",
+    "careerNotes": [
+      {
+        "title": "Universitats i centres d’investigació",
+        "text": "Els contractes postdoctorals permeten aprofundir en una línia de treball o iniciar-ne una altra. A la universitat, la investigació sol combinar-se amb la docència i la direcció de treballs acadèmics."
+      },
+      {
+        "title": "Empreses i centres tecnològics",
+        "text": "En un equip d’R+D, la investigació pot abastar des de l’estudi d’un material fins al disseny d’un prototip o l’avaluació de la seua fiabilitat."
+      },
+      {
+        "title": "Altres eixides professionals",
+        "text": "La formació científica també té aplicació en la gestió de projectes, la transferència de tecnologia i l’avaluació de propostes d’investigació."
+      }
+    ],
+    "examples": "Documentació i exemples de convocatòries"
   },
   "en": {
-    "title": "Doing research",
+    "title": "Research training",
     "sitePhoto": "The Universitat de València Science Park in Paterna",
-    "intro": "An optical fibre carries light from a laser to a chip. Today the detector reads half what it did yesterday. What would you check first?",
-    "first": "Getting started",
+    "intro": "An undergraduate or master’s project is often a student’s first opportunity to carry out research.",
+    "first": "First projects",
     "phd": "PhD",
-    "career": "Career",
-    "startTitle": "The first measurement",
-    "startA": "I’d leave the fibre alone. Imagine you move it slightly and the signal comes back.",
-    "startB": "How do you know the signal wouldn’t have come back on its own?",
-    "startC": "I’d repeat the measurement without touching the setup. For an hour, I’d record the power at the laser output and at the detector at the same time. Do the two curves look alike?",
-    "invitation": "A question like this could be the starting point for a bachelor’s or master’s project.",
-    "projectsLink": "Browse student projects",
-    "reading": "Further reading",
-    "phdTitle": "Starting a PhD",
-    "phdIntro": "Before choosing a group, I’d talk to someone who’s doing a PhD there. I’d ask what happened the last time an experiment went wrong and who they could turn to for advice.",
-    "phdNote": "These answers reflect my experience in Spain. Check the call, the contract and the applicable collective agreement for the terms of a specific position.",
-    "answers": [
-      "Look at some job descriptions that interest you. Designing experiments, making sense of ambiguous results and developing measurement techniques are everyday tasks in many R&D teams. A PhD can give you a chance to learn these skills and collect specific examples to discuss in an interview.",
-      "Ask what your first few months would look like. What would you try to measure, what equipment is available and who would go over your results with you? Ask how the group decides authorship, how often you’ll meet and where former PhD students went next.",
-      "Funding comes from research projects, national and regional calls and the universities themselves. Start talking to groups during your master’s degree. Find out what funding they’ve already secured, when you could start and what would happen if a funding decision were delayed. The 2025 FPU call below is a past example.",
-      "For a predoctoral contract, check working hours, leave and holidays in the applicable collective agreement. Ask how the group organises lab shifts, research visits and teaching. It’s easier to settle these questions before accepting a position.",
-      "Being able to tell someone else what you did and what you still don’t understand. A good lab notebook lets a colleague repeat a measurement months later, even after you’ve left the group. The same habit helps with writing and teamwork."
+    "career": "Careers",
+    "startTitle": "Getting started in research",
+    "startA": "A first project might involve reproducing a published result, comparing two measurement methods or testing a simulation against laboratory data.",
+    "startB": "A review of the literature helps define the problem. The report describes the methods and conditions in enough detail for another team to repeat the study. The discussion addresses sources of uncertainty and the limits of the conclusions.",
+    "projectsLink": "Student project topics",
+    "reading": "Reading",
+    "phdTitle": "Doctoral studies",
+    "phdIntro": "A doctoral thesis presents original research. The research plan sets out the aims, methods and timetable for the project.",
+    "phdTopics": [
+      {
+        "title": "Research topic and supervision",
+        "text": "The choice of topic depends on the scope of the project, the research group’s expertise and access to data or equipment. Doctoral researchers and supervisors agree on how often to meet and how to review results."
+      },
+      {
+        "title": "Funding",
+        "text": "In Spain, funding options include doctoral positions attached to research projects and grants from universities, regional governments and national agencies. The national programme for university teacher training (FPU) is one example."
+      },
+      {
+        "title": "Working conditions",
+        "text": "The call for applications, employment contract and applicable collective agreement set out the terms of each position, including contract length, pay and working hours."
+      },
+      {
+        "title": "Research records and authorship",
+        "text": "Records of data, code and procedures make it possible to revisit an analysis months later. In collaborative work, authorship reflects each participant’s contribution."
+      }
     ],
-    "careerTitle": "A research career",
-    "careerIntro": "In 2019, during my PhD, we proposed a memory that used electricity to write a bit and light to read it. Five years later we used light for both.",
-    "examples": "Examples of assessment criteria and funding calls",
-    "moreResearch": "My research"
-  },
-  "careerNotes": [
-    {
-      "doi": "10.1038/s44310-024-00038-1",
-      "es": {
-        "title": "¿Te acuerdas de la fibra?",
-        "text": "Fíjate en la figura 2a del artículo. Tras un millón de ciclos de escritura y borrado, cada vez costaba más distinguir el cero del uno. Al volver a alinear el montaje óptico, recuperamos el contraste."
+    "careerTitle": "Research careers",
+    "careerNotes": [
+      {
+        "title": "Universities and research institutes",
+        "text": "Postdoctoral positions offer opportunities to pursue an existing line of research or begin a new one. University roles often combine research with teaching and supervising student projects."
       },
-      "ca": {
-        "title": "Te’n recordes, de la fibra?",
-        "text": "Fixa’t en la figura 2a de l’article. Després d’un milió de cicles d’escriptura i esborrament, cada vegada costava més distingir el zero de l’u. En tornar a alinear el muntatge òptic, vam recuperar el contrast."
+      {
+        "title": "Industry and technology centres",
+        "text": "Work in an R&D team can range from studying a material to designing a prototype or assessing its reliability."
       },
-      "en": {
-        "title": "Remember the fibre?",
-        "text": "Look at Fig. 2a in the paper. After a million write and erase cycles, it got harder and harder to tell a zero from a one. When we realigned the optics, the contrast came back."
+      {
+        "title": "Other career paths",
+        "text": "Scientific training is also relevant to project management, technology transfer and the evaluation of research proposals."
       }
-    },
-    {
-      "es": {
-        "title": "¿Cuánto duró la memoria?",
-        "text": "Si te digo «diez millones de ciclos», parece que al llegar a esa cifra dejó de funcionar. Cuando terminamos de medir, la memoria seguía funcionando. Por eso importa escribir «más de diez millones»."
-      },
-      "ca": {
-        "title": "Quant va durar la memòria?",
-        "text": "Si et dic «deu milions de cicles», sembla que en arribar a eixa xifra va deixar de funcionar. Quan vam acabar de mesurar, la memòria encara funcionava. Per això és important escriure «més de deu milions»."
-      },
-      "en": {
-        "title": "How long did the memory last?",
-        "text": "If I say “ten million cycles”, it sounds as though the memory failed at that point. It was still working when we stopped measuring. That’s why the words “more than” matter."
-      }
-    },
-    {
-      "doi": "10.1088/2515-7647/ae6004",
-      "es": {
-        "title": "¿Cambiamos de tema?",
-        "text": "En 2026 publicamos un artículo sobre redes neuronales. Compara la imagen de la figura 3a con el esquema de la memoria. En ambos dispositivos usamos una capa de dióxido de vanadio de 40 nanómetros de espesor sobre una guía de silicio."
-      },
-      "ca": {
-        "title": "Vam canviar de tema?",
-        "text": "El 2026 vam publicar un article sobre xarxes neuronals. Compara la imatge de la figura 3a amb l’esquema de la memòria. En els dos dispositius vam usar una capa de diòxid de vanadi de 40 nanòmetres de gruix damunt d’una guia de silici."
-      },
-      "en": {
-        "title": "Did we change fields?",
-        "text": "In 2026 we published a paper on neural networks. Compare the image in Fig. 3a with the diagram of the memory. In both devices we used a 40-nanometre layer of vanadium dioxide on a silicon waveguide."
-      }
-    },
-    {
-      "es": {
-        "title": "Tres meses en Münster",
-        "text": "Eso duró mi estancia durante la tesis. Si estás preparando una visita así, yo preguntaría al grupo qué podríais medir juntos la primera semana y qué muestras tendrías que llevar ya preparadas."
-      },
-      "ca": {
-        "title": "Tres mesos a Münster",
-        "text": "Això va durar la meua estada durant la tesi. Si prepares una visita així, jo preguntaria al grup què podríeu mesurar junts la primera setmana i quines mostres hauries de portar ja preparades."
-      },
-      "en": {
-        "title": "Three months in Münster",
-        "text": "That’s how long my research visit lasted during my PhD. If you’re planning a visit like that, I’d ask your hosts what you could measure together in the first week and which samples you’d need to bring with you."
-      }
-    },
-    {
-      "doi": "10.1364/OME.537717",
-      "es": {
-        "title": "El primer autor",
-        "text": "En 2022 codirigí el TFG de Juan Francisco Morcillo y en 2024, su TFM. Ese mismo año publicamos un artículo junto con Pablo Sanchis. El primer autor es Juan Francisco."
-      },
-      "ca": {
-        "title": "El primer autor",
-        "text": "El 2022 vaig codirigir el TFG de Juan Francisco Morcillo i el 2024, el seu TFM. Aquell mateix any vam publicar un article amb Pablo Sanchis. El primer autor és Juan Francisco."
-      },
-      "en": {
-        "title": "The first author",
-        "text": "I co-supervised Juan Francisco Morcillo’s bachelor’s project in 2022 and his master’s project in 2024. That same year, the two of us published a paper with Pablo Sanchis. Juan Francisco is the first author."
-      }
-    }
-  ]
+    ],
+    "examples": "Further reading and examples of past calls"
+  }
 }

@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFile, readdir } from "node:fs/promises";
 import path from "node:path";
 import test from "node:test";
+import { escapeHtml } from "../../scripts/site/html.mjs";
 import {
   IS_PREVIEW, OUTPUT_ROOT, SITE_BASE_PATH, SITE_ORIGIN, exists, localeConfig, localizedPages, outputFileForUrl,
 } from "../site-fixtures.mjs";
@@ -212,27 +213,37 @@ test("Firma only carries a section headline to a matching title in the same lang
   }
 });
 
-test("Firma links both academic sections to the three student guides with their original references", async () => {
+test("Firma links both academic pages to research training and preserves the three guides’ references", async () => {
   if (!IS_PREVIEW) return;
-  const { careerNotes } = JSON.parse(await readFile("preview/data/investigar.json", "utf8"));
+  const training = JSON.parse(await readFile("preview/data/investigar.json", "utf8"));
   for (const [locale, folder] of firmaLocales) {
     const guide = await readAcademicPreview("investigar", locale, folder);
+    const { title, phdTopics, careerNotes } = training[locale];
+    const asHtml = ({ title, text }) => ({ title: escapeHtml(title), text: escapeHtml(text) });
+    assert.ok(guide.includes(`<h1 data-headline="investigar">${title}</h1>`));
+    assert.ok(guide.includes(`<title>${title} | Jorge Parra Gómez</title>`));
     for (const section of ["docencia", "investigacion"]) {
       const page = await readAcademicPreview(section, locale, folder);
       assert.ok(page.includes(`href="/jorpago2/maqueta/firma/investigar/${folder}"`));
     }
-    for (const id of ["empezar", "doctorado", "carrera"]) assert.ok(guide.includes(`id="${id}"`));
+    for (const id of ["empezar", "doctorado", "carrera"]) {
+      assert.ok(guide.includes(`href="#${id}"`));
+      assert.ok(guide.includes(`id="${id}"`));
+    }
     for (const name of ["new-students", "faq", "career-strategy"]) {
       const original = await readFile(path.join("content/pages", locale, name + ".html"), "utf8");
       for (const [, href] of original.matchAll(/href="(https:[^"]+)"/g)) assert.ok(guide.includes(href), href);
-      for (const [summary] of original.matchAll(/<summary>[^<]+<\/summary>/g)) assert.ok(guide.includes(summary));
     }
+    const doctorate = guide.match(/<section id="doctorado">([\s\S]*?)<\/section>/)[1];
+    const topics = [...doctorate.matchAll(/<details><summary>(.*?)<\/summary><p>(.*?)<\/p>([\s\S]*?)<\/details>/g)];
+    assert.deepEqual(topics.map(([, title, text]) => ({ title, text })), phdTopics.map(asHtml));
+    assert.match(topics[1][3], /BOE-B-2026-444/);
+    assert.match(topics[2][3], /BOE-A-2019-3700/);
     const career = guide.match(/<section id="carrera">([\s\S]*?)<\/section>/)[1];
-    assert.equal(career.match(/<h3>/g)?.length, 5);
-    for (const note of careerNotes) {
-      assert.ok(career.includes(`<h3>${note[locale].title}</h3>`));
-      if (note.doi) assert.ok(career.includes(`href="https://doi.org/${note.doi}"`));
-    }
+    assert.match(career, /oecd\.org/);
+    assert.deepEqual([...career.matchAll(/<h3>(.*?)<\/h3><p>(.*?)<\/p>/g)]
+      .map(([, title, text]) => ({ title, text })), careerNotes.map(asHtml));
+    assert.doesNotMatch(guide.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)[1].replace(/<[^>]*>/g, ""), /[¿?]/);
     assert.ok(guide.includes(`href="/jorpago2/maqueta/firma/docencia/${folder}#student-projects-title"`));
   }
 });
@@ -437,13 +448,16 @@ test("Firma links each research topic to a paper and retains the complete journa
   if (!IS_PREVIEW) return;
 
   const bibliography = JSON.parse(await readFile("content/data/publications.json", "utf8"));
-  const { topics } = JSON.parse(await readFile("preview/data/research.json", "utf8"));
+  const research = JSON.parse(await readFile("preview/data/research.json", "utf8"));
+  const { topics } = research;
   const dois = (html) => [...html.matchAll(/href="https:\/\/doi\.org\/([^"]+)"/g)].map(([, doi]) => doi);
   const expected = bibliography.flatMap(({ entries }) => entries.flatMap(dois));
   assert.ok(topics.every(({ doi }) => expected.includes(doi)));
   for (const [locale, folder] of [["es", ""], ["ca", "va/"], ["en", "en/"]]) {
     const html = await readAcademicPreview("investigacion", locale, folder);
     const [opening, archive] = html.split('<section id="publications"');
+    assert.ok(opening.includes(`<p>${research[locale].lead}</p>`));
+    assert.ok(opening.includes(`href="#topics">${research[locale].areas}</a>`));
     assert.deepEqual(dois(opening), topics.map(({ doi }) => doi));
     assert.deepEqual(dois(archive), expected);
     assert.ok(archive.includes("Advanced Optical Materials</cite>, vol. 14, no. 32, Art. no. e71583"));
@@ -468,6 +482,7 @@ test("Firma groups teaching by degree and links to UV subjects, materials and th
     const html = await readAcademicPreview("docencia", locale, folder);
     assert.ok(html.includes(`href="/jorpago2/maqueta/firma/software/${folder}"`));
     const [current, history] = html.split('<details class="history">');
+    assert.ok(current.includes(`<p>${guide[locale].lead}</p>`));
     assert.match(current, /#persona-tutories"/);
     assert.equal(current.match(/class="programme"/g)?.length, 3);
     for (const { title, activity, code, degree } of teaching.currentCourses) {

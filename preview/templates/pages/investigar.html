@@ -20,9 +20,7 @@
       <h2>{{startTitle}}</h2>
       <div class="reading">
         <p>{{startA}}</p>
-        <p class="question">{{startB}}</p>
-        <p>{{startC}}</p>
-        <p>{{invitation}}</p>
+        <p>{{startB}}</p>
         <p class="source">{{reading}} · Claude Shannon, {{startingPoint}}</p>
         <nav aria-label="{{first}}">
           <a href="{{teachingUrl}}#student-projects-title">{{projectsLink}}</a>
@@ -34,21 +32,15 @@
       <h2>{{phdTitle}}</h2>
       <div class="reading">
         <p>{{phdIntro}}</p>
-        {{questions}}
-        <p class="source">{{phdNote}}</p>
+        {{phdTopics}}
       </div>
     </section>
     <section id="carrera">
       <h2>{{careerTitle}}</h2>
       <div class="reading">
-        <p>{{careerIntro}}</p>
-        <ol>{{careerNotes}}</ol>
+        <ul class="paths">{{careerNotes}}</ul>
         <p class="source">{{examples}}</p>
         {{furtherReading}}
-        <nav aria-label="{{career}}">
-          <a href="{{researchUrl}}">{{moreResearch}}</a>
-          <a href="{{contactUrl}}">{{contact}}</a>
-        </nav>
       </div>
     </section>
   </div>

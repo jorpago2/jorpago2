@@ -1,21 +1,21 @@
 {
   "es": {
-    "lead": "Diseño y caracterizo dispositivos fotónicos de silicio para controlar la luz y almacenar información en un chip.",
-    "areas": "Líneas de trabajo",
+    "lead": "Investigo en electrónica y fotónica. Me interesan las propiedades de los materiales, el funcionamiento de los dispositivos y su integración en circuitos y sistemas.",
+    "areas": "Trabajos seleccionados",
     "bench": "Lentes y objetivos del montaje óptico del laboratorio.",
     "previous": "Publicaciones anteriores",
     "back": "Volver arriba"
   },
   "ca": {
-    "lead": "Dissenye i caracteritze dispositius fotònics de silici per a controlar la llum i emmagatzemar informació en un xip.",
-    "areas": "Línies de treball",
+    "lead": "Investigue en electrònica i fotònica. M’interessen les propietats dels materials, el funcionament dels dispositius i la seua integració en circuits i sistemes.",
+    "areas": "Treballs seleccionats",
     "bench": "Lents i objectius del muntatge òptic del laboratori.",
     "previous": "Publicacions anteriors",
     "back": "Torna a dalt"
   },
   "en": {
-    "lead": "I design and characterise silicon photonic devices to control light and store information on a chip.",
-    "areas": "Research areas",
+    "lead": "My research spans electronics and photonics. I study the properties of materials, how devices work and how they fit into circuits and systems.",
+    "areas": "Selected work",
     "bench": "Lenses and objectives on the optical bench in the lab.",
     "previous": "Earlier publications",
     "back": "Back to top"
@@ -25,45 +25,45 @@
       "doi": "10.1038/s44310-024-00038-1",
       "es": {
         "title": "Memorias fotónicas",
-        "text": "Escribimos y borramos un bit con pulsos de luz. Tras más de diez millones de ciclos de escritura y borrado, la memoria de silicio y dióxido de vanadio seguía funcionando sin signos de degradación."
+        "text": "En una memoria de silicio y dióxido de vanadio, los pulsos de luz permiten escribir y borrar un bit. Tras más de diez millones de ciclos, la memoria seguía funcionando sin signos de degradación."
       },
       "ca": {
         "title": "Memòries fotòniques",
-        "text": "Vam escriure i esborrar un bit amb polsos de llum. Després de més de deu milions de cicles d’escriptura i esborrament, la memòria de silici i diòxid de vanadi continuava funcionant sense signes de degradació."
+        "text": "En una memòria de silici i diòxid de vanadi, els polsos de llum permeten escriure i esborrar un bit. Després de més de deu milions de cicles, la memòria continuava funcionant sense signes de degradació."
       },
       "en": {
         "title": "Photonic memories",
-        "text": "We used pulses of light to write and erase a bit. After more than ten million write–erase cycles, the silicon and vanadium dioxide memory still showed no signs of degradation."
+        "text": "Pulses of light write and erase a bit in a memory made of silicon and vanadium dioxide. The memory showed no signs of degradation after more than ten million write–erase cycles."
       }
     },
     {
       "doi": "10.1088/2515-7647/ae6004",
       "es": {
         "title": "Redes neuronales ópticas",
-        "text": "Recubrimos con dióxido de vanadio un tramo de guía de 2 µm de longitud. Así implementamos la función de activación de una neurona artificial sin convertir la luz en una señal eléctrica."
+        "text": "Un tramo de guía de onda de 2 µm recubierto de dióxido de vanadio realiza la función de activación de una neurona artificial sin necesidad de convertir la luz en una señal eléctrica."
       },
       "ca": {
         "title": "Xarxes neuronals òptiques",
-        "text": "Vam recobrir amb diòxid de vanadi un tram de guia de 2 µm de longitud. Així vam implementar la funció d’activació d’una neurona artificial sense convertir la llum en un senyal elèctric."
+        "text": "Un tram de guia d’ona de 2 µm recobert de diòxid de vanadi fa la funció d’activació d’una neurona artificial sense necessitat de convertir la llum en un senyal elèctric."
       },
       "en": {
         "title": "Optical neural networks",
-        "text": "We coated a 2 µm-long section of a waveguide with vanadium dioxide to implement an artificial neuron’s activation function without converting light into an electrical signal."
+        "text": "A 2 µm section of a waveguide coated with vanadium dioxide performs the activation function of an artificial neuron without converting light into an electrical signal."
       }
     },
     {
       "doi": "10.1038/s41598-022-13848-0",
       "es": {
         "title": "Conmutación óptica",
-        "text": "¿Qué espesor debe tener la capa de material de cambio de fase sobre una guía de silicio? Comprobamos que, si es demasiado gruesa, la luz puede propagarse en varios modos y el conmutador pierde eficiencia."
+        "text": "Si la capa de material de cambio de fase sobre una guía de silicio es demasiado gruesa, la luz puede propagarse en varios modos. Esto reduce la eficiencia del conmutador óptico."
       },
       "ca": {
         "title": "Commutació òptica",
-        "text": "Quin gruix ha de tindre la capa de material de canvi de fase sobre una guia de silici? Vam comprovar que, si és massa grossa, la llum es pot propagar en diversos modes i el commutador perd eficiència."
+        "text": "Si la capa de material de canvi de fase sobre una guia de silici és massa grossa, la llum es pot propagar en diversos modes. Això redueix l’eficiència del commutador òptic."
       },
       "en": {
         "title": "Optical switching",
-        "text": "How thick should the layer of phase-change material on a silicon waveguide be? We found that if it is too thick, light can travel in several modes, reducing the efficiency of the switch."
+        "text": "If the layer of phase-change material on a silicon waveguide is too thick, light can propagate in several modes. This reduces the efficiency of the optical switch."
       }
     }
   ]

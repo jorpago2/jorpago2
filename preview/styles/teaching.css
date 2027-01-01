@@ -14,11 +14,13 @@ figure img {
 }
 .glass { --photo-width: calc(var(--crop) * max(100cqw, 100cqh * var(--photo-ratio))) }
 
-.intro p {
+.intro .term {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   column-gap: 1.25em;
+  margin-top: .75rem;
+  font-size: clamp(1rem, 1.4vw, 1.3rem);
 }
 .intro p a {
   display: inline-flex;

@@ -33,7 +33,7 @@ export async function sectionPages(bundle, shared, data, bibliography, common) {
   const [cv, contact, advice] = await Promise.all([
     cvFields(localeRoot, teaching, bibliography.citations, code),
     contactFields(localeRoot),
-    adviceFields(localeRoot, data.investigar, code, bibliography),
+    adviceFields(localeRoot, data.investigar, code),
   ]);
   const { proposedTopics, ...visit } = contact;
   const guide = teachingFields(teaching, data.teaching, code);

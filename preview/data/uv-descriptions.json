@@ -1,29 +1,38 @@
 {
   "es": {
-    "home": "Jorge Parra Gómez es profesor e investigador en electrónica y fotónica en la Universitat de València. Trabaja en dispositivos fotónicos integrados en silicio.",
+    "home": "Jorge Parra Gómez, profesor e investigador en electrónica y fotónica en la Universitat de València. Publicaciones, docencia y software científico.",
     "cv": "Formación, puestos, docencia y publicaciones de Jorge Parra Gómez, profesor de la Universitat de València.",
     "essay": "Un ensayo de Jorge Parra Gómez sobre la docencia, la investigación y el reconocimiento del trabajo del profesorado en la universidad española.",
     "software": "Simuladores de fotónica y electrónica, herramientas de laboratorio, explorador de OpenAlex y guía personal de trámites de la UV.",
     "contact": "Correo, tutorías y ubicación del despacho de Jorge Parra Gómez en la ETSE de la Universitat de València.",
     "resources": "Datos, simuladores, herramientas de diseño, técnicas de fabricación y lecturas para estudiar electrónica y fotónica.",
-    "new-students": "Primeros proyectos de investigación en electrónica y fotónica, preguntas sobre el doctorado en España y decisiones de carrera investigadora."
+    "new-students": "Iniciación a la investigación, dirección y financiación de la tesis doctoral en España y salidas profesionales dentro y fuera de la universidad.",
+    "about-me": "Formación y trayectoria de Jorge Parra Gómez, profesor ayudante doctor del Departamento de Ingeniería Electrónica de la Universitat de València.",
+    "research": "Trabajos seleccionados y publicaciones de Jorge Parra Gómez sobre materiales, dispositivos y circuitos electrónicos y fotónicos.",
+    "teaching": "Asignaturas de grado y máster en ingeniería electrónica y de telecomunicación, materiales docentes y trabajos de fin de grado y de máster."
   },
   "ca": {
-    "home": "Jorge Parra Gómez és professor i investigador en electrònica i fotònica a la Universitat de València. Treballa en dispositius fotònics integrats en silici.",
+    "home": "Jorge Parra Gómez, professor i investigador en electrònica i fotònica a la Universitat de València. Publicacions, docència i programari científic.",
     "cv": "Formació, llocs de treball, docència i publicacions de Jorge Parra Gómez, professor de la Universitat de València.",
     "essay": "Un assaig de Jorge Parra Gómez sobre la docència, la investigació i el reconeixement de la faena del professorat a la universitat espanyola.",
     "software": "Simuladors de fotònica i electrònica, eines de laboratori, explorador d’OpenAlex i guia personal de tràmits de la UV.",
     "contact": "Correu, tutories i ubicació del despatx de Jorge Parra Gómez a l’ETSE de la Universitat de València.",
     "resources": "Dades, simuladors, eines de disseny, tècniques de fabricació i lectures per a estudiar electrònica i fotònica.",
-    "new-students": "Primers projectes d’investigació en electrònica i fotònica, preguntes sobre el doctorat a Espanya i decisions de carrera investigadora."
+    "new-students": "Iniciació a la investigació, direcció i finançament de la tesi doctoral a Espanya i eixides professionals dins i fora de la universitat.",
+    "about-me": "Formació i trajectòria de Jorge Parra Gómez, professor ajudant doctor del Departament d’Enginyeria Electrònica de la Universitat de València.",
+    "research": "Treballs seleccionats i publicacions de Jorge Parra Gómez sobre materials, dispositius i circuits electrònics i fotònics.",
+    "teaching": "Assignatures de grau i màster en enginyeria electrònica i de telecomunicació, materials docents i treballs de fi de grau i de màster."
   },
   "en": {
-    "home": "Jorge Parra Gómez teaches electronics and photonics at the Universitat de València and studies integrated photonic devices on silicon.",
+    "home": "Jorge Parra Gómez teaches and conducts research in electronics and photonics at the Universitat de València. Publications, courses and scientific software.",
     "cv": "Academic appointments, education, teaching and publications of Jorge Parra Gómez at the Universitat de València.",
     "essay": "An essay by Jorge Parra Gómez on teaching, research and the recognition of academic work in Spanish universities.",
     "software": "Photonics and electronics simulators, laboratory tools, an OpenAlex topic explorer and a personal guide to administrative procedures at the UV.",
     "contact": "Email, office hours and directions to Jorge Parra Gómez’s office at the Universitat de València School of Engineering.",
     "resources": "Data, design tools, simulations, fabrication techniques and reading for students of electronics and photonics.",
-    "new-students": "First projects in electronics and photonics, practical questions about PhDs in Spain and decisions about a career in research."
+    "new-students": "First research projects, doctoral supervision and funding in Spain, and research careers in universities, research institutes and industry.",
+    "about-me": "Academic background of Jorge Parra Gómez, assistant professor in the Department of Electronic Engineering at the Universitat de València.",
+    "research": "Selected work and publications by Jorge Parra Gómez on materials, devices and circuits in electronics and photonics.",
+    "teaching": "Undergraduate and master’s courses in electronic and telecommunications engineering, teaching materials and student projects."
   }
 }

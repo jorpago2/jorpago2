@@ -99,6 +99,7 @@ h1 { font-size: min(17cqi, 6rem); margin-bottom: .28em }
 }
 .advice-link a {
   justify-self: start;
+  text-wrap: balance;
   font: 375 clamp(2rem, 3.28vw, 3.1rem)/1.1 var(--serif);
   letter-spacing: -.043em;
 }

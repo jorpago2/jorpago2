@@ -7,30 +7,33 @@
     }
   },
   "es": {
-    "adviceIntro": "Del primer proyecto a la tesis y la carrera investigadora",
+    "adviceIntro": "Iniciación a la investigación, doctorado y salidas profesionales",
     "extraTools": "Otras aplicaciones",
     "libraryIntro": "Fuentes de datos, manuales y herramientas para el laboratorio y la docencia.",
     "findResource": "Buscar entre {count} referencias",
     "showResults": "Resultados",
     "clearSearch": "Borrar búsqueda",
-    "noMatches": "No hay coincidencias. Prueba con otro término."
+    "noMatches": "No hay coincidencias. Prueba con otro término.",
+    "noResources": "No hay referencias que coincidan con la búsqueda."
   },
   "ca": {
-    "adviceIntro": "Del primer projecte a la tesi i la carrera investigadora",
+    "adviceIntro": "Iniciació a la investigació, doctorat i eixides professionals",
     "extraTools": "Altres aplicacions",
     "libraryIntro": "Fonts de dades, manuals i eines per al laboratori i la docència.",
     "findResource": "Cerca entre {count} referències",
     "showResults": "Resultats",
     "clearSearch": "Esborra la cerca",
-    "noMatches": "No hi ha coincidències. Prova amb un altre terme."
+    "noMatches": "No hi ha coincidències. Prova amb un altre terme.",
+    "noResources": "No hi ha referències que coincidisquen amb la cerca."
   },
   "en": {
-    "adviceIntro": "From a first project to a PhD and a research career",
+    "adviceIntro": "First projects, doctoral studies and career paths",
     "extraTools": "Other applications",
     "libraryIntro": "Data sources, manuals and tools for the lab and the classroom.",
     "findResource": "Search {count} references",
     "showResults": "Results",
     "clearSearch": "Clear search",
-    "noMatches": "No matches. Try a different term."
+    "noMatches": "No matches. Try a different term.",
+    "noResources": "No references match this search."
   }
 }

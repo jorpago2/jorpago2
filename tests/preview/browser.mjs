@@ -103,6 +103,42 @@ test("all Firma layouts keep the banner clickable and the heading below it", asy
   }
 });
 
+test("the translated research training links lead to keyboard-accessible PhD topics", async (t) => {
+  const page = await localPage(t);
+  for (const suffix of ["", "va/", "en/"]) {
+    for (const source of ["docencia/", "investigacion/"]) {
+      await page.goto(home + source + suffix);
+      await page.evaluate(() => document.fonts.ready);
+      const link = page.locator('.advice-link [data-headline="investigar"]');
+      const title = await link.evaluate((a) => a.firstChild.textContent.trim());
+      for (const width of [320, 360, 390, 832, 912, 1280]) {
+        await page.setViewportSize({ width, height: 844 });
+        const attached = await link.evaluate((a) => {
+          const label = document.createRange();
+          label.selectNodeContents(a.firstChild);
+          const arrow = a.querySelector("[aria-hidden]").getBoundingClientRect();
+          return arrow.top < Array.from(label.getClientRects()).at(-1).bottom;
+        });
+        assert.ok(attached, `${source}${suffix} at ${width}px leaves the arrow on a separate line`);
+      }
+      await page.setViewportSize({ width: 390, height: 844 });
+      await link.press("Enter");
+      await page.waitForURL(home + "investigar/" + suffix);
+      assert.equal(await page.locator("h1").innerText(), title);
+    }
+    await page.locator('a[href="#doctorado"]').press("Enter");
+    const topics = page.locator("#doctorado details");
+    assert.equal(await topics.count(), 4);
+    for (const item of await topics.all()) {
+      const summary = item.locator("summary");
+      await summary.press("Enter");
+      assert.equal(await item.locator("p").isVisible(), true);
+      await summary.press("Space");
+      assert.equal(await item.locator("p").isVisible(), false);
+    }
+  }
+});
+
 test("the office route is shown without motion and remains toggleable in all languages", async (t) => {
   const page = await localPage(t);
   for (const suffix of ["", "en/", "va/"]) {

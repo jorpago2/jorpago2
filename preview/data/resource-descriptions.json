@@ -5,34 +5,34 @@
     "en": "3D animations showing how chips are made and how transistors work together in a processor."
   },
   "https://www.aimphotonics.com/simulation-library": {
-    "es": "Cambia la geometría de una guía de onda y observa cómo varían los modos que admite. También puedes simular acopladores y resonadores de anillo.",
-    "ca": "Canvia la geometria d’una guia d’ona i observa com varien els modes que admet. També pots simular acobladors i ressonadors d’anell.",
-    "en": "Change the geometry of a waveguide to see which modes it supports. You can also simulate couplers and ring resonators."
+    "es": "Simulaciones de guías de onda, acopladores y resonadores de anillo. La geometría de la guía determina los modos que admite.",
+    "ca": "Simulacions de guies d’ona, acobladors i ressonadors d’anell. La geometria de la guia determina els modes que admet.",
+    "en": "Simulations of waveguides, couplers and ring resonators, including the effect of waveguide geometry on the supported modes."
   },
   "https://epoch.ai/": {
-    "es": "Compara los recursos de cálculo empleados para entrenar distintos modelos de inteligencia artificial.",
-    "ca": "Compara els recursos de càlcul emprats per a entrenar diferents models d’intel·ligència artificial.",
-    "en": "Compare the computing resources used to train different AI models."
+    "es": "Datos sobre los recursos de cálculo empleados en el entrenamiento de distintos modelos de inteligencia artificial.",
+    "ca": "Dades sobre els recursos de càlcul emprats per a entrenar diferents models d’intel·ligència artificial.",
+    "en": "Data on the computing resources used to train different AI models."
   },
   "https://2d.stanford.edu/2D_Trends": {
-    "es": "Representa la corriente en conducción frente a la longitud del canal en transistores de distintos materiales bidimensionales.",
-    "ca": "Representa el corrent en conducció en funció de la longitud del canal en transistors de diferents materials bidimensionals.",
-    "en": "Plot on-state current against channel length for transistors made from different two-dimensional materials."
+    "es": "Gráficas de la corriente en conducción en función de la longitud del canal en transistores de materiales bidimensionales.",
+    "ca": "Gràfiques del corrent en conducció en funció de la longitud del canal en transistors de materials bidimensionals.",
+    "en": "Plots of on-state current against channel length for transistors made from different two-dimensional materials."
   },
   "https://www.flexcompute.com/tidy3d/": {
-    "es": "Simula la propagación de ondas electromagnéticas por el método de diferencias finitas en el dominio del tiempo (FDTD), desde el navegador o con Python.",
-    "ca": "Simula la propagació d’ones electromagnètiques amb el mètode de diferències finites en el domini del temps (FDTD), des del navegador o amb Python.",
-    "en": "Simulate electromagnetic wave propagation in a browser or with Python using the finite-difference time-domain (FDTD) method."
+    "es": "Simulador de ondas electromagnéticas basado en el método de diferencias finitas en el dominio del tiempo (FDTD), disponible en el navegador y en Python.",
+    "ca": "Simulador d’ones electromagnètiques basat en el mètode de diferències finites en el domini del temps (FDTD), disponible en el navegador i en Python.",
+    "en": "Electromagnetic wave simulator based on the finite-difference time-domain (FDTD) method, available in a browser and in Python."
   },
   "https://refractiveindex.info/": {
-    "es": "Consulta cómo varían el índice de refracción y el coeficiente de extinción con la longitud de onda.",
-    "ca": "Consulta com varien l’índex de refracció i el coeficient d’extinció amb la longitud d’ona.",
-    "en": "Look up how a material’s refractive index and extinction coefficient vary with wavelength."
+    "es": "Índice de refracción y coeficiente de extinción de distintos materiales en función de la longitud de onda.",
+    "ca": "Índex de refracció i coeficient d’extinció de diferents materials en funció de la longitud d’ona.",
+    "en": "Refractive index and extinction coefficient of different materials as a function of wavelength."
   },
   "https://www.prefabphotonics.com/": {
-    "es": "Compara el trazado de un circuito fotónico con la geometría que se prevé obtener tras la fabricación.",
-    "ca": "Compara el traçat d’un circuit fotònic amb la geometria que es preveu obtindre després de la fabricació.",
-    "en": "Compare a photonic circuit layout with its predicted geometry after fabrication."
+    "es": "Comparación entre el trazado de un circuito fotónico y la geometría prevista tras la fabricación.",
+    "ca": "Comparació entre el traçat d’un circuit fotònic i la geometria prevista després de la fabricació.",
+    "en": "Comparison of a photonic circuit layout with its predicted geometry after fabrication."
   },
   "https://poplab.stanford.edu/links.html": {
     "es": "Manuales de dispositivos semiconductores y tablas de propiedades físicas del silicio, el nitruro de galio y otros materiales.",
@@ -60,9 +60,9 @@
     "en": "Cleanroom notes on individual fabrication steps, such as dicing a wafer into photonic chips."
   },
   "https://www.fabublox.com/": {
-    "es": "Organiza las etapas de fabricación de un dispositivo y compara distintas versiones del proceso.",
-    "ca": "Organitza les etapes de fabricació d’un dispositiu i compara diferents versions del procés.",
-    "en": "Plan the fabrication steps for a device and compare versions of the process."
+    "es": "Planificación de las etapas de fabricación de un dispositivo y comparación de distintas versiones del proceso.",
+    "ca": "Planificació de les etapes de fabricació d’un dispositiu i comparació de diferents versions del procés.",
+    "en": "Tool for planning device fabrication steps and comparing versions of a process."
   },
   "https://www.gwoptics.org/ComponentLibrary/": {
     "es": "Símbolos de componentes ópticos y electrónicos en formato vectorial para dibujar montajes en Inkscape o Illustrator.",
@@ -80,8 +80,18 @@
     "en": "Downloadable 3D models and Blender tutorials in which Ryo Mizuta explains how he creates scientific illustrations."
   },
   "https://zbib.org/": {
-    "es": "Pega el DOI de un artículo o el ISBN de un libro para generar la referencia en el estilo bibliográfico que elijas.",
-    "ca": "Introdueix el DOI d’un article o l’ISBN d’un llibre per a generar la referència en l’estil bibliogràfic que tries.",
-    "en": "Enter a paper’s DOI or a book’s ISBN to generate a reference in the citation style of your choice."
+    "es": "Generador de referencias bibliográficas en distintos estilos a partir del DOI de un artículo o del ISBN de un libro.",
+    "ca": "Generador de referències bibliogràfiques en diferents estils a partir del DOI d’un article o de l’ISBN d’un llibre.",
+    "en": "A bibliography generator that uses a paper’s DOI or a book’s ISBN to format references in a range of citation styles."
+  },
+  "https://www.youtube.com/@SamZeloof": {
+    "es": "Proyectos de fabricación de semiconductores en un laboratorio doméstico",
+    "ca": "Projectes de fabricació de semiconductors en un laboratori domèstic",
+    "en": "Projects on semiconductor fabrication in a home laboratory"
+  },
+  "https://www.youtube.com/@projectsinflight": {
+    "es": "Vídeos sobre las etapas de fabricación de circuitos integrados a pequeña escala",
+    "ca": "Vídeos sobre les etapes de fabricació de circuits integrats a xicoteta escala",
+    "en": "Videos on the steps involved in small-scale integrated circuit fabrication"
   }
 }

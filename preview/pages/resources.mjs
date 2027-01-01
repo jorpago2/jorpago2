@@ -1,4 +1,5 @@
 import { escapeHtml, externalLinksInNewTab, localized, safeExternalUrl } from "../../scripts/site/html.mjs";
+import { elements, readMarkup } from "../markup.mjs";
 
 export function appUrl({ app }) {
   return safeExternalUrl(`https://jorpago2.github.io/${app}/`, "software");
@@ -24,10 +25,15 @@ export function softwareFields(software, code) {
 
 export function resourceFields({ tools, groups }, code, copy, descriptions) {
   const labels = copy[code];
-  // Keep the source HTML (including any secondary links) unless Firma has its own plain text.
-  const description = (item) => descriptions[item.url]
-    ? escapeHtml(localized(descriptions[item.url], code, item.url))
-    : localized(item.descriptionHtml, code, "description");
+  // Keep any secondary links when replacing a description with Firma's plain text.
+  const description = (item) => {
+    const original = localized(item.descriptionHtml, code, "description");
+    if (!descriptions[item.url]) return original;
+    const text = escapeHtml(localized(descriptions[item.url], code, item.url));
+    const { root, outer } = readMarkup(original);
+    const links = elements(root, "a").map(outer);
+    return links.length ? `${text} (${links.join(", ")}).` : text;
+  };
   const links = [];
   const collections = groups.map(({ id, title, items }) => {
     const name = escapeHtml(localized(title, code, id));

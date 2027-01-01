@@ -34,7 +34,8 @@
     "undergraduate": "TFG codirigidos",
     "postgraduate": "TFM codirigidos",
     "proposals": "Temas propuestos",
-    "back": "Volver arriba"
+    "back": "Volver arriba",
+    "lead": "Imparto clases de grado y máster en ingeniería electrónica y de telecomunicación. Combino la teoría con la simulación y el trabajo de laboratorio."
   },
   "ca": {
     "catalogue": "https://www.uv.es/uvweb/universitat/ca/estudis-grau/oferta-graus/oferta-graus-1285846094474.html",
@@ -50,7 +51,8 @@
     "undergraduate": "TFG codirigits",
     "postgraduate": "TFM codirigits",
     "proposals": "Temes proposats",
-    "back": "Torna a dalt"
+    "back": "Torna a dalt",
+    "lead": "Faig classes de grau i màster en enginyeria electrònica i de telecomunicació. Combine la teoria amb la simulació i el treball de laboratori."
   },
   "en": {
     "catalogue": "https://www.uv.es/uvweb/college/en/undergraduate-studies/undergraduate-studies-/degree-programmes-offered-1285846094474.html",
@@ -66,6 +68,7 @@
     "undergraduate": "BSc projects co-supervised",
     "postgraduate": "MSc projects co-supervised",
     "proposals": "Project topics",
-    "back": "Back to top"
+    "back": "Back to top",
+    "lead": "I teach undergraduate and master’s courses in electronic and telecommunications engineering. My teaching combines theory, simulation and laboratory work."
   }
 }

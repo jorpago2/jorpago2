@@ -8,7 +8,7 @@ import { academicWorks } from "./scholarship.mjs";
 // The new sections were written on this date. Rebuilding does not change it.
 const sectionDate = "2026-12-31";
 const editorialReview = "2027-01-01";
-const revised = new Set(["cv", "essay", "research", "teaching", "software", "resources", "contact"]);
+const revised = new Set(["firma", "biography", "cv", "essay", "research", "teaching", "investigar", "software", "resources", "contact"]);
 
 function identity(strings) {
   const person = personSchemaData(strings);
