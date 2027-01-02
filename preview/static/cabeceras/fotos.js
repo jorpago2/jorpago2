@@ -15,6 +15,8 @@ const sections = [
   ]],
   ["docencia", "Docencia", [
     ["Actual", thesis, "Jorge Parra en el atril durante su defensa de tesis", 1, 44, 1.62, .35],
+    ["Clase", "clase.png", "Jorge Parra explica el uso de una placa de prototipado junto a una diapositiva", .89, 0, 1, .36],
+    ["Diapositiva", "clase.png", "Jorge Parra presenta los objetivos de una práctica de montaje de circuitos", .5, 0, 1, .045],
     ["Laboratorio", "laboratorio.jpg", "Mesa de prácticas con instrumentos de medida", .85, 58, 1.25],
     ["Circuito", "circuito.jpg", "Circuito en una placa de pruebas", .1, 79, 1.7],
   ]],
@@ -32,9 +34,10 @@ for (const [key, title, photos] of sections) {
   const glass = section.querySelector(".glass");
   const figure = section.querySelector("figure");
   const image = section.querySelector("img");
-  heading.id = key;
+  section.id = key;
+  heading.id = key + "-titulo";
   heading.textContent = title;
-  group.setAttribute("aria-labelledby", key);
+  group.setAttribute("aria-labelledby", heading.id);
   glass.style.setProperty("--count", 20);
   for (let i = 0; i < 20; i++) {
     const pane = document.createElement("i");

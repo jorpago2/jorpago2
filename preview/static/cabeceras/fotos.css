@@ -19,6 +19,19 @@ figure {
   top: calc((1 - var(--crop)) * var(--top));
 }
 .glass { --photo-width: calc(var(--crop) * max(100cqw, 100cqh * var(--photo-ratio))) }
+/* Keep the image and glass within rows 82–404 of the 847 × 480 video still,
+   below the logo and above the player. */
+figure:has(img[src="clase.png"]) {
+  --frame: max(100cqw, clamp(100cqh * 847 / 310, 100cqw * 847 / 375, 100cqh * 847 / 195));
+  --offset: calc(-82 * var(--frame) / 847);
+}
+.opening figure img[src="clase.png"] {
+  width: var(--frame);
+  height: auto;
+  left: calc((100cqw - var(--frame)) * var(--anchor));
+  top: var(--offset);
+}
+img[src="clase.png"] + .glass { --photo-width: var(--frame); --top: var(--offset) }
 .choices {
   container-type: inline-size;
   padding: 1.8rem var(--gutter) 2rem;
@@ -31,6 +44,12 @@ h2 {
   letter-spacing: -.025em;
 }
 .photos { display: flex; flex-wrap: wrap; column-gap: clamp(.85rem, 5cqi, 2rem); margin-top: .5rem }
+@container (width < 31rem) {
+  #docencia .photos { display: grid; grid-template-columns: repeat(3, max-content); justify-items: start }
+}
+@container (aspect-ratio > 19 / 10) {
+  img[src="clase.png"] + .glass { --x: min(.46, var(--edge-light) * 1.28) }
+}
 label {
   display: grid;
   place-items: center;
@@ -49,13 +68,21 @@ label:has(:focus-visible) { outline: 2px solid currentColor; outline-offset: 3px
 }
 @media (min-width: 52rem) {
   :root { --gutter: 5vw }
-  .opening { display: grid; grid-template-columns: 45% 55% }
+  .opening { display: grid; grid-template-columns: 45% 55%; min-height: clamp(29rem, 42vw, 47rem) }
   figure {
     grid-area: 1 / 2;
-    height: auto;
-    min-height: clamp(29rem, 42vw, 47rem);
+    height: clamp(29rem, 42vw, 47rem);
     --edge-light: .36;
     mask-image: linear-gradient(to right, transparent, black 38%);
   }
   .choices { grid-area: 1 / 1 / 2 / -1; width: 57%; align-self: center }
+}
+.opening:has([value="Diapositiva"]:checked) figure {
+  --frame: calc(100cqw * 847 / 818);
+  --offset: calc(-93 * var(--frame) / 847);
+  width: 100%;
+  height: auto;
+  aspect-ratio: 818 / 311;
+  align-self: center;
+  mask-image: none;
 }

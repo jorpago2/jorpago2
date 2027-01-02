@@ -44,6 +44,7 @@ export async function writeAssets(destination, files) {
   // Contact sheet for GitHub Pages only. Keep the originals in the WordPress archive.
   for (const [source, name] of [
     ["OPTOEL-2025.jpg", "optoel.jpg"],
+    ["Imagen1-1.png", "clase.png"],
     ["F98c1r8XcAAuQpE.jpg", "laboratorio.jpg"],
     ["FxdV6TeWcAAx-pZ-scaled.jpg", "circuito.jpg"],
   ]) {
