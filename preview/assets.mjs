@@ -41,6 +41,14 @@ export async function writeAssets(destination, files) {
   for (const folder of ["static", "scripts", "legacy/assets"]) {
     await cp(path.join("preview", folder), destination, { recursive: true });
   }
+  // Contact sheet for GitHub Pages only. Keep the originals in the WordPress archive.
+  for (const [source, name] of [
+    ["OPTOEL-2025.jpg", "optoel.jpg"],
+    ["F98c1r8XcAAuQpE.jpg", "laboratorio.jpg"],
+    ["FxdV6TeWcAAx-pZ-scaled.jpg", "circuito.jpg"],
+  ]) {
+    await cp(path.join("archive/wordpress-media/2025/08", source), path.join(destination, "cabeceras", name));
+  }
   for (const file of await readdir("preview/styles")) {
     if (file.endsWith(".css")) await cp(path.join("preview/styles", file), path.join(destination, file));
   }
