@@ -20,6 +20,7 @@ function artwork(cards) {
     if (name === "firma") captions[code] = inner(required(root, "p")).replace(/<[^>]+>/g, "").replace(/\s+/g, " ");
     if (name === "blog") fan = outer(required(root, "svg", "leaves"));
   }
+  pictures.biography = "maqueta/OPTOEL-2025.jpg";
   pictures.contact = "maqueta/etse.svg";
   pictures.cv = "assets/media/2025/08/Doctoral-Extraordinary-Prize-2025.jpg";
   pictures.resources = "assets/media/2025/08/SPIE-2024.jpg";

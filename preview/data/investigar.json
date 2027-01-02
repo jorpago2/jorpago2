@@ -1,7 +1,7 @@
 {
   "es": {
     "title": "Formación investigadora",
-    "sitePhoto": "Parc Científic de la Universitat de València, en Paterna",
+    "defenseAlt": "Jorge Parra durante la defensa de su tesis doctoral en 2022.",
     "intro": "El trabajo de fin de grado o de máster puede ser el primer contacto con la investigación.",
     "first": "Iniciación",
     "phd": "Doctorado",
@@ -50,7 +50,7 @@
   },
   "ca": {
     "title": "Formació investigadora",
-    "sitePhoto": "Parc Científic de la Universitat de València, a Paterna",
+    "defenseAlt": "Jorge Parra durant la defensa de la seua tesi doctoral el 2022.",
     "intro": "El treball de fi de grau o de màster pot ser el primer contacte amb la investigació.",
     "first": "Iniciació",
     "phd": "Doctorat",
@@ -99,7 +99,7 @@
   },
   "en": {
     "title": "Research training",
-    "sitePhoto": "The Universitat de València Science Park in Paterna",
+    "defenseAlt": "Jorge Parra presenting his doctoral thesis in 2022.",
     "intro": "An undergraduate or master’s project is often a student’s first opportunity to carry out research.",
     "first": "First projects",
     "phd": "PhD",

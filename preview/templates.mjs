@@ -31,14 +31,15 @@ export function render(template, fields, name) {
   });
 }
 
-const academic = new Set(["biography", "research", "teaching", "software", "investigar"]);
+const academicStyles = { biography: 13, research: 14, teaching: 13, software: 12, investigar: 13 };
+const academic = new Set(Object.keys(academicStyles));
 const style = (file) => `<link rel="stylesheet" href="${previewRoot}${file}">`;
 const script = (file, type = "defer") => `<script ${type} src="${previewRoot}${file}"></script>`;
 const join = (tags) => tags.join("\n    ");
 
 function pageHead(name, components) {
   const sectionLinks = script("sections.js?v=3");
-  const optics = style("optics.css?v=5");
+  const optics = style("optics.css?v=" + (name === "research" || name === "investigar" ? 6 : 5));
   const panes = style("panes.css?v=1");
   if (name === "firma") {
     return {
@@ -54,7 +55,7 @@ function pageHead(name, components) {
     const visual = name === "software" ? [script("software.js", 'type="module"')] : [optics, script("prisma.js?v=4")];
     return {
       visualAssets: join([...visual, panes, sectionLinks]),
-      pageAssets: join([style("academic.css?v=9"), style(name + ".css?v=" + (["research", "teaching"].includes(name) ? 13 : 12))]),
+      pageAssets: join([style("academic.css?v=9"), style(name + ".css?v=" + academicStyles[name])]),
       bodyAttributes: ' id="top" class="academic"',
     };
   }

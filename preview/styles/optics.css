@@ -10,6 +10,7 @@
   --anchor: .42;
   --top: 7%;
   --edge-light: .33;
+  --zoom: 1;
 }
 :where(main, .opening) > figure img, .glass {
   position: absolute;
@@ -19,6 +20,11 @@
   pointer-events: none;
 }
 :where(main, .opening) > figure img {
+  /* The photograph and its reflection share a single point of focus. */
+  width: calc(100% * var(--zoom));
+  height: calc(100% * var(--zoom));
+  left: calc((1 - var(--zoom)) * var(--anchor) * 100%);
+  top: calc((1 - var(--zoom)) * var(--top));
   object-fit: cover;
   object-position: calc(var(--anchor) * 100%) var(--top);
   filter: grayscale(1) contrast(1.13);
@@ -28,7 +34,7 @@
   --start: -.12;
   --beam: .62;
   --pitch: calc(100cqw / var(--count));
-  --photo-width: max(100cqw, 100cqh * var(--photo-ratio, 890 / 1024));
+  --photo-width: calc(var(--zoom) * max(100cqw, 100cqh * var(--photo-ratio, 890 / 1024)));
   display: grid;
   grid-template-columns: repeat(var(--count), 1fr);
 }

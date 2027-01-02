@@ -1,8 +1,8 @@
-.opening { --photo: url("/jorpago2/assets/media/2025/08/1750954398339.jpg") }
+.opening { --photo: url("OPTOEL-2025.jpg") }
 .opening figure {
-  --photo-ratio: 750 / 469;
-  --anchor: .38;
-  --top: 52%;
+  --photo-ratio: 1280 / 1706;
+  --anchor: .45;
+  --top: 17%;
 }
 
 .story {

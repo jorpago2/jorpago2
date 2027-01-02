@@ -2,8 +2,9 @@
 .sections { column-gap: 1rem }
 figure {
   --photo-ratio: 2560 / 1828;
-  --anchor: .56;
-  --top: 30%;
+  --anchor: .48;
+  --top: 12%;
+  --zoom: 2;
 }
 article, .year { border-top: 1px solid var(--line) }
 article { padding-block: var(--space) clamp(1.8rem, 3.8vw, 3.8rem) }

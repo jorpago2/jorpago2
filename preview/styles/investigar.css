@@ -1,8 +1,10 @@
-.opening { --photo: url("/jorpago2/assets/media/2025/08/1750954398478.jpg") }
+.opening { --photo: url("/jorpago2/assets/media/2025/08/PhD-Defense.jpg") }
 .opening figure {
-  --photo-ratio: 725 / 508;
-  --anchor: .45;
-  --top: 48%;
+  --photo-ratio: 2048 / 1151;
+  --anchor: 1;
+  --top: 47%;
+  --zoom: 1.24;
+  --edge-light: .22;
 }
 .intro h1:lang(en) { font-size: min(14cqi, 6.5rem) }
 /* Keep the destination title in view below the photograph on a sideways phone. */

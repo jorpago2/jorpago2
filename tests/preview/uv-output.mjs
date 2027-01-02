@@ -106,8 +106,15 @@ export async function checkFirmaOutput(root) {
     const pages = await json(`content/pages/${locale.code}/pages.json`);
     const url = (slug) => prefix + [locale.path, slug].filter(Boolean).map((part) => part + "/").join("");
     const byId = (id) => url(pages.find((page) => page.id === id).slug);
-    const teaching = documents.get(byId("teaching"));
-    assert.ok(teaching.includes(`src="${prefix}assets/media/generated/diapositiva.svg"`));
+    for (const [section, photo] of [
+      ["about-me", "firma/OPTOEL-2025.jpg"],
+      ["research", "media/2025/08/IMG20250730124304-scaled.jpg"],
+      ["teaching", "media/generated/diapositiva.svg"],
+      ["new-students", "media/2025/08/PhD-Defense.jpg"],
+    ]) {
+      const opening = documents.get(byId(section)).split("</figure>")[0];
+      assert.ok(opening.includes(`src="${prefix}assets/${photo}"`), byId(section));
+    }
     const blogUrl = byId("research-notes");
     const feedUrl = origin + blogUrl + "feed.xml";
     const feed = await file(blogUrl.slice(prefix.length) + "feed.xml");
