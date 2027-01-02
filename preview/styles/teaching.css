@@ -1,18 +1,17 @@
-.opening { --photo: url("/jorpago2/assets/media/2025/08/PhD-Defense.jpg") }
-figure {
-  --photo-ratio: 2048 / 1151;
-  --anchor: 1;
-  --top: 44%;
-  --crop: 1.62;
-  --edge-light: .35;
+.opening { --photo: url("/jorpago2/assets/media/generated/diapositiva.svg") }
+.opening > figure {
+  --photo-ratio: 818 / 311;
+  --edge-light: .045;
+  width: 100%;
+  height: auto;
+  aspect-ratio: var(--photo-ratio);
+  align-self: center;
+  mask-image: none;
 }
-figure img {
-  width: calc(100% * var(--crop));
-  height: calc(100% * var(--crop));
-  left: calc((1 - var(--crop)) * var(--anchor) * 100%);
-  top: calc((1 - var(--crop)) * var(--top));
+@media (width < 52rem) {
+  /* The speaker is close to the top of the slide. Clear the overlapping header. */
+  .opening > figure { margin-top: var(--pane-radius) }
 }
-.glass { --photo-width: calc(var(--crop) * max(100cqw, 100cqh * var(--photo-ratio))) }
 
 .intro .term {
   display: flex;

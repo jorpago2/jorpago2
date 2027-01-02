@@ -8,7 +8,7 @@ import { buildBlogIndex } from "./blog/search.mjs";
 import { legacyPages } from "./legacy/pages.mjs";
 import { previewMetadata, shareCard, sharing } from "./metadata.mjs";
 import { writeNotFound } from "./not-found.mjs";
-import { responsivePhotos } from "./photos.mjs";
+import { responsivePhotos, writeSlide } from "./photos.mjs";
 import { commonFields, sectionPages } from "./pages/index.mjs";
 import { bibliography } from "./pages/research.mjs";
 import { directory, previewUrl, sourceId } from "./routes.mjs";
@@ -40,6 +40,7 @@ export async function buildFirma(bundles, shared, { outputRoot, forUV }) {
   const photos = new Map();
   const draft = [];
 
+  await writeSlide(outputRoot);
   if (!forUV) await writeAssets(root);
   for (const bundle of bundles) {
     const { code } = bundle.locale;

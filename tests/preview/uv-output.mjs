@@ -106,6 +106,8 @@ export async function checkFirmaOutput(root) {
     const pages = await json(`content/pages/${locale.code}/pages.json`);
     const url = (slug) => prefix + [locale.path, slug].filter(Boolean).map((part) => part + "/").join("");
     const byId = (id) => url(pages.find((page) => page.id === id).slug);
+    const teaching = documents.get(byId("teaching"));
+    assert.ok(teaching.includes(`src="${prefix}assets/media/generated/diapositiva.svg"`));
     const blogUrl = byId("research-notes");
     const feedUrl = origin + blogUrl + "feed.xml";
     const feed = await file(blogUrl.slice(prefix.length) + "feed.xml");

@@ -54,7 +54,7 @@ function pageHead(name, components) {
     const visual = name === "software" ? [script("software.js", 'type="module"')] : [optics, script("prisma.js?v=4")];
     return {
       visualAssets: join([...visual, panes, sectionLinks]),
-      pageAssets: join([style("academic.css?v=9"), style(name + ".css?v=" + (name === "research" ? 13 : 12))]),
+      pageAssets: join([style("academic.css?v=9"), style(name + ".css?v=" + (["research", "teaching"].includes(name) ? 13 : 12))]),
       bodyAttributes: ' id="top" class="academic"',
     };
   }
